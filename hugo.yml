@@ -56,19 +56,18 @@ params:
   # 首页展示的文章目录
   mainSections:
     - post
-  description: '一个记录技术、思考与创造的后端博客'
+  description: '姚玉亮的开发笔记，写 Go 后端、系统排障和 AI 应用。'
   author: yaoyuliang
 
   # 侧边栏（v4: avatar 是 URL 字符串，不配置则用 emoji 头像）
   sidebar:
     emoji: ⚙️
-    subtitle: AI 全栈
+    subtitle: Go 后端与 AI 应用
     compact: false
 
   # 页脚
   footer:
     since: 2023
-    copyright: 保持好奇，持续学习。
 
   # 文章页设置
   article:
