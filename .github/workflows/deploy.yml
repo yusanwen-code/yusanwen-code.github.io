@@ -37,7 +37,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.165.0'
           extended: true  # 使用 Extended 版本（Sass/SCSS 支持）
 
       - name: Setup Pages
