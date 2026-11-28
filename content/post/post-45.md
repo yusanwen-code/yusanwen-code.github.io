@@ -27,8 +27,6 @@ MongoDB 存文档解析结果和中间态：原始文本切片、chunk 元数据
 
 向量本身不进这两个库，走专用的向量库（Milvus 类），MongoDB 只存 chunk 到向量 ID 的映射。
 
-![把数据按访问模式切给不同的存储](/images/post-45-storage-split.svg)
-
 ## 一边建外键，一边嵌文档
 
 GORM 接 GaussDB 走的是 PostgreSQL 驱动，DSN 和 PG 几乎一致：
@@ -129,4 +127,4 @@ _, err := coll.UpdateOne(ctx, filter, update)
 
 回头看，这两个库在这个服务里各管一摊：强一致、要事务、要报表的核心元数据给 GaussDB；schema 多变、写多读少、嵌套深的解析中间态给 MongoDB。选型比的从来不是"哪个数据库更先进"，而是把数据按访问模式切开，让每一类数据落在它最舒服的存储里。
 
-> 封面图：[Laenulfean / Flickr](https://www.flickr.com/photos/60359963@N00/5943132296) · CC BY-SA 2.0
+> 封面图：[Laenulfean / Flickr](https://www.flickr.com/photos/60359963@N00/5943132296) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

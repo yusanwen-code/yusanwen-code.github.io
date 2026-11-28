@@ -3,7 +3,6 @@ title: "RBAC 权限模型：用户-团队-角色的设计与落地"
 slug: "post-18"
 date: 2024-05-29T10:30:00+08:00
 draft: false
-image: /images/post-18-cover.jpg
 tags: ["RBAC","权限","账号中台"]
 categories: ["认证"]
 description: "统一认证中心中用户-团队-角色 RBAC 模型的设计与落地"
@@ -20,8 +19,6 @@ description: "统一认证中心中用户-团队-角色 RBAC 模型的设计与�
 经典 RBAC 是用户-角色-权限三层，我们在中间加了团队，变成用户-团队-角色-权限。核心实体四个：User、Team、Role、Permission。用户和团队多对多，进了团队之后，通过 TeamMember 关联一个或多个角色。角色分全局角色和 AppRole 两种；权限点用「资源:操作」的格式，比如 dataset:read、order:refund，角色绑定权限点，用户经由角色间接拿到权限。
 
 还支持角色继承：team-admin 继承 team-viewer 的全部权限，管理员比普通成员多出一堆权限这种常见配置，就不用重复维护了。
-
-![用户-团队-角色-权限：模型与鉴权链路](/images/post-18-rbac-model.svg)
 
 ## 查权限就是展开继承链
 

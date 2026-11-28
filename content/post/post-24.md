@@ -3,7 +3,6 @@ title: "Go 事务通过 Context 透传由 DAO 层感知的设计"
 slug: "post-24"
 date: 2024-08-30T10:30:00+08:00
 draft: false
-image: /images/post-24-cover.jpg
 tags: ["事务","Context","DAO"]
 categories: ["Go"]
 description: "用 Context 透传 GORM 事务，让 Service 与 DAO 解耦"
@@ -21,7 +20,7 @@ description: "用 Context 透传 GORM 事务，让 Service 与 DAO 解耦"
 
 具体拆成两个小件。TxManager 提供 WithTx(ctx, fn)：内部 `db.WithContext(ctx).Transaction` 开事务，tx 存进 ctx，fn 成功就提交，出错或 panic 就回滚。DAO 侧一个 GetDB(ctx) 辅助函数，优先从 ctx 捞事务句柄。为了类型安全，context key 用自定义类型，不用字符串。
 
-![事务句柄通过 Context 在 Service 与 DAO 之间透传](/images/post-24-tx-context.svg)
+以创建应用为例，`CreateApp` 用 `WithTx` 把事务句柄放进 context，再把同一个 context 传给写应用、写凭证和写审计记录的 DAO。三次写入一起提交，出错就一起回滚。
 
 ```go
 type ctxKey struct{}

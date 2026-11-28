@@ -21,8 +21,6 @@ description: "统一认证中心中腾讯云多通道按租户切换与配置隔
 
 凭证安全是底线：AES-GCM 加密落库，主密钥从 KMS 或环境变量读取，明文不落盘。腾讯云 SDK 的 client 是并发安全的，按配置维度缓存复用就行，不必每个请求都新建。
 
-![多租户通道：按 team/app/channel 切换](/images/post-20-tenant-channel.svg)
-
 ## 发一次短信背后的查找
 
 ```go
@@ -79,4 +77,4 @@ Provider 缓存用 sync.Map，key 取配置内容的 hash。配置变更时更�
 
 多租户通道切换做完，认证中心两头都照顾到了：想快速接入的用平台统一配置；要隔离的客户自带腾讯云账号，签名、凭证完全独立。加密存储、Provider 缓存、默认回退、人机校验，几个机制组合在一起，安全性和易用性都站住了，支撑住了多业务线和外部客户的验证码与通知需求。
 
-> 封面图：[Matthew Summerton / Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=53726675) · CC BY-SA 3.0
+> 封面图：[Matthew Summerton / Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=53726675) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)

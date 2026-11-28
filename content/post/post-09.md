@@ -62,8 +62,6 @@ func BuildSignString(query url.Values, body []byte) string {
 
 平台校验四件事：AppId 是否存在、时间戳是否在 5 分钟窗口内、Nonce 是否在 Redis 里没出现过（防重放）、签名是否通过。
 
-![OpenAPI 验签：签名在商户侧生成，四道关在平台侧依次过](/images/post-09-sign-verify.svg)
-
 验签挂在 Gin 的 OpenAPI 路由组上，是个中间件：
 
 ```go
@@ -131,4 +129,4 @@ func RSAVerifyMiddleware(appDao dao.AppDAO, rdb *redis.Client) gin.HandlerFunc {
 
 上线至今，没出过签名层面的安全事件。回头看，这套机制立得住，靠的是规则够死、边界够清：谁发的、有没有被改、是不是重放，一趟验签全解决。商户接入文档里我配了 Java、Python、Go 三份 SDK 示例，写文档花的功夫，比后来省下的联调时间少多了。
 
-> 封面图：[Simon A. Eugster / Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=52421294) · CC BY-SA 3.0
+> 封面图：[Simon A. Eugster / Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=52421294) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)

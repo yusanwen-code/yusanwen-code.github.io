@@ -23,8 +23,6 @@ description: "统一支付平台订单与统一认证中心登录日志的分片
 
 主键统一用 Snowflake。订单号里嵌入了商户分片位，解析订单号就能直接路由，不用二次查路由表。
 
-![两种访问模式对应的分片与路由设计](/images/post-54-sharding-route.svg)
-
 ## 订单号里藏着路由
 
 真实项目里我们用 GORM 的 sharding 插件加自研 Resolver，下面是核心路由逻辑的简化版：
@@ -102,4 +100,4 @@ func LoginLogTable(ts time.Time) string {
 
 分库分表是「先苦后甜」，苦的不是中间件配置，是想清楚四件事：按什么维度分片、哪些查询必须落在单片、跨片查询去哪查、未来怎么扩容。统一支付平台和统一认证中心两个场景，这四件事的答案就完全不一样。
 
-> 封面图：[mikecogh / Flickr](https://www.flickr.com/photos/89165847@N00/6068966667) · CC BY-SA 2.0
+> 封面图：[mikecogh / Flickr](https://www.flickr.com/photos/89165847@N00/6068966667) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

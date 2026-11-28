@@ -21,8 +21,6 @@ description: "统一认证中心中短信邮件验证码的可插拔 Provider �
 
 验证码本身和发送通道是解耦的：认证中心生成验证码、存 Redis，然后调用注入进来的 Provider 发出去。Provider 只负责「发」，验证码的生命周期它一概不关心。
 
-![验证码发送：Provider 抽象与配置化](/images/post-19-provider-abstract.svg)
-
 ## 注册、注入，外加熔断降级
 
 各家的具体实现都收在自己的包里，用 init() 注册进工厂：
@@ -86,4 +84,4 @@ func (s *VerifyService) SendCode(ctx context.Context, channel, target string) er
 
 同一套思路后来也用在了知识库问答服务的 LLM 适配层上：统一抽象 OpenAI、Azure、VLLM、HuggingFace 这些供应商，业务逻辑依赖接口、具体实现靠配置选择，其实就是同一个设计模式。
 
-> 封面图：[espensorvik / Flickr](https://www.flickr.com/photos/28478778@N05/5729002702) · CC BY 2.0
+> 封面图：[espensorvik / Flickr](https://www.flickr.com/photos/28478778@N05/5729002702) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

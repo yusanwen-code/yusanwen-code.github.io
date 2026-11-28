@@ -74,8 +74,6 @@ id  table  type   key                       rows   Extra
 
 rows 从 820000 降到 1200，filesort 也消失了。
 
-![一条查询怎么从全表扫描变成索引定位](/images/post-53-explain-index.svg)
-
 ## 六个坑
 
 第一个要认的是最左前缀。联合索引 (tenant_id, type, updated_at) 必须 tenant_id 打头才用得上。如果业务里 type 会单独查而 tenant_id 不一定传，就得评估再建一个 (type, updated_at)，别指望一个索引通吃所有查询。
@@ -94,4 +92,4 @@ rows 从 820000 降到 1200，filesort 也消失了。
 
 回头看，EXPLAIN 是基本功，重点盯 `type`、`key`、`rows`、`Extra` 四列；索引设计要贴着真实的 WHERE 和 ORDER BY 来，不是凭感觉给每个字段撒一遍。模糊搜索交给 ES，MySQL 只干它最擅长的结构化查询。这套组合在数据治理服务里稳定扛住了日常的数据资产检索。
 
-> 封面图：[David W. Siu / Flickr](https://www.flickr.com/photos/7400937@N07/5101688010) · CC BY 2.0
+> 封面图：[David W. Siu / Flickr](https://www.flickr.com/photos/7400937@N07/5101688010) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

@@ -28,3 +28,5 @@ description: "在亚马逊线下活动记下的三件事：知识库清理、用
 这也是王老师分享里提到的。用户输入的词可能和资料里的术语不一样，有时一句话里还夹着两个问题。以前我会给检索加同义词、纠错规则，遇到一条坏例子再补一条。另一种做法是先让模型给出几种改写，比如换用同义词，或把两个问题分开查，再把几路检索结果合并起来交给模型回答。
 
 改写也可能把原问题带偏。换模型以后，我会拿留存的评测用例再跑一遍，看看召回漏了什么、又多找进来什么。
+
+> 封面图：[Hand of cards，Nayuki / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hand_of_cards.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)（缩小尺寸）

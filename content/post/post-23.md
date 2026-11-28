@@ -25,8 +25,6 @@ description: "统一认证中心中三端 OAuth 登录与账号绑定的统一�
 
 state 用 Redis 存 5 分钟，key 是随机 state，value 里带 redirect_uri 和操作类型（login 还是 bind）。既防 CSRF，回调时又能把上下文捞回来。
 
-![三个平台的 OAuth 回调收敛到统一 Callback 流程](/images/post-23-oauth-callback.svg)
-
 ```go
 type Identity struct {
     Provider  string
@@ -134,4 +132,4 @@ state 必须一次性消费，回调里立刻 Del，防重放；只存 Redis 不
 
 三个平台收进一个 Provider 接口之后，再接钉钉或者自定义 OIDC 应用，实现两个方法就能上。账号绑定的核心就是 user_identities 这张关系表加 state 机制，剩下的活，是对各家文档细节的耐心。
 
-> 封面图：[_Franck Michel_ / Flickr](https://www.flickr.com/photos/33634811@N07/29928732713) · CC BY 2.0
+> 封面图：[_Franck Michel_ / Flickr](https://www.flickr.com/photos/33634811@N07/29928732713) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

@@ -25,8 +25,6 @@ description: "在统一认证中心中落地 Snowflake 的工程实践与时钟�
 
 NTP 同步可能让时间毫秒级倒退，直接生成就是重复 ID，这事没有商量余地。我们的策略分两档：小幅回拨（5ms 内）自旋等待；超过阈值直接拒绝服务并告警，宁可这单失败，不产脏数据。
 
-![Snowflake 生成一个 ID 前的完整判定流程](/images/post-22-snowflake-flow.svg)
-
 核心的 NextID 长这样：
 
 ```go
@@ -120,4 +118,4 @@ GORM 的 BeforeCreate 在批量 Create 时每条记录都会调一次，Snowflak
 
 Snowflake 原理不复杂，难的是落地那几件事：WorkerID 分配、时钟回拨、批量写入的锁竞争。这套东西在统一认证中心跑了大半年，数千家机构的日常认证请求里没出过 ID 重复，趋势也没乱过。比起自增主键，分库分表和排序场景都省心不少。
 
-> 封面图：[yellowcloud / Flickr](https://www.flickr.com/photos/63794141@N00/3197605452) · CC BY 2.0
+> 封面图：[yellowcloud / Flickr](https://www.flickr.com/photos/63794141@N00/3197605452) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

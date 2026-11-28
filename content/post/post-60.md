@@ -23,8 +23,6 @@ description: "用 crossover 和 mutation 算子融合多个人格，并记录完
 - Mutation（变异）：在一个金丹基础上做小幅扰动，强化某一维度的语气、替换一条 principle 的措辞、增删一条 constraint。变异幅度可控（`mutation_rate`），用来在已有满意人格附近做探索。
 - Ensemble（集成）：不合成单一 prompt，而是生成一个"委员会"人格，遇到问题先判断该由哪种专长主导，再调用对应子人格的风格回答。这个算子对专长差异大的金丹组合更稳。
 
-![三类融合算子与血统落账](/images/post-60-fusion-operators.svg)
-
 每个融合任务的输出除了 system prompt，还有一份 `lineage`：
 
 ```json
@@ -148,4 +146,4 @@ Ensemble 有代价。委员会人格每次回答要先做一次路由判断（"�
 
 多金丹融合的关键是用结构化算子控制组合过程，用血统记录保证可解释、可复现。有了这套机制，炼丹就从开盲盒变成了一个可以迭代、可以追溯的工程过程。下一篇讲怎么基于血统做合成提示词缓存。
 
-> 封面图：[Flocci Nivis / Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=178341781) · CC BY 4.0
+> 封面图：[Flocci Nivis / Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=178341781) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

@@ -72,8 +72,6 @@ func (c *FixedChunker) Split(_ context.Context, doc *ParsedDoc) ([]Chunk, error)
 - 表格整体作为一个独立 chunk，不与正文混切，表格前补一行"表 X：标题"作为上下文；
 - chunk metadata 里写入 `title_path`（如"第三章 > 3.2 实验设计"），召回后拼 Prompt 时用上。
 
-![结构化分块：按标题聚合，表格单独成块，metadata 随块入库](/images/post-37-chunking.svg)
-
 ```go
 func (s *StructuredChunker) splitByHeadings(blocks []Block) []Chunk {
     var chunks []Chunk
@@ -122,4 +120,4 @@ overlap 也不是越大越好。它能缓解边界信息丢失，但代价是相
 
 没有万能分块尺寸，策略得跟着文档类型走。结构化文档优先用结构信息，纯文本用递归字符分块兜底，表格单独成块。在数据集管理服务里，我们按文档类型路由 Chunker，分块结果和 metadata 一起入库，知识库问答服务的问答命中率比定长切分改善了不少。
 
-> 封面图：[duh.denise / Flickr](https://www.flickr.com/photos/36979168@N03/4437143239) · CC BY 2.0
+> 封面图：[duh.denise / Flickr](https://www.flickr.com/photos/36979168@N03/4437143239) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

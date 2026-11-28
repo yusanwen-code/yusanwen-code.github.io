@@ -21,8 +21,6 @@ description: "宠物医疗 SaaS 系统微服务拆分中 gRPC 通信的 proto �
 
 为什么不走 status？gRPC status 适合表达 RPC 层的错误，比如超时、服务不可用；业务错误（宠物已建档、医生号源已满这类）要走 status 的话，拦截器很难把两类区分开。
 
-![业务错误与 RPC 错误分层处理](/images/post-02-grpc-error-layers.svg)
-
 ```protobuf
 syntax = "proto3";
 package clinic;
@@ -103,4 +101,4 @@ client := zrpc.MustNewClient(c.ClinicRpc,
 
 gRPC 在微服务内部通信上，强类型约束和性能提升都是实打实的。配合 go-zero 的 etcd 服务发现，连接管理基本不用自己碰。真正费心思的其实是 proto 设计的纪律：字段编号一旦分配不可复用，业务错误和 RPC 错误分层处理，大载荷走对象存储而不是塞进消息体。
 
-> 封面图：[David Davies / Flickr](https://www.flickr.com/photos/44124390461@N01/5339417741) · CC BY-SA 2.0
+> 封面图：[David Davies / Flickr](https://www.flickr.com/photos/44124390461@N01/5339417741) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

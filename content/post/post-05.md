@@ -17,8 +17,6 @@ description: "本地 go-cache 与 Redis 组合的多级缓存设计、穿透击�
 
 于是有了 go-cache（本地内存缓存）+ Redis 的两级缓存。
 
-![两级缓存的读路径与写路径](/images/post-05-multi-level-cache.svg)
-
 ## 读和写是两条路
 
 读路径一层层往下穿透：先查本地 go-cache，命中直接返回；未命中查 Redis，命中就回填本地；Redis 也没有，才去查数据库，结果同时回填 Redis 和本地。
@@ -137,4 +135,4 @@ func (m *MultiLevelCache) GetWithLoad(ctx context.Context, key string,
 
 多级缓存只适合读多写少、能容忍短暂不一致的数据。这套跑下来，真正起决定作用的判断是先按一致性要求给数据分级，再决定谁能进本地缓存。分级立住了，TTL 怎么设、空值怎么防、singleflight 用在哪，都是顺手的工程活。
 
-> 封面图：[rob.wall / Flickr](https://www.flickr.com/photos/49503072941@N01/2262564867) · CC BY 2.0
+> 封面图：[rob.wall / Flickr](https://www.flickr.com/photos/49503072941@N01/2262564867) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

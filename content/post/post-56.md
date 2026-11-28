@@ -17,8 +17,6 @@ description: "日常写代码用 Cursor，复杂重构用 Claude Code，我的�
 
 Cursor 的 Tab 补全和 Cmd+K 内联编辑最跟手。写熟悉的业务代码、前端 JSX、SQL 时效率极高，适合「我知道要写什么，只是想快一点」。Claude Code 的 Plan 模式、子任务和工具调用（Bash/Read/Edit）适合另一类活：「我知道目标，但需要它自己摸代码、跑测试、改一轮」，比如跨多个微服务加一个字段、批量修复 lint、写数据迁移脚本。
 
-![一个任务进来，按性质分流给两个工具](/images/post-56-cursor-vs-claude.svg)
-
 ## 两份规则文件
 
 Cursor 的 `.cursorrules`：
@@ -54,4 +52,4 @@ Claude Code 的 `CLAUDE.md` 在上一篇已经展示过，重点是项目结构�
 
 Cursor 当主力编辑器，处理日常 CRUD 和前端；Claude Code 当 Agent，处理跨文件、跨服务、需要自己跑命令的任务。两个工具都配好项目规则，都要求改完自跑测试，都不让它碰密钥。这三个「都」，比选哪个工具更重要。
 
-> 封面图：[MattsMacintosh / Flickr](https://www.flickr.com/photos/48126477@N05/6036720300) · CC BY 2.0
+> 封面图：[MattsMacintosh / Flickr](https://www.flickr.com/photos/48126477@N05/6036720300) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

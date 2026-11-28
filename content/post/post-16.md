@@ -21,8 +21,6 @@ description: "统一认证中心中多应用接入的 AppID/AppSecret 与应用�
 
 应用有两种拿 Token 的方式。一是用户登录后拿用户级 Access Token，audience 绑定到该 AppID；二是服务间调用走 client_credentials，应用拿 AppID+AppSecret 去换应用级 Access Token。这种 Token 没有用户上下文，但带 app_role 和 scope，2 小时有效期，网关按 AppID 做独立限流。
 
-![多应用接入：独立身份与两种 Token](/images/post-16-app-token.svg)
-
 ## AppToken：先验应用，再对哈希
 
 ```go
@@ -74,4 +72,4 @@ AppSecret 明文只展示一次，初期不少接入方抱怨"忘了存怎么办
 
 AppID/AppSecret 是多应用接入的基础。独立身份让权限、限流、审计都能按应用维度切分；应用级 Access Token 解决了服务间调用的身份问题，但前提是配 scope 最小权限和短有效期。我们靠这套体系接入了公司内多个业务系统，新增应用只需要在管理后台创建、分配权限，认证中心的代码一行不用改。
 
-> 封面图：[kalleboo / Flickr](https://www.flickr.com/photos/82365211@N00/8203658681) · CC BY 2.0
+> 封面图：[kalleboo / Flickr](https://www.flickr.com/photos/82365211@N00/8203658681) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

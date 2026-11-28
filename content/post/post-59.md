@@ -33,8 +33,6 @@ description: "为什么用一段大 prompt 做人设会失控，以及金丹技�
 
 ## 渲染归引擎，用户只填字段
 
-![金丹技能包：结构化字段经渲染函数拼装成最终 prompt](/images/post-59-elixir-render.svg)
-
 Go 侧的结构体和 GORM 模型（简化版）：
 
 ```go
@@ -119,4 +117,4 @@ few-shot 存哪里。示例对话可能很长，全塞 MySQL 的 JSON 字段会�
 
 结构化之后，两份设定可以按字段比对，也可以复用其中一部分。要重跑一次旧的渲染，就拿当时引用的版本，用 hash 确认输入，再交给引擎。后面的多金丹融合也是用同一份结构做输入。
 
-> 封面图：[karen horton / Flickr](https://www.flickr.com/photos/8790226@N06/3494617614) · CC BY 2.0
+> 封面图：[karen horton / Flickr](https://www.flickr.com/photos/8790226@N06/3494617614) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

@@ -59,23 +59,11 @@ description: "提示词构建、群聊调度、模型调用编排，从 Go 网�
 
 整个编排是四层图，顶层一张会话图：
 
-```mermaid
-flowchart TD
-    A["ConversationGraph（一次用户轮入口）"] --> B["hydrate_context"] --> C["route_session"]
-    C --> D["SingleChatGraph"] --> D1["DaoistGraph（复用子图）"]
-    C --> E["GroupChatGraph"] --> F["classify_directive"]
-    F --> G["deterministic_router（确定性指令）"]
-    F --> H["supervisor（开放讨论出计划）"]
-    G --> I["dispatch_daoists"]
-    H --> I
-    I --> J["DaoistGraph × N"]
-    I --> K["convergence 收敛"]
-    K --> L["propose_memory 记忆提案 → Go 校验落库"]
-```
+每轮从 `ConversationGraph` 开始，先用 `hydrate_context` 补齐上下文，再由 `route_session` 分到单聊或群聊。单聊直接复用 `DaoistGraph`。群聊先分类，再走确定性路由或 supervisor，两条路都由 `dispatch_daoists` 调用一个或多个 `DaoistGraph`，然后收敛结果。记忆提案最后交给 Go 校验和落库。
 
 关键设计是 DaoistGraph 作为可复用子图：单聊直接调它，群聊每个发言人各自子运行一张。单聊和每个群成员走的是同一条 prompt 构建 + 模型调用管线：选定记忆、编译人设与金丹行为、调模型、校验响应、流出事件。这一条保证了"行为可解释"：单聊什么效果，群聊里同一个道人就是什么效果，不存在两套 prompt 逻辑。
 
-群聊图里的路由是有讲究的：`classify_directive` 先分类这一轮用户输入，确定性指令走 `deterministic_router` 直接成计划，开放讨论才走 `supervisor` 让模型出计划，这就是下一节的内容。
+群聊的路由从这里分开：`classify_directive` 先分类这一轮用户输入，确定性指令走 `deterministic_router` 直接成计划，开放讨论才走 `supervisor` 让模型出计划，这就是下一节的内容。
 
 ## 混合导演：该调模型的调模型，不该调的绝不调
 
@@ -150,4 +138,4 @@ feat(chat): persist orchestration runs idempotently
 
 这次重构真正的收益在后面：工具调用、人工审批中断（`permission_required` 事件已在契约里预留）、长任务规划、更复杂的多 Agent 协作，这些以后都是"在图里加节点"，不再需要动 Go。架构分层的意义不是当下的优雅，是把未来的变化留在了便宜的地方。
 
-> 封面图：[Creativity103 / Flickr](https://www.flickr.com/photos/Creativity103/5227842611) · CC BY 2.0
+> 封面图：[Programming code，Martin Vorel / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Programming_code.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)（缩小尺寸）

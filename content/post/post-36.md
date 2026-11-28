@@ -23,8 +23,6 @@ description: "在知识库问答服务中接入 MCP，把异构工具统一为�
 
 服务里维护一个 `MCPRegistry`，启动时按配置拉起或连接多个 server，把每个 server 暴露的工具注册进工具表。
 
-![MCP 接入：Registry、双传输与一次工具调用](/images/post-36-mcp-arch.svg)
-
 ## 注册表与会话
 
 配置结构和工具定义长这样：
@@ -93,4 +91,4 @@ func (r *MCPRegistry) Call(ctx context.Context, server, tool string, args map[st
 
 新增工具从改代码变成加一个 server 配置，工具的复用和独立演进都清爽了很多。对我们这种多模型、多工具的企业问答场景，这层抽象的投入产出比目前看是很高的。
 
-> 封面图：[qubodup / Flickr](https://www.flickr.com/photos/21051491@N02/23636230004) · CC BY 2.0
+> 封面图：[qubodup / Flickr](https://www.flickr.com/photos/21051491@N02/23636230004) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

@@ -3,7 +3,6 @@ title: "炼丹炉 alchemy-furnace：多人格融合 Agent 系统设计"
 slug: "post-57"
 date: 2026-01-28T10:30:00+08:00
 draft: false
-image: /images/post-57-cover.jpg
 tags: ["Agent", "开源", "alchemy-furnace"]
 categories: ["开源"]
 description: "把多个 Agent 人格像炼丹一样融合成一个新人格的系统设计"
@@ -22,8 +21,6 @@ description: "把多个 Agent 人格像炼丹一样融合成一个新人格的�
 - 金丹（Elixir）：一个结构化技能包，封装一个人格的全部特质，身份、语气、专长、约束、示例对话、禁用词都在里面。它是融合的最小单位。
 - 丹炉（Furnace）：融合引擎，接收一组金丹，按策略生成一个新的合成人格。合成过程借鉴 Promptbreeder 的变异算子，支持 crossover、mutation 和 lineage 追溯。
 - 金丹分身（Agent）：融合产物，持有一份合成后的 system prompt 和一组工具定义，通过 OpenAI 兼容协议对外提供对话。
-
-![金丹进炉，炼出新分身，血统全程落账](/images/post-57-furnace-flow.svg)
 
 技术栈我做了明确切分：Go（Gin + GORM）做网关和业务编排，Python（FastAPI）做合成与 LLM 调用，Next.js 做前端。为什么这么切，后面单独一篇讲。
 

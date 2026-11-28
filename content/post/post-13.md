@@ -27,8 +27,6 @@ description: "某科技公司统一认证中心从 0 到 1 架构设计"
 
 技术栈上用 go-zero 拆 RPC 服务，Wire 做依赖注入，Service/DAO 分层。
 
-![统一认证中心的五个核心域与一条信任链](/images/post-13-auth-center-domains.svg)
-
 ## 分层与关键代码
 
 整体分层这样组织：
@@ -154,4 +152,4 @@ Provider 也有灰度需求。腾讯云短信偶尔抖动，我在 Provider 层�
 
 统一认证中心上线之后，新业务接入 SSO 只要半天，离职员工的账号在一处关掉就全端下线，安全审计也有了统一入口。回头看，做账号中台靠的是克制：只做身份、认证、应用信任这三件事，组织和资源权限坚决留给业务系统。"登录"这件每个系统都要重复做的事，总算变成了一个可复用的平台能力。
 
-> 封面图：[anthony arrigo / Flickr](https://www.flickr.com/photos/34831177@N06/3232156751) · CC BY 2.0
+> 封面图：[anthony arrigo / Flickr](https://www.flickr.com/photos/34831177@N06/3232156751) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

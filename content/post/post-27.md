@@ -29,8 +29,6 @@ description: "用 Temporal 编排可配置的数据质量检查工作流"
 
 Activity 是幂等的：以 dataset_id + rule_code 作为幂等键，结果写 quality_results 表，重跑时已通过的规则直接跳过。
 
-![Temporal 质量检查工作流：并行检查、结果分级、人工信号](/images/post-27-quality-workflow.svg)
-
 ## Workflow 与 Activity
 
 Workflow：
@@ -126,4 +124,4 @@ func RunRuleActivity(ctx context.Context, datasetID int64, r QualityRule) (RuleR
 
 规则做成配置、检查交给 Temporal 编排之后，新增一条规则就是加一行配置和一个 Activity 分支，不用发版。持久化、重试、信号这些机制，让长耗时、要人工介入的检查流程变得可靠。数据治理这件事，也从「事后救火」挪到了「事前卡口」。
 
-> 封面图：[jitze / Flickr](https://www.flickr.com/photos/40648743@N00/1849093841) · CC BY 2.0
+> 封面图：[jitze / Flickr](https://www.flickr.com/photos/40648743@N00/1849093841) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

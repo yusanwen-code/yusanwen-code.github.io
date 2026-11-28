@@ -24,8 +24,6 @@ description: "交易型 MySQL 与分析型 StarRocks 的多数据源分工与同
 
 有一点是刻意选择的：没有用动态数据源切面（根据方法名前缀自动选库）那种魔法。每个 DAO 明确声明自己用哪个库，代码读起来啰嗦一点，但可预测。
 
-![MySQL 与 StarRocks 多数据源：显式 DAO 依赖与两条同步链路](/images/post-28-multidatasource.svg)
-
 ## 两个数据源，显式注入
 
 数据源初始化：
@@ -124,4 +122,4 @@ sink {
 
 交易写入仍然走 MySQL，分析数据同步到 StarRocks，要留意同步延迟。后来要加报表查询，我就在 StarRocks 对应的 DAO 里加方法，交易侧的查询不用跟着改。
 
-> 封面图：[U.S. Army Corps of Engineers Savannah District / Flickr](https://www.flickr.com/photos/45417428@N05/9296682182) · CC BY 2.0
+> 封面图：[U.S. Army Corps of Engineers Savannah District / Flickr](https://www.flickr.com/photos/45417428@N05/9296682182) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

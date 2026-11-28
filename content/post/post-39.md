@@ -83,8 +83,6 @@ func (r *DefaultRouter) Select(ctx context.Context, req RouteRequest) (*ModelEnd
 }
 ```
 
-![模型路由：能力过滤、成本约束、排序、熔断健康检查，四步筛出一个能用的 endpoint](/images/post-39-model-route.svg)
-
 适配层拿到 endpoint 后，用统一的 `Client` 接口发起调用，各家 provider 的差异在 provider 实现内消化：
 
 ```go
@@ -111,4 +109,4 @@ type Client interface {
 
 多模型路由把"选模型"从业务代码里抽了出去。业务方只描述"我需要什么能力、预算多少"，路由决定走哪家、哪个模型，出异常时自动降级。统一适配层加路由，让我们能平滑接入新模型、在供应商之间切换，整体推理成本也控制在了可预期的范围内。
 
-> 封面图：[Elsie esq. / Flickr](https://www.flickr.com/photos/61132483@N00/347928333) · CC BY 2.0
+> 封面图：[Elsie esq. / Flickr](https://www.flickr.com/photos/61132483@N00/347928333) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

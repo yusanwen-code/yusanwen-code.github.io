@@ -49,8 +49,6 @@ Claude Code 的 Workflow 里每个子 Agent 可以独立指定模型档位和努
 | 常规型 | 中模型 + 中 effort | 常规功能实现、测试编写、中等重构、普通调试 |
 | 机械型 | 低模型 + low effort | 模板化改动、纯函数实现、i18n 文案、跑测试与验证 |
 
-![按难度分级的三个模型档位与三个旋钮](/images/post-74-tiers.svg)
-
 ## 用最少的 token 做最难的任务
 
 说白了就一条：把大部分任务变简单，让高模型 token 只花在"决定"上，不花在"执行"上。
@@ -86,4 +84,4 @@ Claude Code 的 Workflow 里每个子 Agent 可以独立指定模型档位和努
 
 模型分级省的不是高模型的钱，是浪费在错模型上的钱。最难的活依然要最贵的模型，但反过来也成立：大部分活之所以难，是因为你没把它写清楚。把任务写清楚，是高模型 token 花得最值的地方。
 
-> 封面图：[Krzysztof Golik / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Clock_gears_in_the_St_Maximus_church_in_Magnac-Laval_02.jpg) · CC BY-SA 4.0
+> 封面图：[Krzysztof Golik / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Clock_gears_in_the_St_Maximus_church_in_Magnac-Laval_02.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

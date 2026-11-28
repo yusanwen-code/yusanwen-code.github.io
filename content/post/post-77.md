@@ -21,4 +21,4 @@ description: "一个用自增主键关联的 demo，引出了跨库时怎么识�
 
 碰到过的坑可以写进仓库的 `AGENTS.md`。比如要求跨库引用说明标识从哪儿来，遇到同库外键则说明这些表是不是一起迁移。收到方案时，我会让模型先列出哪些条件一变，现有设计就得跟着改。这次 demo 我最想补的就是这一步，表和接口其实都写得挺顺。
 
-> 封面图：[Ivan Radic / Flickr](https://www.flickr.com/photos/26344495@N05/32735744587) · CC BY 2.0
+> 封面图：[Ivan Radic / Flickr](https://www.flickr.com/photos/26344495@N05/32735744587) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

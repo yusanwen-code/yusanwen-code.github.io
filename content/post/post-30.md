@@ -27,8 +27,6 @@ description: "从构建到灰度发布的容器化落地经验"
 - 配置和密钥走 ConfigMap + Secret，环境变量或 Volume 挂载，不进镜像；
 - 灰度用 KubeSphere 基于 Istio 的金丝雀发布，按比例放流量。
 
-![从代码合并到滚动更新的发布链路](/images/post-30-k8s-pipeline.svg)
-
 ## 镜像怎么瘦下来的
 
 多阶段构建的 Dockerfile，以 Go 服务为例：
@@ -135,4 +133,4 @@ build-and-push:
 
 迁移完成后，发布从人工 SSH 变成 CI 自动跑，发布效率提升约 80%，故障回滚控制在 5 分钟内。还有个附带的好处：新同事入职不用再背部署文档，打开 KubeSphere 界面，服务拓扑自己就看明白了。
 
-> 封面图：[roger4336 / Flickr](https://www.flickr.com/photos/24736216@N07/5696972687) · CC BY-SA 2.0
+> 封面图：[roger4336 / Flickr](https://www.flickr.com/photos/24736216@N07/5696972687) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

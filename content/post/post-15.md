@@ -21,8 +21,6 @@ description: "在统一认证中心用 RSA 签发 JWT 实现多系统 SSO"
 
 JWT 里放了 user_id、app_id、team_id、roles、exp、iss、aud 这些声明。iss 固定为 passport，aud 是目标应用的 AppID，防止 token 被跨应用滥用。Access Token 有效期 2 小时，Refresh Token 7 天，刷新时轮转新 Token。
 
-![RSA 单点登录：签发、验签与密钥轮换](/images/post-15-rsa-sso.svg)
-
 ## 代码里就两个函数
 
 ```go
@@ -83,4 +81,4 @@ func ParseToken(pub *rsa.PublicKey, tokenStr string) (*Claims, error) {
 
 RSA 非对称签名让私钥收敛在认证中心，下游只持公钥，安全性和可扩展性都比 HMAC 好。配合短有效期 Access Token、Refresh Token 轮转和 Redis 黑名单，多业务系统的 SSO 就立住了。后续要接微信、企微、飞书登录，也只是多一种签发来源，验签侧一行不用改。
 
-> 封面图：[pixishared / Flickr](https://www.flickr.com/photos/60614544@N02/6878462778) · CC BY-SA 2.0
+> 封面图：[pixishared / Flickr](https://www.flickr.com/photos/60614544@N02/6878462778) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

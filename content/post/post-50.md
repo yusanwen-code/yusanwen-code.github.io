@@ -21,8 +21,6 @@ description: "在统一认证中心、统一支付平台等多服务里用 Zap +
 
 trace_id、request_id、tenant_id 这些字段通过 `context.Context` 注入。Gin 中间件在 HTTP 入口生成或透传 trace_id，gRPC 拦截器从 metadata 里取出来挂到 logger 上，跨了进程也不丢。
 
-![一条日志的旅程：trace_id 透传与 ELK 管道](/images/post-50-elk-pipeline.svg)
-
 知识库问答服务的流式接口还多打了一个会话 ID 字段，要复现某一轮对话，拿 ID 直接过滤就行。
 
 ## Logger 初始化
@@ -113,4 +111,4 @@ gRPC 服务端拦截器从 metadata 透传 trace_id，保证跨进程能串起�
 
 这套体系搭好之后，最直观的变化是排障速度：统一认证中心跨服务的登录问题，从几十分钟缩到了分钟级。回头看，结构化日志的难点不在换个日志库，而在两件事：字段规范（trace_id、error、latency、biz_code）和上下游透传。简单说，Zap 决定"打什么、怎么打"，ELK 解决"去哪查"。
 
-> 封面图：[dfulmer / Flickr](https://www.flickr.com/photos/28376044@N00/4350618884) · CC BY 2.0
+> 封面图：[dfulmer / Flickr](https://www.flickr.com/photos/28376044@N00/4350618884) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

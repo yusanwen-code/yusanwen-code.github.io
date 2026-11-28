@@ -27,8 +27,6 @@ description: "基于游标的增量拉取与 OpenAlex ID 去重实践"
 
 同步任务跑在 Temporal Worker 上，单页失败自动重试，整个流程可观测、可恢复。
 
-![OpenAlex 增量同步的整体链路](/images/post-29-openalex-sync.svg)
-
 ## 请求就一个 GET
 
 请求封装很薄，带上了 `mailto`，后面会讲为什么：
@@ -132,4 +130,4 @@ MySQL 写完还要进 StarRocks。我们用 Routine Load 订阅 Binlog 做同步
 
 这套同步跑了几个月，没遇到重复或丢失。同步中断就从保存的游标接着拉。重复拉到同一条记录时，按 OpenAlex ID 写入。重试由 Temporal 接手。
 
-> 封面图：[BinaryApe / Flickr](https://www.flickr.com/photos/93001633@N00/4882162452) · CC BY 2.0
+> 封面图：[BinaryApe / Flickr](https://www.flickr.com/photos/93001633@N00/4882162452) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

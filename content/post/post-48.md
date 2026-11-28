@@ -24,8 +24,6 @@ image: /images/post-48-cover.jpg
 3. 在流里穿插业务事件（检索命中的文档、工具调用状态、最终 trace ID），不只是 token。
 4. 处理代理和网关的缓冲问题：很多反向代理默认会 buffer 响应，导致打字机变一坨。
 
-![SSE 流式链路：token 从模型到打字机](/images/post-48-sse-stream.svg)
-
 ## 写一点，flush 一点
 
 Gin 侧，SSE 的核心是手动设置 Header 并 flush：
@@ -157,4 +155,4 @@ while (true) {
 
 SSE 看着简单，就是写一点 flush 一点，但真要做到稳定可用，代理缓冲、心跳保活、取消传播、错误帧、多供应商格式统一，一样都少不了。改造完之后，用户主观体验的提升远大于我们投入的工作量，流式也成了后来所有 LLM 接口的默认输出方式。
 
-> 封面图：[talaakso / Flickr](https://www.flickr.com/photos/23807585@N07/37797004762) · CC BY 2.0
+> 封面图：[talaakso / Flickr](https://www.flickr.com/photos/23807585@N07/37797004762) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

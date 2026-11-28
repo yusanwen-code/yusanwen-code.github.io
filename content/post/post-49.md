@@ -5,7 +5,6 @@ date: 2025-09-25T10:30:00+08:00
 categories: ["AI"]
 tags: ["Prompt","可维护性","LLM"]
 draft: false
-image: /images/post-49-cover.jpg
 description: "Prompt 是代码，按软件工程的方式管理它的版本、测试和复用"
 ---
 
@@ -24,8 +23,6 @@ description: "Prompt 是代码，按软件工程的方式管理它的版本、�
 版本化。每个 Prompt 有名字和版本号，运行时按版本加载，改动走 PR，可追溯。
 
 测试。Prompt 改动必须跑评测集，跟代码一样过 CI。
-
-![Prompt 当代码管：模板树、版本引用、评测守护](/images/post-49-prompt-registry.svg)
 
 ## 模板组织成一棵树
 

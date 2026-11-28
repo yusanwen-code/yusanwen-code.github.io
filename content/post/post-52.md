@@ -21,8 +21,6 @@ description: "统一支付平台计费引擎里，Redis 锁 + Lua 原子扣减�
 
 额度扣减本身也走一段 Lua，把"检查余额 + 扣减"做成原子操作，避免锁内再发多条 Redis 命令。
 
-![商户额度扣减：按商户加锁、看门狗续期、Lua 原子扣减](/images/post-52-redis-lock.svg)
-
 对执行时间可能超过 30 秒的对账导出任务，另有看门狗自动续期。
 
 ## 加锁、续期、释放
@@ -118,4 +116,4 @@ TTL 取业务 P99 的两倍左右比较稳妥。太长，异常时阻塞；太�
 
 这套方案拢共几样东西：唯一 token 加 Lua 释放，合理 TTL 加看门狗，细粒度的 key。但更关键的是心态：承认 Redis 锁在主从切换等异常下不是强一致的。资金系统里，锁是性能优化，数据库唯一约束和定期对账，才是正确性的底线。
 
-> 封面图：[Horia Varlan / Flickr](https://www.flickr.com/photos/10361931@N06/4268291295) · CC BY 2.0
+> 封面图：[Horia Varlan / Flickr](https://www.flickr.com/photos/10361931@N06/4268291295) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

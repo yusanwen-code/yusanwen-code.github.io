@@ -30,8 +30,6 @@ PAID → REFUNDING → REFUNDED
 
 三个关键点：外部传进来的是一个领域事件，比如 PaySucceeded，能不能迁由聚合根自己判断；状态机触发的副作用，账户流水、账单生成、消息发送，要么同事务落库，要么走 Outbox，不能裸调；充值、消费、退款多类型订单复用同一张状态图，差异靠 OrderType 决定允许的事件子集和后置处理器。
 
-![订单状态机转移图](/images/post-08-state-machine.svg)
-
 状态机核心我写成一张转移表，而不是一串 switch：
 
 ```go
@@ -127,4 +125,4 @@ func (h *PayHandler) WxNotify(c *gin.Context) {
 
 状态机的价值，在于把业务规则从散落各处的 if 收敛到一个看得见的地方。后来接入退款、分账、跨境支付，我们都是先在状态图上画好新状态和新事件，再动手写代码，这套顺序帮团队躲开了不少状态错乱的坑。
 
-> 封面图：[Kecko / Flickr](https://www.flickr.com/photos/70981241@N00/7632054886) · CC BY 2.0
+> 封面图：[Kecko / Flickr](https://www.flickr.com/photos/70981241@N00/7632054886) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

@@ -71,8 +71,6 @@ func (s *SearchDatasetTool) Schema() *jsonschema.Schema {
 2. 如果有，逐个执行工具，把结果以 `role=tool` 消息追加到对话历史；
 3. 再次请求模型，直到模型不再调用工具或达到迭代上限。
 
-![Function Calling 执行循环：校验、超时、防死循环都做在循环里](/images/post-38-tool-loop.svg)
-
 ```go
 for iter := 0; iter < maxIter; iter++ {
     resp, err := s.llm.Chat(ctx, msgs, tools)
@@ -118,4 +116,4 @@ for iter := 0; iter < maxIter; iter++ {
 
 Function Calling 的工程化，难点是围绕模型的不确定性做防御：schema 校验、执行隔离、迭代上限、结果裁剪。知识库问答服务用统一的 Tool 接口和执行循环，把这些横切逻辑收敛到框架里。新增业务工具只要实现接口、把描述写好，就能安全地交给模型调用。
 
-> 封面图：[M McBey / Flickr](https://www.flickr.com/photos/158652122@N02/49467795397) · CC BY 2.0
+> 封面图：[M McBey / Flickr](https://www.flickr.com/photos/158652122@N02/49467795397) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

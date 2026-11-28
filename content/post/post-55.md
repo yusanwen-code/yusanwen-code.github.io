@@ -25,8 +25,6 @@ description: "一个人用 Claude Code 交付 Go+Python+Next.js 全栈项目的�
 
 第五步，用 Task 跟踪多步任务，让它自己跑 `go build`、`go test`，失败了读报错自己修。
 
-![Claude Code 全栈交付的五步工作流与分工边界](/images/post-55-claude-workflow.svg)
-
 ## 两份配置
 
 项目根的 `CLAUDE.md` 片段：
@@ -81,4 +79,4 @@ description: "一个人用 Claude Code 交付 Go+Python+Next.js 全栈项目的�
 
 Claude Code 让我这种以后端为主的人，敢一个人扛前端和算法服务。它最擅长样板代码、测试用例、跨文件重构和根据报错自修复；我负责架构、边界和验收。alchemy-furnace 能在业余时间快速做到 46 star，靠的就是这套工作流。
 
-> 封面图：[recursion_see_recursion / Flickr](https://www.flickr.com/photos/39027808@N00/1423312308) · CC BY 2.0
+> 封面图：[recursion_see_recursion / Flickr](https://www.flickr.com/photos/39027808@N00/1423312308) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

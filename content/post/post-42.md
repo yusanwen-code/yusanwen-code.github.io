@@ -19,8 +19,6 @@ description: "Hertz + S3 + eino/pond 构建文档解析与知识图谱服务"
 
 服务基于 Hertz（字节开源的 HTTP 框架）搭，按职责拆成几块。API 层管数据集 CRUD、文档上传、检索接口，用 Hertz 的路由分组和中间件做鉴权、日志、限流。存储层分三份：原始文件放 S3 兼容对象存储（MinIO），元数据存 GaussDB，向量和图谱实体存 MongoDB，向量一个集合，图遍历也靠它。处理层用 eino 编排解析流水线，并发交给 pond，前两篇已经讲过。检索层做向量加关键词的混合召回，支持按数据集、文档、元数据过滤。
 
-![数据集管理服务整体架构：上传直传、Temporal 异步处理、混合检索三条链路](/images/post-42-dataset-architecture.svg)
-
 模块间的依赖注入用 Wire，Service/DAO/Client 各归各层：
 
 ```go
@@ -105,4 +103,4 @@ func (s *SearchService) Search(ctx context.Context, req *SearchReq) (*SearchResp
 
 整个服务拆开看就三件事：上传走对象存储直传，处理走异步工作流，检索做多路召回。Hertz 顶在 API 层，S3 承载原始文件，eino 加 pond 解决解析并发，Temporal 保证任务可靠，GaussDB 和 MongoDB 分别承接元数据和向量图谱。这套架构支撑着知识库问答服务，也给后续的知识图谱和多模态检索留了扩展空间。
 
-> 封面图：[motleypixel / Flickr](https://www.flickr.com/photos/16894864@N05/6239564720) · CC BY 2.0
+> 封面图：[motleypixel / Flickr](https://www.flickr.com/photos/16894864@N05/6239564720) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

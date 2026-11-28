@@ -42,8 +42,6 @@ r.POST("/api/skills", func(c *gin.Context) {
 
 第三步，复杂交互用 Claude Code 细抠。比如融合血统的树形可视化（Promptbreeder 变异算子 + 血统追溯），我在 Claude Code 里打开相关组件，直接说"这里要改成 DAG 布局，节点颜色按代数区分，点击节点展示该代的 Prompt 全文"，它会读现有代码再精准改。
 
-![Vibe Coding 全栈闭环：定契约、搭骨架、细抠交互，外加一条截图回修的反馈回路](/images/post-66-vibe-fullstack.svg)
-
 ## 五个教训
 
 第一，别指望 AI 生成的样式一次到位。布局错乱、响应式断点不对、暗色模式漏色，它经常顾头不顾尾。我的办法是每生成一块就在浏览器里看，不对就截图丢回去让它修。小步快跑，别攒到最后。
@@ -62,4 +60,4 @@ Vibe Coding 没有把前端变成"不需要学"，只是把门槛从"记住所�
 
 后端工程师独立交付前端的最大红利，是契约和实现都能自己掌控，联调成本归零。alchemy-furnace 上线后我反而觉得，至少在产品快速迭代期，这种全栈闭环比前后端分工还快。
 
-> 封面图：[juhansonin / Flickr](https://www.flickr.com/photos/38869431@N00/9791626204) · CC BY 2.0
+> 封面图：[juhansonin / Flickr](https://www.flickr.com/photos/38869431@N00/9791626204) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

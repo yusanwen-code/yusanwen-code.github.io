@@ -21,8 +21,6 @@ description: "统一认证中心中 AppRole 与团队隔离实现多业务线权
 
 团队是隔离边界，数据、配置、成员都按 team_id 隔离，跨团队访问必须显式授权。AppRole 的角色编码（admin/editor/viewer 这类）和对应权限点由应用自己定义，认证中心只存绑定关系，不关心权限点具体是什么意思。
 
-![AppRole + Team 两层权限模型](/images/post-17-approle-team.svg)
-
 ## 查权限就是查一次绑定
 
 绑定关系就一张表，team_id、user_id、app_id 联合唯一，AppRole 字段存的是应用自己定义的角色编码：
@@ -71,4 +69,4 @@ JWT 里带了当前 team_id 和各应用的 role 映射，业务系统在本地�
 
 后来支付平台、数据治理和知识库问答都接了进来。认证中心继续管身份和团队，新应用自己定义角色和权限点，接入时不用改认证中心的表。
 
-> 封面图：[bfi Office Furniture / Flickr](https://www.flickr.com/photos/94689970@N00/5187997234) · CC BY-SA 2.0
+> 封面图：[bfi Office Furniture / Flickr](https://www.flickr.com/photos/94689970@N00/5187997234) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

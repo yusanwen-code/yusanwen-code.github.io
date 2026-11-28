@@ -28,8 +28,6 @@ description: "用预签名 URL 让客户端直传 S3，减轻后端带宽压力"
 
 超过 100MB 的文件走分片上传（CreateMultipartUpload → 各分片预签名 → CompleteMultipartUpload），支持断点续传。
 
-![预签名直传链路：客户端直传 MinIO，后端只签名与校验](/images/post-26-presign-upload.svg)
-
 ## Presign 与 Complete
 
 ```go
@@ -128,4 +126,4 @@ func (h *FileHandler) Complete(c *gin.Context) {
 
 预签名上传把后端从数据通路里摘了出去，只做签名和校验，带宽压力降得非常明显，客户端还能直接用上对象存储的分片和断点续传。配上 file_objects 表的状态机，上传、校验、解析三步衔接得很清楚。大文件场景，我觉得这个模式值得用。
 
-> 封面图：[Aaron Volkening / Flickr](https://www.flickr.com/photos/87297882@N03/52077049549) · CC BY 2.0
+> 封面图：[Aaron Volkening / Flickr](https://www.flickr.com/photos/87297882@N03/52077049549) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

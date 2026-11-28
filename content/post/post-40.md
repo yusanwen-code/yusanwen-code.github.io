@@ -3,7 +3,6 @@ title: "eino 框架实战：高并发文档解析流水线"
 slug: "post-40"
 date: 2025-05-07T10:30:00+08:00
 draft: false
-image: /images/post-40-cover.jpg
 tags: ["eino", "并发", "文档解析"]
 categories: ["AI"]
 description: "用 eino 编排数据集管理服务的文档解析与向量化流水线"
@@ -68,8 +67,6 @@ func (s *Service) IngestBatch(ctx context.Context, docs []*RawDoc) error {
     return group.Wait()
 }
 ```
-
-![eino 两层并发：外层 pond 池控制文档级并发，Chain 内部页级扇出](/images/post-40-eino-pipeline.svg)
 
 ## 落地时的几个决定
 

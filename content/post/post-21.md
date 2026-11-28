@@ -25,8 +25,6 @@ Wire 这边分工也简单。每个类型怎么构造，用 Provider 函数声�
 
 Provider 我们按模块收拢成 ProviderSet，比如 auth 模块的 Service、DAO、Provider 放一个 set，顶层一个 wire.Build 全部汇总。
 
-![Wire 在编译期拼装依赖图，运行时每层只依赖接口](/images/post-21-wire-di.svg)
-
 ## 构造函数直接返回接口
 
 构造函数返回具体类型、上层依赖接口时，得靠 wire.Bind 显式绑一下，多一道手续。我们的做法是让构造函数直接返回接口类型，Bind 基本就用不上了。
@@ -87,4 +85,4 @@ func InitApp() *App {
 
 值不值得为此引一个框架，我的判断看规模：几十个 Service 的中大型项目收益明显；小项目手写初始化可能反而更快，别为了用而用。这套做法后来成了我们团队所有 Go 后端项目的标准做法。
 
-> 封面图：[Unhindered by Talent / Flickr](https://www.flickr.com/photos/26406919@N00/461050192) · CC BY-SA 2.0
+> 封面图：[Unhindered by Talent / Flickr](https://www.flickr.com/photos/26406919@N00/461050192) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

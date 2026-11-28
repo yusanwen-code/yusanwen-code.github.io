@@ -25,8 +25,6 @@ description: "BM25 与向量检索融合提升召回率的实践"
 
 选型没什么可犹豫的：BM25 用 Elasticsearch，我们本来就有 ES 集群；向量用 Qdrant；Rerank 用 bge-reranker-v2-m3 本地部署。
 
-![混合检索：双路召回、RRF 融合、Rerank 精排](/images/post-35-hybrid-retrieval.svg)
-
 ## 双路召回，谁挂了用谁
 
 两路检索并行跑，互不拖累，任一路失败不阻断，降级用另一路的结果：
@@ -221,4 +219,4 @@ Embedding 模型也换过一版。之前用的英文预训练模型对中文召�
 
 回头看，混合检索不是把两路结果拼在一起就完事，功夫在融合和精排这两个环节：BM25 管精确匹配，向量管语义理解，RRF 让两路结果公平合并，Rerank 再做最后一道精细排序。
 
-> 封面图：[luis perez / Flickr](https://www.flickr.com/photos/65092670@N00/3879235872) · CC BY 2.0
+> 封面图：[luis perez / Flickr](https://www.flickr.com/photos/65092670@N00/3879235872) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

@@ -24,8 +24,6 @@ description: "统一支付平台对账模块多维聚合与差异自动处理"
 3. 对账引擎层：以渠道账单为基准，左连接平台订单，逐笔比对四个字段：订单号、金额、状态、时间。差异分为四类：长款（渠道有平台无）、短款（平台有渠道无）、金额不符、状态不符。
 4. 差异处理层：差异自动建单，能自动处理的（如跨日清算）自动核销，不能自动处理的推给运营工单系统，并附带原始凭证。
 
-![对账模块四层：从渠道文件到差异工单](/images/post-12-reconcile-flow.svg)
-
 ## 先聚合，再逐笔比对
 
 聚合查询我用一条 SQL 同时算出四个指标，避免来回扫表：
@@ -162,4 +160,4 @@ func (h *CrossDayHandler) Handle(ctx context.Context, diff Diff) (bool, error) {
 
 上线后每天自动跑一轮对账。能自动核销的差异系统直接处理，剩下的按类型带着凭证进工单，运营可以从原始账单一路查到结果。
 
-> 封面图：[ccPixs.com / Flickr](https://www.flickr.com/photos/86530412@N02/7953227784) · CC BY 2.0
+> 封面图：[ccPixs.com / Flickr](https://www.flickr.com/photos/86530412@N02/7953227784) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

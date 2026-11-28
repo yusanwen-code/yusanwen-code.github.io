@@ -21,8 +21,6 @@ description: "从预签名到分片上传，聊聊数据集服务里的 S3 实�
 
 超过一定阈值的文件（我们设的 32MB）走分片上传（Multipart Upload）：客户端先申请 UploadID，并发上传各个 Part，最后发一个 Complete 请求。断点续传和失败重试都在客户端做掉，后端压力一下子小了很多。
 
-![S3 上传体系：控制面与数据面分开，字节流直达对象存储](/images/post-43-s3-presign-upload.svg)
-
 ## 预签名和分片的代码
 
 后端用的是 AWS SDK for Go v2，MinIO 和各家云厂商的 S3 都兼容这套 API：
@@ -115,4 +113,4 @@ func (h *UploadHandler) ApplyUpload(ctx context.Context, c *app.RequestContext) 
 
 S3 预签名上传说白了就是把"数据面"和"控制面"分开：业务后端只管鉴权和元数据，字节流直接走对象存储。配上分片上传和定时清理，数据集管理服务里大量文档并发入库是稳的，后端的内存和带宽基本不再跟着文件大小涨。
 
-> 封面图：[jdnx / Flickr](https://www.flickr.com/photos/21442511@N08/4423023837) · CC BY 2.0
+> 封面图：[jdnx / Flickr](https://www.flickr.com/photos/21442511@N08/4423023837) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

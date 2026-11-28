@@ -13,8 +13,6 @@ description: "从宠物医疗 SaaS 到企业级 AI 数据平台，一段架构�
 
 从宠物医疗 SaaS 到中台，再到 AI 数据平台，两年八个月，大概走了三段路。
 
-![两年八个月的三段架构演进](/images/post-69-arch-evolution.svg)
-
 ## 先给飞行中的飞机换发动机
 
 2021 年 4 月我加入一家 SaaS 公司，接手的第一个大项目，是把宠物医疗 SaaS 从 fasthttp C/S 架构迁到 go-zero B/S。老系统是个迭代了很多年的单体，所有医院共用一套代码、一个数据库，发版靠手动 FTP，回滚基本靠运气。
@@ -56,4 +54,4 @@ Temporal 把我从手写状态机和重试里解放出来：Activity 失败自�
 
 这条路还在继续。
 
-> 封面图：[M McBey / Flickr](https://www.flickr.com/photos/158652122@N02/49925355486) · CC BY 2.0
+> 封面图：[M McBey / Flickr](https://www.flickr.com/photos/158652122@N02/49925355486) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

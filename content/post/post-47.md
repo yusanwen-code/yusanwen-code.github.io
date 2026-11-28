@@ -23,8 +23,6 @@ image: /images/post-47-cover.jpg
 - 重试：只对明确可重试的错误（429、500、502、503、连接错误、EOF）做指数退避重试；400/401/403 这类业务错误立即抛。流式请求已经吐过 token 的不重试，不然前端会重复看到字。
 - 降级：当某个供应商错误率超过阈值或熔断器打开，自动把请求路由到备用模型；非关键场景（比如标题生成、摘要）甚至可以直接返回降级文案。
 
-![一次 LLM 请求要过的四道关](/images/post-47-llm-resilience.svg)
-
 ## 限流器、重试、熔断器
 
 限流器我们用的是 `golang.org/x/time/rate`，每个供应商+模型一个 Limiter，用一个 map 管起来：
@@ -157,4 +155,4 @@ func (r *Router) callWithBreaker(ctx context.Context, key ModelKey, req ChatRequ
 
 这套东西上线之后，任何一家供应商出问题，知识库问答服务都能"带病工作"，业务侧基本无感。回头看，LLM 集成的稳定性问题，绝大多数不在模型本身，而在它周边的网络和配额。
 
-> 封面图：[wbaiv / Flickr](https://www.flickr.com/photos/9998127@N06/4432362793) · CC BY-SA 2.0
+> 封面图：[wbaiv / Flickr](https://www.flickr.com/photos/9998127@N06/4432362793) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

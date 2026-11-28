@@ -26,8 +26,6 @@ OIDC 在 OAuth2 之上加了身份层，核心要实现四个端点：
 
 授权码模式（Authorization Code）+ PKCE 作为默认，所有 public client 强制 PKCE；client credentials 留给服务间调用。
 
-![OIDC 授权码模式：从跳转登录到签发 token 的完整链路](/images/post-14-oidc-flow.svg)
-
 ## /authorize：先校验，再谈登录
 
 这个端点先做参数校验，再看登录态，没登录就跳登录页，state 带上保证回跳：
@@ -221,4 +219,4 @@ code 一次性使用，加短过期。我设成 60 秒过期、用后即删，�
 
 实现标准 OAuth2/OIDC，工作量大头在把协议里那些 MUST/SHOULD 逐条落到工程里：PKCE、state/nonce、精确 redirect_uri、code 一次性、JWKS 轮换。改造完成后，任何标准 OIDC 客户端（NextAuth、Spring Security、Keycloak adapter）都能直接接入，飞书/企微作为外部 IdP 也能走同一个 OIDC 联邦框架，扩展性比自定义协议好得多：对接这件事，不再需要一对一谈判。
 
-> 封面图：[Strooks-traveller1 / Flickr](https://www.flickr.com/photos/44241312@N08/4059216490) · CC BY-SA 2.0
+> 封面图：[Strooks-traveller1 / Flickr](https://www.flickr.com/photos/44241312@N08/4059216490) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

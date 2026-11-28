@@ -26,8 +26,6 @@ description: "知识库问答服务的分层架构与核心模块设计"
 5. 工具层：MCP 工具调用、Function Calling、外部 API 编排；
 6. 数据层：PostgreSQL 存对话和元数据，Milvus/Qdrant 存向量，Redis 做缓存和会话状态。文档解析和向量化不在本服务里，交给数据集管理服务做（eino + pond 高并发），问答服务只做检索和生成，职责清楚。
 
-![知识库问答服务的六层架构](/images/post-31-llm-arch.svg)
-
 ## 网关入口
 
 路由注册和中间件链长这样：
@@ -115,4 +113,4 @@ SSE 的错误处理是个坑：Header 一旦写出去，就回不去标准 JSON 
 
 回头看，这个服务的价值不在封装了多少个模型，而在把鉴权、检索、上下文、工具调用这些共性能力沉淀成平台，让业务方只需要关心自己的知识库和提示词。统一接入后，Key 管理、成本统计、审计日志都有了着落，新业务接入 LLM 的周期从周级降到了天级。
 
-> 封面图：[robert.claypool / Flickr](https://www.flickr.com/photos/35106989@N08/6780155266) · CC BY 2.0
+> 封面图：[robert.claypool / Flickr](https://www.flickr.com/photos/35106989@N08/6780155266) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

@@ -26,8 +26,6 @@ description: "从单轮 RAG 到多步 Agent 工作流，我们在知识库问答
 
 节点之间用有向图描述，允许条件分支和循环，运行时由一个轻量编排器驱动。每一步的状态写进统一的 `WorkflowState`，节点之间不直接耦合。
 
-![工作流骨架 + Agent 节点的混合编排](/images/post-65-agent-workflow.svg)
-
 核心结构就这么多：
 
 ```go
@@ -96,4 +94,4 @@ Agent 节点内部走 ReAct 循环：模型输出思考 + 工具调用，执行�
 
 下一步我们在试把常用工作流做成模板，让业务方自己拖拽配置，不用每次都找后端写代码。
 
-> 封面图：[ell brown / Flickr](https://www.flickr.com/photos/39415781@N06/7522618254) · CC BY 2.0
+> 封面图：[ell brown / Flickr](https://www.flickr.com/photos/39415781@N06/7522618254) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

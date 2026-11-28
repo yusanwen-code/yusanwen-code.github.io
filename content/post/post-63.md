@@ -158,8 +158,6 @@ else:
     llm_client = UnifiedLLMClient(key_provider=key_provider)
 ```
 
-![API Key 加密与 DEMO_MODE 内存 Mock](/images/post-63-key-crypto-mock.svg)
-
 ## 几处权衡
 
 GCM 的 nonce 绝对不能复用：同一密钥下 nonce 重复会彻底破坏安全性。每次加密都用 `crypto/rand` 生成新 nonce 并随密文一起存，这是标准做法，别图省事儿用自增 ID 当 nonce。
@@ -180,4 +178,4 @@ API Key 加密和 DEMO_MODE 看起来是两件事，本质上都是在"可控边
 
 安全设计不追求绝对，而是把风险分层、把接口留好，让默认配置就足够安全，更高需求可以平滑升级到 KMS。这是我从统一支付平台签名到统一认证中心密钥管理一路积累的习惯。
 
-> 封面图：[archer10 (Dennis) / Flickr](https://www.flickr.com/photos/22490717@N02/44662916642) · CC BY-SA 2.0
+> 封面图：[archer10 (Dennis) / Flickr](https://www.flickr.com/photos/22490717@N02/44662916642) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

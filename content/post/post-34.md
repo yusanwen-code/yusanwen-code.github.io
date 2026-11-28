@@ -29,8 +29,6 @@ light_rag 正好填了这个空。
 
 落地时拆成两个服务：数据集管理服务用 Python（FastAPI）集成 light_rag 做索引构建，知识库问答服务（Go）通过 HTTP 调检索接口。索引数据存 MongoDB，向量存 Qdrant。
 
-![light_rag 的入库与查询两条链路](/images/post-34-lightrag-flow.svg)
-
 ## 索引：入库时抽实体和关系
 
 Python 侧的索引服务，主要活儿是把 light_rag 的存储都指到自己的基础设施上：
@@ -163,4 +161,4 @@ result, err := h.ragClient.Retrieve(ctx, RetrieveRequest{
 
 light_rag 值得选，是因为它位置选得好：夹在传统向量 RAG 和重型 GraphRAG 中间。图谱增强补上了跨文档关联，增量更新和轻量存储又没让索引流程变得难以承受。几百到几千篇文档的企业知识库，它的投入产出比是合适的。至于效果和延迟怎么平衡，检索模式可以切，留给具体场景自己挑。
 
-> 封面图：[archer10 (Dennis) / Flickr](https://www.flickr.com/photos/22490717@N02/21543878609) · CC BY-SA 2.0
+> 封面图：[archer10 (Dennis) / Flickr](https://www.flickr.com/photos/22490717@N02/21543878609) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

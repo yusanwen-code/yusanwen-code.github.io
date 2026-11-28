@@ -19,8 +19,6 @@ description: "用 pond 限制并发、收集错误，平稳跑大批量向量化
 
 向量化天然是两级并发：文档级和 chunk 级。我们干脆用两个 pond 池隔离开，免得两层的 goroutine 互相争抢。
 
-![两级 goroutine 池：文档级与 chunk 级隔离，容量跟着下游 embedding 配额走](/images/post-41-pond-two-level.svg)
-
 ```go
 type Vectorizer struct {
     docPool   *pond.Pool   // 文档级，控制同时处理的文档数
@@ -90,4 +88,4 @@ context 一定要传进去。批量任务跑到一半，用户取消了或者某
 
 向量化是典型的高并发 IO 场景，关键不在"起更多 goroutine"，而在把并发数压到下游能承受的范围内。pond 用很小的 API 成本提供了池化、等待、错误聚合和 context 取消，比手写 channel 加 WaitGroup 省心。数据集管理服务用的就是文档级、chunk 级两个池，吞吐保住了，embedding 服务也没被打垮。
 
-> 封面图：[gliak00 / Flickr](https://www.flickr.com/photos/126219266@N06/30083358625) · CC BY-SA 2.0
+> 封面图：[gliak00 / Flickr](https://www.flickr.com/photos/126219266@N06/30083358625) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

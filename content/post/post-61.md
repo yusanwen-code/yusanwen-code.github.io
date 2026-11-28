@@ -47,8 +47,6 @@ value 是一个 JSON：
 
 这里有个前提，也是整个设计里我最满意的一步：金丹更新是 versioned 的，不是原地改。一个分身引用的是 `(elixir_id, version, content_hash)`，金丹作者改人设，生成的是新版本，分身的 lineage_hash 随之变化，下次对话自动触发重建。"原地更新导致缓存判断复杂"这类问题，从根上就不存在了。
 
-![合成提示词缓存：lineage_hash 命中与重建链路](/images/post-61-prompt-cache.svg)
-
 ## 网关先查，引擎兜底
 
 Go 网关在对话入口先查缓存，未命中才请求 Python 引擎：
@@ -137,4 +135,4 @@ async def synthesize_identity(a: dict, b: dict) -> str:
 
 对用户的体感差异很直接：分身对话的首 token 延迟，基本退化成一次普通 LLM 调用，而不是一次完整的融合流程。
 
-> 封面图：[alexkerhead / Flickr](https://www.flickr.com/photos/26354629@N02/4012739993) · CC BY 2.0
+> 封面图：[alexkerhead / Flickr](https://www.flickr.com/photos/26354629@N02/4012739993) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

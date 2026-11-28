@@ -63,10 +63,8 @@ Agent（智能体）是什么：执行体。能规划、能调用工具、能多
 
 我常跟人画一张图：
 
-![LLM 落地的五层底座](/images/post-75-layers.svg)
-
 企业落地路径也基本是固定的：先用知识库快速见效，一两个月就能上线；过程中顺手积累数据（问答记录、反馈、评测集）；然后把专业流程封装成技能，从能回答走到能办事；数据攒够了再微调，把能力从"借来的"变成"自己的"。
 
 这几个词不是并列的技术名词，是一条递进的路。模型的通用能力是人人平等的起跑线，知识、技能、执行体、数据、专属模型，才是企业拉开差距的底座。这也解释了为什么 AI 应用做深了，最后都变成数据生意和知识管理生意。
 
-> 封面图：[Grand Canyon NPS / Flickr](https://www.flickr.com/photos/Grand_Canyon_NPS/7562931754) · CC BY 2.0
+> 封面图：[Grand Canyon NPS / Flickr](https://www.flickr.com/photos/Grand_Canyon_NPS/7562931754) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

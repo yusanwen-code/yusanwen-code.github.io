@@ -37,8 +37,6 @@ resp = await llm_client.complete(
 )
 ```
 
-![多供应商接入：业务只认 provider + model](/images/post-62-llm-adapter.svg)
-
 ## 适配层本体
 
 Python 引擎里的适配层，基于 httpx，走 OpenAI 兼容协议：
@@ -165,4 +163,4 @@ DeepSeek 和 Kimi 的兼容做得最彻底，几乎零适配。通义的 DashSco
 
 OpenAI 兼容协议把多供应商接入从"每家一套 SDK"变成了"一套 HTTP 加少量 capability 配置"。这层适配更大的价值在守住了业务代码的稳定性：加一个新供应商主要是配置工作，炼丹逻辑和对话逻辑完全不用动。云端国产模型能接，自托管的 VLLM、Ollama 也能接，选择权留给用户和部署者。
 
-> 封面图：[Asurnipal / Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=108237140) · CC BY-SA 4.0
+> 封面图：[Asurnipal / Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=108237140) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

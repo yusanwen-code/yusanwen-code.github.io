@@ -118,4 +118,4 @@ evt.onmessage = (e) => {
 
 我最后把任务状态留在 Go，Python 不直连业务库，内部请求统一签名。Next.js 只和网关打交道。我自己维护这三层时，改 Python 的编排接口也只需要从网关那头联调。
 
-> 封面图：[Me in ME / Flickr](https://www.flickr.com/photos/12357841@N02/9736647550) · CC BY 2.0
+> 封面图：[Me in ME / Flickr](https://www.flickr.com/photos/12357841@N02/9736647550) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

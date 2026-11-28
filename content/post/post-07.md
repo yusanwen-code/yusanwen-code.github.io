@@ -15,8 +15,6 @@ description: "统一支付平台用户端、商户端、管理端三端分离与
 
 我的做法是三端分离、共用一个支付内核：用户端、商户端、管理端各自独立部署，底层共用支付订单、状态机、渠道适配和对账能力。
 
-![三端分离与统一支付内核](/images/post-07-pay-core.svg)
-
 ## 三端，一个内核
 
 接入层用 Gin 起了三个独立服务，各自有自己的路由组和中间件链。用户端对接前端，OAuth2 登录，只有下单、查单、回调接收；商户端对接机构客户的系统，走 AppID/AppSecret 的 OpenAPI 签名认证，提供统一下单、退款、查询；管理端对接运营后台，RBAC 权限，审批、调账、对账导出都在这。
@@ -132,4 +130,4 @@ func MerchantSignAuth(redis *redis.Client, merchantSvc MerchantService) gin.Hand
 
 三端分离拆的其实是"谁在用"和"怎么支付"这两件事：认证、权限、DTO 组装留在接入层，状态机一致性和渠道扩展性收在核心层。支付系统还有条底线：业务代码不许直接改订单状态，所有流转都过状态机校验。
 
-> 封面图：[The City of Toronto / Flickr](https://www.flickr.com/photos/34608255@N08/10056440086) · CC BY 2.0
+> 封面图：[The City of Toronto / Flickr](https://www.flickr.com/photos/34608255@N08/10056440086) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

@@ -15,8 +15,6 @@ description: "在 Gin 中实现 JWT 认证中间件，并将请求日志通过 c
 
 同步写日志会拖慢接口响应。日志结构嵌套深、量又大，放 MySQL 里查询和归档都别扭，我选了 MongoDB，通过 channel 异步写，不阻塞主请求。
 
-![认证与审计日志的处理链](/images/post-06-middleware-log.svg)
-
 ## 把身份塞进 Context
 
 JWT 中间件用 `golang-jwt/jwt/v5`，从 `Authorization` 头解析 token，校验签名和过期时间，再把用户 ID、医院 ID、角色注入 `gin.Context`，后面的 handler 直接取用：
@@ -187,4 +185,4 @@ func LogWriter(ctx context.Context, coll *mongo.Collection, ch <-chan *AccessLog
 
 这两个中间件后来成了我所有 Go Web 项目的基础组件。回头看，主流程都不难，难的全是边角：body 读完要放回，日志要异步但不能丢，token 要能注销，敏感字段要在入口脱敏。边角处理好了，才算能用。
 
-> 封面图：[Tawheed Manzoor / Flickr](https://www.flickr.com/photos/11309626@N02/2309847575) · CC BY 2.0
+> 封面图：[Tawheed Manzoor / Flickr](https://www.flickr.com/photos/11309626@N02/2309847575) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

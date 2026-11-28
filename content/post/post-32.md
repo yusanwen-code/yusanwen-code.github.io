@@ -27,8 +27,6 @@ description: "在 Token 限制内管理多轮对话历史的方案"
 
 另外有条硬规则：系统提示词和 RAG 检索到的内容优先级最高，它们的 Token 先扣，剩下的预算才轮到历史消息。
 
-![多轮对话的上下文组装与裁剪](/images/post-32-context-budget.svg)
-
 ## Token 怎么算，窗口怎么裁
 
 估算和裁剪的代码长这样：
@@ -153,4 +151,4 @@ RAG 内容会挤占历史预算。检索返回的 chunk 数量直接决定留给
 
 我们先用滑动窗口挑出近期消息，再按 Token 数裁剪。之前被裁掉、还可能用到的信息会留在摘要里。加上这层预算之后，几十轮的对话里没再遇到过 Token 超限引起的 400。
 
-> 封面图：[graymalkn / Flickr](https://www.flickr.com/photos/22244945@N00/3278868063) · CC BY 2.0
+> 封面图：[graymalkn / Flickr](https://www.flickr.com/photos/22244945@N00/3278868063) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

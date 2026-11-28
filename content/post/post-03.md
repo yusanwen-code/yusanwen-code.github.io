@@ -19,8 +19,6 @@ description: "宠物医疗 SaaS 系统微服务中 Jaeger 链路追踪的接入�
 
 核心思路一句话能说完：在入口层生成 traceId，通过 HTTP Header 和 gRPC metadata 一路传下去，每个服务处理请求时从 context 里取出 SpanContext，创建子 Span 上报给 Jaeger Agent。
 
-![traceId 在 HTTP 与 gRPC 之间的透传链路](/images/post-03-trace-propagation.svg)
-
 go-zero 自带了 `trace` 包，在 API 层配置一个 Jaeger 上报地址即可自动注入：
 
 ```yaml
@@ -129,4 +127,4 @@ func TracingMiddleware(tracer opentracing.Tracer) gin.HandlerFunc {
 
 全链路追踪的价值不在平时，而在故障时：它把跨服务的黑盒变成可观测的调用链。关键是 context 透传不能有断点，HTTP 入口、gRPC 双向、异步 goroutine 都要覆盖到。踩完这些坑之后，宠物医疗 SaaS 排查一次跨服务故障的平均时间，从小时级降到了分钟级。
 
-> 封面图：[dolbinator1000 / Flickr](https://www.flickr.com/photos/126654539@N08/16164233084) · CC BY 2.0
+> 封面图：[dolbinator1000 / Flickr](https://www.flickr.com/photos/126654539@N08/16164233084) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

@@ -23,8 +23,6 @@ image: /images/post-46-cover.jpg
 
 两个环节都依赖一份标注集。我们从真实用户 query 里抽了 300 条，请领域同事标注：每条 query 对应的标准 chunk 和参考答案。300 条不算多，但覆盖了高频问法、长尾术语、跨文档问题三类，做回归够用了。
 
-![RAG 离线评测：一次跑批，出两组指标](/images/post-46-rag-eval.svg)
-
 ## 指标怎么算
 
 检索指标用 Recall@k 和 MRR。Recall@k 衡量前 k 个结果里有没有标准答案，MRR 还考虑第一个正确结果出现的位置：
@@ -114,4 +112,4 @@ func (e *Evaluator) RunOne(ctx context.Context, caseItem Case) EvalResult {
 
 这套评测后来成了改动前的必答题。知识库问答服务几次大的 Prompt 和切片策略调整，都是它拦住了"感觉变好、实际变差"的改动。要说原则就两条：检索和生成分开评，不然定位不了问题；手里得有一份能持续回归的标注集，每次改动才有数字可比。
 
-> 封面图：[kstepanoff / Flickr](https://www.flickr.com/photos/68732633@N04/7520487412) · CC BY 2.0
+> 封面图：[kstepanoff / Flickr](https://www.flickr.com/photos/68732633@N04/7520487412) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

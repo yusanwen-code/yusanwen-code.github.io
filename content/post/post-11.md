@@ -25,8 +25,6 @@ description: "统一支付平台对账文件用 Excelize StreamWriter 百万行�
 
 再用 goroutine 把"读 DB"和"写 Excel"做成生产者-消费者，通道容量控制在几千行，背压自然形成。
 
-![百万行导出：整条链路都流式](/images/post-11-stream-export.svg)
-
 ## 落到代码上
 
 StreamWriter 的基础用法是这样，关键是记得 `Flush` 结束：
@@ -146,4 +144,4 @@ _ = sw.SetColStyle("D", moneyStyle)
 
 改造后对账导出再没 OOM 过，运营也不再追着要文件。回头看，百万行 Excel 导出的关键是整条链路都流式：数据库流式读、Excel 流式写、对象存储流式传，任何一环攒在内存里都会爆。Excelize 的 StreamWriter 已经把最难的 XML 分片写做掉了，应用层只要把生产和消费解耦，加上背压，就能稳定跑下来。
 
-> 封面图：[NYC Wanderer / Flickr](https://www.flickr.com/photos/10183029@N00/3631902258) · CC BY-SA 2.0
+> 封面图：[NYC Wanderer / Flickr](https://www.flickr.com/photos/10183029@N00/3631902258) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

@@ -30,8 +30,6 @@ description: "用统一接口屏蔽多模型供应商差异的设计"
 3. 模型路由：支持主备模型、按优先级路由、按成本路由，主模型失败时自动降级到备模型；
 4. 能力声明：每个 Provider 声明自己支持的能力（function calling、vision、json mode），路由时据此选择。
 
-![统一 LLM 适配层的整体结构](/images/post-33-llm-adapter.svg)
-
 ## 一个接口，两个方法
 
 接口定义本身很短：
@@ -192,4 +190,4 @@ HuggingFace TGI 的消息格式差异更大，用 `inputs` 而不是 `messages`�
 
 这层抽象的价值就是"变化隔离"：新增一个模型供应商，实现 `LLMProvider` 接口然后注册，上层业务代码一行不动。以 OpenAI 格式为基准也是务实的，大部分新供应商都在主动兼容这个标准。有了这一层，模型切换和降级，跟改一条路由配置是一个难度的事。
 
-> 封面图：[kewl / Flickr](https://www.flickr.com/photos/58411470@N00/7006904747) · CC BY 2.0
+> 封面图：[kewl / Flickr](https://www.flickr.com/photos/58411470@N00/7006904747) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

@@ -47,8 +47,6 @@ description: "统一支付平台动态计费引擎从硬编码到配置化的演
 }
 ```
 
-![一条策略的求值过程：规则从上到下，命中即算](/images/post-10-policy-eval.svg)
-
 ## 求值器自己写
 
 引擎入口是 `Calculator`：从订单上下文抽维度，策略按优先级排好，规则链依次求值，命中第一条就返回：
@@ -164,4 +162,4 @@ func (c *Calculator) apply(ctx context.Context, action Action, d Dimension) (dec
 
 这套引擎上线之后，新商户的费率配置从"排期等开发"变成运营后台自助，几分钟搞定。每笔手续费都带着规则版本，对账和客诉处理都轻松了不少。规则引擎这事，我的体会是不必追求大而全：能覆盖业务、能调试、能灰度，就够了。
 
-> 封面图：[Ralf Steinberger / Flickr](https://www.flickr.com/photos/145472109@N04/32920934354) · CC BY 2.0
+> 封面图：[Ralf Steinberger / Flickr](https://www.flickr.com/photos/145472109@N04/32920934354) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

@@ -25,8 +25,6 @@ MCP 的核心是三类原语：
 
 我们的架构是：知识库问答服务作为 MCP Client，通过 stdio 或 SSE 连接多个 MCP Server。工具注册时不再硬编码 Schema，而是启动时 `list_tools` 拉取，再转换成各家 LLM 的 Function Calling 格式。这样加一个工具就是部署一个 Server，主服务不用动。
 
-![MCP 接入架构：client 与 server 解耦，注册即插即用](/images/post-64-mcp-arch.svg)
-
 知识库问答服务中 MCP Client 的简化封装：
 
 ```go
@@ -93,4 +91,4 @@ MCP 不是又一个 Agent 框架，而是一套让模型和工具解耦的协议
 
 下一个值得关注的问题：当工具数量上百之后，怎么做路由、权限和版本治理。
 
-> 封面图：[ell brown / Flickr](https://www.flickr.com/photos/39415781@N06/8654687733) · CC BY 2.0
+> 封面图：[ell brown / Flickr](https://www.flickr.com/photos/39415781@N06/8654687733) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

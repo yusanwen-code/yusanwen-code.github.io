@@ -80,10 +80,7 @@ Claude Code 的 add-dir 可以把多个项目目录加进同一个会话，三�
 
 一个复杂任务在我这里是这样的节奏（示意）：
 
-```mermaid
-flowchart LR
-    T1["探索 + 脑暴"] --> T2["方案 + spec"] --> T3["实施计划"] --> T4["执行三仓"] --> T5["评审 · 验证 · 部署"]
-```
+我先摸清代码和需求，再定方案、写 spec。把计划拆到三个仓库分别执行，最后一起评审、验证、部署。
 
 | 环节 | 干什么 | 用时 |
 |---|---|---|
@@ -101,4 +98,4 @@ flowchart LR
 
 真正快的不是写代码那一下，而是不返工。
 
-> 封面图：[jurvetson / Flickr](https://www.flickr.com/photos/jurvetson/6858583426) · CC BY 2.0
+> 封面图：[jurvetson / Flickr](https://www.flickr.com/photos/jurvetson/6858583426) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

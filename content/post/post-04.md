@@ -17,8 +17,6 @@ description: "用 buffered channel 做用户行为异步上报的设计、背压
 
 我决定用 buffered channel 加后台 worker 做异步上报。
 
-![埋点异步上报的整体链路](/images/post-04-channel-reporter.svg)
-
 ## 一个 channel，一组 worker
 
 整体结构很简单：HTTP handler 把埋点事件扔进一个 buffered channel，立即返回 200；后台启动一组 worker goroutine 从 channel 消费，批量写入数据库。要调的参数就两个，channel 容量和 worker 数量，按吞吐能力定。我们初始设了 10000 缓冲、10 个 worker。
@@ -131,4 +129,4 @@ func (r *Reporter) Close() {
 
 上线后我们把 channel 水位和丢弃数都放进了监控。我后来又把这套写法用到了操作日志和通知推送里，仍然保留批量写入和停机时的收尾逻辑。
 
-> 封面图：[conner395 / Flickr](https://www.flickr.com/photos/91779914@N00/4870254022) · CC BY 2.0
+> 封面图：[conner395 / Flickr](https://www.flickr.com/photos/91779914@N00/4870254022) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

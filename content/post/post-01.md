@@ -15,7 +15,7 @@ description: "宠物医疗 SaaS 系统从 fasthttp 长连接到 go-zero B/S 微�
 
 2023 年我们决定迁到 B/S 架构，浏览器直接访问，后端选了 go-zero。
 
-![宠物医疗 SaaS 从 C/S 到 B/S 的架构变化](/images/post-01-cs-to-bs.svg)
+旧客户端和服务端之间的长连接改成了浏览器到网关的 HTTP 请求。网关再通过 gRPC 调用具体的业务服务。
 
 ## 怎么拆的
 
@@ -92,4 +92,4 @@ func NewServiceContext(c config.Config) *ServiceContext {
 
 从 fasthttp C/S 迁到 go-zero B/S，最大的收益不是性能，是交付节奏。浏览器即开即用，发版不再依赖客户端升级；微服务拆分之后，单个服务可以独立部署。go-zero 的工具链和治理能力，让我们在没有专职中间件团队的情况下也能把微服务跑起来，这对中小团队很实在。
 
-> 封面图：[cbowns / Flickr](https://www.flickr.com/photos/15417585@N00/2414578731) · CC BY-SA 2.0
+> 封面图：[cbowns / Flickr](https://www.flickr.com/photos/15417585@N00/2414578731) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

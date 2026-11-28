@@ -19,8 +19,6 @@ description: "数据集管理服务里用 LLM 做实体关系抽取的工程实�
 
 整条链路分四步：切片 → 实体抽取 → 关系抽取 → 实体对齐。
 
-![从学术 PDF 到知识图谱：切片、实体抽取、关系抽取、实体对齐四步流水线](/images/post-44-kg-pipeline.svg)
-
 切片不按固定 token 数硬切，按章节和段落边界切，保证一个语义单元不被拆碎。实体和关系抽取交给 LLM，原因很直接：学术领域的术语（模型名、数据集名、指标名）NER 模型很难覆盖全，而且关系类型是开放的，不适合提前写死 schema。
 
 实体对齐是真正的难点。同一个实体在不同论文里写法五花八门："BERT"、"BERT-base"、"Devlin 等人提出的 BERT"，不做一次规范化，图里会堆满重复节点。
@@ -110,4 +108,4 @@ INSERT EDGE cites(evidence) VALUES "bert_base"->"attention_is_all_you_need":("..
 
 从非结构化文档构建知识图谱，工程上比算法更难的是"降噪"和"对齐"。LLM 做开放抽取召回高，但得靠 Evidence 校验、实体对齐、类型规则把幻觉压下去。最后我们让图谱和向量检索互补：向量负责找相关段落，图谱负责沿关系扩展，知识库问答服务的多跳问答质量有肉眼可见的提升。
 
-> 封面图：[Neal. / Flickr](https://www.flickr.com/photos/31878512@N06/3839707719) · CC BY 2.0
+> 封面图：[Neal. / Flickr](https://www.flickr.com/photos/31878512@N06/3839707719) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

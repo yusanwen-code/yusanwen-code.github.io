@@ -28,8 +28,6 @@ description: "数据治理服务中原始文件到结构化论文元数据的治
 
 各层之间通过任务表和消息队列解耦。原始文件永远不修改，所有解析结果挂在 file_id 下，出了问题随时能追溯。
 
-![数据治理四层链路：原始文件、解析、清洗、元数据](/images/post-25-governance-pipeline.svg)
-
 ## 文件对象与解析路由
 
 文件在系统里的身份，是这么记录的：
@@ -94,4 +92,4 @@ pdfplumber 对双栏排版、数学公式、上下标经常串行；GROBID 基�
 
 原始文件保留一份，解析和清洗可以分开看日志、各自重试。碰到新来源时，先在出问题的那一段加规则，下游仍按原来的格式读结果。
 
-> 封面图：[Barta IV / Flickr](https://www.flickr.com/photos/98640399@N08/10030588973) · CC BY 2.0
+> 封面图：[Barta IV / Flickr](https://www.flickr.com/photos/98640399@N08/10030588973) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

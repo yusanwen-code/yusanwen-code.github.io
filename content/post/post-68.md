@@ -17,8 +17,6 @@ description: "从宠物医疗 SaaS 系统到 AI 数据平台，我总结的线�
 
 坑踩得够多之后，我形成了一套固定的排障顺序：先看监控定边界，再查链路定位置，最后翻日志看细节。顺序反了，就是在大海里捞针。
 
-![排障三步：监控定边界、链路定位置、日志看细节](/images/post-68-triage-steps.svg)
-
 ## 先看监控：把边界画出来
 
 告警来了先别急着登机器，先在 Grafana 上回答三个问题：影响面多大（单用户还是全量）、从什么时候开始（发版后还是突发）、哪个指标异常（错误率、延迟、CPU、内存、队列堆积）。
@@ -77,3 +75,5 @@ trace 定位到具体服务和时段后，去 ELK 用 `trace_id: "xxx"` 精确�
 ## 报警时我先查什么
 
 告警响了，我先看监控上哪个指标开始偏，再去追对应请求，沿 trace 找到耗时或报错的那一步。定位到服务之后，才按请求 ID 去翻它的日志。碰上刚发版的故障，会先按前面说的回滚。
+
+> 封面图：[Datacenter Server Racks，Carl Lender / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_%2822370909788%29.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)（缩小尺寸）

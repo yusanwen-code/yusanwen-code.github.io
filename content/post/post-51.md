@@ -81,8 +81,6 @@ err := db.WithContext(ctx).Create(&patient).Error
 
 那次 5 秒卡顿，我们在 Jaeger UI 里用 `minDuration=3s` 过滤，把所有超过 3 秒的 trace 捞出来，根因基本就摆在瀑布图上了。
 
-![病历保存链路的 span 瀑布：AI 判读冷启动吃掉 4 秒](/images/post-51-jaeger-waterfall.svg)
-
 病历保存链路会同步调用 AI 影像判读服务，这个服务冷启动时加载模型要 4 秒多，而前端在同步等结果。改法是把 AI 调用改成异步落库加回调通知，改完 P99 立刻降到几百毫秒。
 
 ## 其他几个坑
@@ -99,4 +97,4 @@ err := db.WithContext(ctx).Create(&patient).Error
 
 那次以后，跨服务请求一慢，我一般先打开 Jaeger，找耗时最长的 span，再拿它的 trace ID 去翻对应服务的日志。
 
-> 封面图：[somegeekintn / Flickr](https://www.flickr.com/photos/66335021@N00/3709203268) · CC BY 2.0
+> 封面图：[somegeekintn / Flickr](https://www.flickr.com/photos/66335021@N00/3709203268) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
