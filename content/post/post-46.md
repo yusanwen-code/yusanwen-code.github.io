@@ -110,7 +110,7 @@ func (e *Evaluator) RunOne(ctx context.Context, caseItem Case) EvalResult {
 
 第四个是框架取舍。RAGAS、TruLens 这类都看过，RAGAS 概念清晰，但在中文和企业术语上，它的指标和人工判断偏差不小。最后我们只借鉴了它的指标定义，Prompt 自己写，可控性更好。
 
-## 后来
+## 改 Prompt 前先跑评测
 
 这套评测后来成了改动前的必答题。知识库问答服务几次大的 Prompt 和切片策略调整，都是它拦住了"感觉变好、实际变差"的改动。要说原则就两条：检索和生成分开评，不然定位不了问题；手里得有一份能持续回归的标注集，每次改动才有数字可比。
 

@@ -217,7 +217,7 @@ code 一次性使用，加短过期。我设成 60 秒过期、用后即删，�
 
 还有一条经验：别自己造 JWT 轮子。我签发用 `golang-jwt/jwt/v5`，JWK 处理用 `lestrrat-go/jwx`，两个都是社区主流，省得自己手写 base64 和 JSON 序列化时漏掉边界条件。
 
-## 后来
+## 实现时容易漏掉的协议要求
 
 实现标准 OAuth2/OIDC，工作量大头在把协议里那些 MUST/SHOULD 逐条落到工程里：PKCE、state/nonce、精确 redirect_uri、code 一次性、JWKS 轮换。改造完成后，任何标准 OIDC 客户端（NextAuth、Spring Security、Keycloak adapter）都能直接接入，飞书/企微作为外部 IdP 也能走同一个 OIDC 联邦框架，扩展性比自定义协议好得多：对接这件事，不再需要一对一谈判。
 

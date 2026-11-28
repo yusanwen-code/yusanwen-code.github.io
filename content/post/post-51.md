@@ -95,8 +95,8 @@ err := db.WithContext(ctx).Create(&patient).Error
 
 第四，别把大对象塞进 span attribute，请求体只记摘要和 ID，不然 Jaeger 查询本身会很慢。
 
-## 后来
+## 查一次慢请求
 
-那次排查之后我养成一个习惯：任何一次跨服务的慢请求，先开 Jaeger 看瀑布图，而不是翻日志。链路追踪的价值不在"接了"，而在用它解决具体问题。Trace 就是微服务时代的调试器，没有它，十多个 gRPC 服务之间的调用就是一个黑盒。
+那次以后，跨服务请求一慢，我一般先打开 Jaeger，找耗时最长的 span，再拿它的 trace ID 去翻对应服务的日志。
 
 > 封面图：[somegeekintn / Flickr](https://www.flickr.com/photos/66335021@N00/3709203268) · CC BY 2.0

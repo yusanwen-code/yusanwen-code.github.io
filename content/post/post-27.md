@@ -122,7 +122,7 @@ func RunRuleActivity(ctx context.Context, datasetID int64, r QualityRule) (RuleR
 
 最后一条很朴素：大表 SQL 检查不要在主 MySQL 上跑，全部路由到 StarRocks，别碰线上交易库。
 
-## 后来
+## 怎么加一条检查规则
 
 规则做成配置、检查交给 Temporal 编排之后，新增一条规则就是加一行配置和一个 Activity 分支，不用发版。持久化、重试、信号这些机制，让长耗时、要人工介入的检查流程变得可靠。数据治理这件事，也从「事后救火」挪到了「事前卡口」。
 

@@ -95,6 +95,6 @@ GORM 的 Transaction 回调里 panic 会被 recover 并回滚，但 recover 管�
 
 至于"context 该不该携带请求范围之外的数据"这个老争论：事务句柄确实是请求范围内的，又需要跨层透传，这个场景用 ctx 比把 tx 塞进每个方法签名实用。我站 ctx 这边。
 
-## 后来
+## 事务改造后的 DAO 签名
 
 Context 透传事务之后，DAO 层保持只依赖 ctx 的干净签名，Service 用 WithTx 把业务逻辑一包，原子性就有了。配合 GORM 自带的 savepoint 嵌套事务，统一认证中心里大部分多表写操作都走这套模式，可读性和可测试性都比手动透传 tx 强。

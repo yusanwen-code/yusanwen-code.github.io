@@ -77,7 +77,7 @@ description: "一个人用 Claude Code 交付 Go+Python+Next.js 全栈项目的�
 
 第五，尽量用增量 Edit 而不是整体 Write。diff 清晰，跑偏了当场就能发现。
 
-## 后来
+## 哪些步骤值得交给工具
 
 Claude Code 让我这种以后端为主的人，敢一个人扛前端和算法服务。它最擅长样板代码、测试用例、跨文件重构和根据报错自修复；我负责架构、边界和验收。alchemy-furnace 能在业余时间快速做到 46 star，靠的就是这套工作流。
 

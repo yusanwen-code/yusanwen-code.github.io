@@ -183,7 +183,7 @@ func LogWriter(ctx context.Context, coll *mongo.Collection, ch <-chan *AccessLog
 
 第四个是 JWT 的注销。JWT 无状态，token 在过期前没法主动作废。我们在 Redis 里维护黑名单：退出登录或改密码时把 jti 加进去，TTL 设成剩余有效期。代价是每个请求多一次 Redis 查询，我觉得值。
 
-## 后来
+## 后来复用时保留的细节
 
 这两个中间件后来成了我所有 Go Web 项目的基础组件。回头看，主流程都不难，难的全是边角：body 读完要放回，日志要异步但不能丢，token 要能注销，敏感字段要在入口脱敏。边角处理好了，才算能用。
 

@@ -114,7 +114,7 @@ func DeductQuota(ctx context.Context, rdb redis.Cmdable, merchantID string, amou
 
 TTL 取业务 P99 的两倍左右比较稳妥。太长，异常时阻塞；太短，提前过期。
 
-## 后来
+## 锁适合用到哪里
 
 这套方案拢共几样东西：唯一 token 加 Lua 释放，合理 TTL 加看门狗，细粒度的 key。但更关键的是心态：承认 Redis 锁在主从切换等异常下不是强一致的。资金系统里，锁是性能优化，数据库唯一约束和定期对账，才是正确性的底线。
 
