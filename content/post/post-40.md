@@ -3,6 +3,7 @@ title: "eino 框架实战：高并发文档解析流水线"
 slug: "post-40"
 date: 2025-05-07T10:30:00+08:00
 draft: false
+image: /images/post-40-cover.jpg
 tags: ["eino", "并发", "文档解析"]
 categories: ["AI"]
 description: "用 eino 编排数据集管理服务的文档解析与向量化流水线"
@@ -83,3 +84,5 @@ func (s *Service) IngestBatch(ctx context.Context, docs []*RawDoc) error {
 ## 从串行改成按页并行 {#后来}
 
 eino 帮我们把文档处理从一串耦合的函数调用，变成了显式的、可并发的流水线。组件化之后每个阶段都能独立替换和测试，Graph 的扇入扇出让页级并行写起来很干净。数据集管理服务用 eino 编排解析、用 pond 控制批量并发，两层配合后批量导入的吞吐比早期串行实现有了数量级提升，代码反而更好读了。
+
+> 封面图：[Book scanner digitization National library of the Czech republic，Skot / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Book_scanner_digitization_National_library_of_the_Czech_republic.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)（缩放并压缩）

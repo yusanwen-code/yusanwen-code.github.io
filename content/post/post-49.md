@@ -5,6 +5,7 @@ date: 2025-09-25T10:30:00+08:00
 categories: ["AI"]
 tags: ["Prompt","可维护性","LLM"]
 draft: false
+image: /images/post-49-cover.jpg
 description: "Prompt 是代码，按软件工程的方式管理它的版本、测试和复用"
 ---
 
@@ -134,3 +135,5 @@ func TestRAGAnswerV3_RefusesWhenNoEvidence(t *testing.T) {
 ## 用评测验证 Prompt 改动 {#后来}
 
 现在改知识库问答的 Prompt，可以直接在文件里改模板、走代码评审，然后用评测集比较新旧版本。出了问题也能查到当时用的是哪个版本。以前这些字符串散在代码里，改一处得先找清楚谁在用。
+
+> 封面图：[Example of copyedited manuscript，Phoebe / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Example_of_copyedited_manuscript.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)（缩放并压缩）

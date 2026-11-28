@@ -3,6 +3,7 @@ title: "RBAC 权限模型：用户-团队-角色的设计与落地"
 slug: "post-18"
 date: 2024-05-29T10:30:00+08:00
 draft: false
+image: /images/post-18-cover.jpg
 tags: ["RBAC","权限","账号中台"]
 categories: ["认证"]
 description: "统一认证中心中用户-团队-角色 RBAC 模型的设计与落地"
@@ -70,3 +71,5 @@ ListUserPermissions 做的事不复杂：先查出用户在这个团队、这个
 ## 人员变动时怎么改权限 {#后来}
 
 这套模型落地之后，人员的入转调离只需要在一处改权限，审计也能统一导出。配上 AppRole 的应用自治和带版本号的权限缓存，安全管控是统一的，业务线的灵活性也保住了。这套用户-团队-角色-权限的模型后来还复用到了 alchemy-furnace 开源项目里，换了个场景，依然适用。
+
+> 封面图：[Office cabinet keys，Neil / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Office_cabinet_keys.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

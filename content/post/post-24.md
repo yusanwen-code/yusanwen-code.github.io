@@ -3,6 +3,7 @@ title: "Go 事务通过 Context 透传由 DAO 层感知的设计"
 slug: "post-24"
 date: 2024-08-30T10:30:00+08:00
 draft: false
+image: /images/post-24-cover.jpg
 tags: ["事务","Context","DAO"]
 categories: ["Go"]
 description: "用 Context 透传 GORM 事务，让 Service 与 DAO 解耦"
@@ -97,3 +98,5 @@ GORM 的 Transaction 回调里 panic 会被 recover 并回滚，但 recover 管�
 ## 事务改造后的 DAO 签名 {#后来}
 
 Context 透传事务之后，DAO 层保持只依赖 ctx 的干净签名，Service 用 WithTx 把业务逻辑一包，原子性就有了。配合 GORM 自带的 savepoint 嵌套事务，统一认证中心里大部分多表写操作都走这套模式，可读性和可测试性都比手动透传 tx 强。
+
+> 封面图：[Accounting book，Øyvind Holmstad / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Accounting_book.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)（缩放并压缩）

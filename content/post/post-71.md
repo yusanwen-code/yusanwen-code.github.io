@@ -3,6 +3,7 @@ title: "一次聊需求，三仓同落地：我的 superpowers 全栈开发工�
 slug: "post-71"
 date: 2026-08-27T09:00:00+08:00
 draft: false
+image: /images/post-71-cover.jpg
 tags: ["AI 全栈", "工作流", "效率"]
 categories: ["随笔"]
 description: "用 Claude Code 的 superpowers 工作流，把跨仓库需求从脑暴聊到前后端同步落地。"
@@ -75,3 +76,5 @@ brainstorming 最反直觉的一条规则是：一次只问一个问题。
 ## 建议
 
 如果你也在用 AI 写代码，别只停留在"让它写函数"的层面。试试把流程也交给它：从一个小需求开始，完整走一遍 brainstorming → 方案对比 → spec → 计划 → 实现。第一次会不习惯"一次只问一个问题"，但跑完一个需求你就会发现，多花在澄清上的半小时，会在联调阶段加倍省回来。
+
+> 封面图：[Pair Programming 3，Vajrapani666 / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pair_Programming_3.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)（缩放并压缩）

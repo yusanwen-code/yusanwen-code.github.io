@@ -3,6 +3,7 @@ title: "Claude Code 的 Workflow 功能：6 任务分 4 波，多 Agent 并行�
 slug: "post-73"
 date: 2026-08-27T22:30:00+08:00
 draft: false
+image: /images/post-73-cover.jpg
 tags: ["AI 全栈", "Agent", "工作流"]
 categories: ["AI"]
 description: "一个 141 行的 mjs 脚本，把 6 个开发任务、4 个波次、多个 AI Agent 编排起来，并行开发炼丹炉横跨三端的大功能。"
@@ -71,3 +72,5 @@ Wave A 三个任务互不依赖：前端改入口、Python 改链路、Python �
 - 上下文隔离是并行的前提。每个 Agent 只拿自己的任务片段，看不到其他任务的 prompt：专注 + 不越界。
 
 这个脚本不是银弹：它适合任务边界清晰、文件可隔离、有测试兜底的场景。如果任务互相纠缠，先拆任务再谈并行。项目、计划文档和完整脚本都在 [GitHub](https://github.com/yusanwen-code/alchemy-furnace) 上，Wave A 的并行底座写法可以直接抄。
+
+> 封面图：[Scrumban task board example，Dr ian mitchell / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Scrumban_task_board_example.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
