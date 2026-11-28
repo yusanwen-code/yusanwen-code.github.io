@@ -80,6 +80,6 @@ func (s *Service) IngestBatch(ctx context.Context, docs []*RawDoc) error {
 
 可观测性。eino 支持 callback，我们注册了全局 callback，在每个节点开始/结束时打点，配合 Jaeger 把一次文档处理的各阶段耗时串成一条 trace。定位瓶颈很直观，通常最慢的就是 OCR 和 embedding。
 
-## 从串行改成按页并行
+## 从串行改成按页并行 {#后来}
 
 eino 帮我们把文档处理从一串耦合的函数调用，变成了显式的、可并发的流水线。组件化之后每个阶段都能独立替换和测试，Graph 的扇入扇出让页级并行写起来很干净。数据集管理服务用 eino 编排解析、用 pond 控制批量并发，两层配合后批量导入的吞吐比早期串行实现有了数量级提升，代码反而更好读了。

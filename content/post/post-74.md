@@ -51,7 +51,7 @@ Claude Code 的 Workflow 里每个子 Agent 可以独立指定模型档位和努
 
 ## 用最少的 token 做最难的任务
 
-说白了就一条：把大部分任务变简单，让高模型 token 只花在"决定"上，不花在"执行"上。
+我会先把接口、验收条件和测试用例写下来。等这几处定了，再把机械性的修改交给成本较低的模型。
 
 几个真实管用的杠杆：
 
@@ -82,6 +82,6 @@ Claude Code 的 Workflow 里每个子 Agent 可以独立指定模型档位和努
 
 用下来我的感觉是：判断性的活给最贵的模型，机械的活给最便宜的；任务写得清就可以降档，失败超过两次就升级，别耗着。
 
-模型分级省的不是高模型的钱，是浪费在错模型上的钱。最难的活依然要最贵的模型，但反过来也成立：大部分活之所以难，是因为你没把它写清楚。把任务写清楚，是高模型 token 花得最值的地方。
+如果连续两次修不对，我先看任务里有没有漏条件。条件已经够清楚，再换更强的模型继续。
 
 > 封面图：[Krzysztof Golik / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Clock_gears_in_the_St_Maximus_church_in_Magnac-Laval_02.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

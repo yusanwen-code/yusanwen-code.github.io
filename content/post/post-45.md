@@ -123,7 +123,7 @@ _, err := coll.UpdateOne(ctx, filter, update)
 
 第三个坑在连接池。Hertz 服务同时连两个库，初期 Mongo 池子开太大，连接数被打满。把 Mongo 的 `maxPoolSize` 压到 100，GaussDB 侧用 GORM 的 `SetMaxIdleConns/SetMaxOpenConns` 控制，再配合 KubeSphere 的资源限额，才稳下来。
 
-## 两种库最后各存什么
+## 两种库最后各存什么 {#后来}
 
 回头看，这两个库在这个服务里各管一摊：强一致、要事务、要报表的核心元数据给 GaussDB；schema 多变、写多读少、嵌套深的解析中间态给 MongoDB。选型比的从来不是"哪个数据库更先进"，而是把数据按访问模式切开，让每一类数据落在它最舒服的存储里。
 

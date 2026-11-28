@@ -78,7 +78,7 @@ func (s *VerifyService) SendCode(ctx context.Context, channel, target string) er
 
 第三个是防刷。Provider 外面包了一层限流：同一手机号 60 秒内只能发一次，一天最多 10 条，防止发送接口被人滥用。
 
-## 再接一家供应商
+## 再接一家供应商 {#后来}
 
 这套抽象做完，通知通道从硬编码变成了配置：新增一家供应商，实现接口、注册进工厂，业务代码零改动。
 

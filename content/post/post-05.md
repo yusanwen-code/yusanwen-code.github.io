@@ -131,7 +131,7 @@ func (m *MultiLevelCache) GetWithLoad(ctx context.Context, key string,
 
 第四个是内存控制。go-cache 没有容量上限，key 无限增长迟早 OOM。我一开始在 Set 时检查 key 数量，超了阈值就调 DeleteExpired 主动清。后来干脆换成 freecache，自带容量限制和 LRU 淘汰，省心。
 
-## 哪些数据适合放本地
+## 哪些数据适合放本地 {#后来}
 
 多级缓存只适合读多写少、能容忍短暂不一致的数据。这套跑下来，真正起决定作用的判断是先按一致性要求给数据分级，再决定谁能进本地缓存。分级立住了，TTL 怎么设、空值怎么防、singleflight 用在哪，都是顺手的工程活。
 

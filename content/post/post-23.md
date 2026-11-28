@@ -128,7 +128,7 @@ state 必须一次性消费，回调里立刻 Del，防重放；只存 Redis 不
 
 最后是 token 的琐碎账：飞书的 app_access_token 和 user_access_token 是两个东西，别拿错；企业微信的 access_token 有有效期和频次限制，得做缓存。
 
-## 再接一种 OAuth 登录
+## 再接一种 OAuth 登录 {#后来}
 
 三个平台收进一个 Provider 接口之后，再接钉钉或者自定义 OIDC 应用，实现两个方法就能上。账号绑定的核心就是 user_identities 这张关系表加 state 机制，剩下的活，是对各家文档细节的耐心。
 

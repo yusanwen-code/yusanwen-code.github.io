@@ -51,7 +51,7 @@ description: "提示词构建、群聊调度、模型调用编排，从 Go 网�
 | 提示词构建、模型调用、重试 | Python |
 | 记忆检索策略与记忆提案 | Python 提案 → Go 校验落库 |
 
-说白了：Go 不再选择发言人、不再分类对话意图、不再拼 prompt，也不再管轮次策略。前端仍然只调 Go、只消费 Go 的 SSE。对前端来说契约没变，变的是 SSE 背后的调度从 Go 挪进了图里。
+选发言人、分类意图、拼 prompt 和管理轮次都挪到了 Python。前端继续请求 Go 的接口，并从原来的 SSE 读取事件。
 
 边界里我最在意的一条：凭据不进图状态。API key、解密后的凭据走 LangGraph 的 `context_schema`（RuntimeContext：模型网关、凭据、调试开关、取消旗标），与图状态彻底分离：它们绝不进入图状态、SQLite checkpoint、对外事件和日志。图状态里只有快照：历史、道人、金丹、记忆、模型引用，都是 Go 在发起一轮 run 时传进来的不可变快照。
 
@@ -136,6 +136,6 @@ feat(chat): persist orchestration runs idempotently
 - 确定性与概率性分离，是 Agent 系统的地基。能写成代码的绝不调模型；需要模型的环节（Supervisor）只出可校验的结构化计划，失败可回退。开头那个报数 bug，本质就是没有这层分离。
 - 契约先行让两端各自演进。11 个类型化事件 + run_id 幂等 + 快照式输入，Go 和 Python 之间只有契约没有纠缠；Go 仍然是数据的事实源，Python 在快照上做编排，记忆用提案-校验的方式回流。
 
-这次重构真正的收益在后面：工具调用、人工审批中断（`permission_required` 事件已在契约里预留）、长任务规划、更复杂的多 Agent 协作，这些以后都是"在图里加节点"，不再需要动 Go。架构分层的意义不是当下的优雅，是把未来的变化留在了便宜的地方。
+以后加入工具调用或长任务规划时，我会先看能不能在 Python 的会话图里完成。比如人工审批，事件契约已经留了 `permission_required`，后续可以从这个事件接起中断和恢复。
 
 > 封面图：[Programming code，Martin Vorel / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Programming_code.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)（缩小尺寸）

@@ -1,25 +1,23 @@
 ---
-title: "极客工具推荐"
+title: "我平时用的开发工具"
 slug: "geek-tools"
 date: 2023-06-01T08:00:00+08:00
 draft: false
 tags: ["工具", "效率", "极客"]
 categories: ["推荐"]
-description: "分享一些提升效率的极客工具"
+description: "终端、编辑器和几个常用的命令行工具。"
 ---
-
-## 我的极客工具箱
 
 ### 终端
 
 - **Alacritty** — GPU 加速的终端模拟器
-- **tmux** — 终端复用神器
-- **zsh + oh-my-zsh** — 最强 Shell
+- **tmux** — 在同一个终端会话里留几个窗口
+- **zsh + oh-my-zsh** — 命令行环境
 
 ### 编辑器
 
-- **Neovim** — Vim 的现代版
-- **VS Code** — 全能编辑器
+- **Neovim** — 习惯 Vim 键位时用的编辑器
+- **VS Code** — 另一个常用的代码编辑器
 
 ### 开发工具
 
@@ -29,6 +27,4 @@ description: "分享一些提升效率的极客工具"
 | Git | 版本控制 |
 | jq | JSON 处理 |
 | fzf | 模糊搜索 |
-| ripgrep | 极速搜索 |
-
-> 工欲善其事，必先利其器。
+| ripgrep | 在项目目录里搜文本 |

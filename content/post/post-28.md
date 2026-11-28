@@ -118,7 +118,7 @@ sink {
 - 多数据源最容易出的事故，就是「在事务里查了 StarRocks」或者「把分析 SQL 打到 MySQL」。代码评审时我们重点看 DAO 注入的是哪个 db，另外把 StarRocks 账号设成只读，误写也写不进去。
 - SeaTunnel 的 MySQL-CDC 依赖 binlog 格式为 ROW，账号还要有 REPLICATION 权限，这些得提前和 DBA 沟通好。
 
-## 再加一个分析查询
+## 再加一个分析查询 {#后来}
 
 交易写入仍然走 MySQL，分析数据同步到 StarRocks，要留意同步延迟。后来要加报表查询，我就在 StarRocks 对应的 DAO 里加方法，交易侧的查询不用跟着改。
 

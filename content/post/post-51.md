@@ -93,7 +93,7 @@ err := db.WithContext(ctx).Create(&patient).Error
 
 第四，别把大对象塞进 span attribute，请求体只记摘要和 ID，不然 Jaeger 查询本身会很慢。
 
-## 查一次慢请求
+## 查一次慢请求 {#后来}
 
 那次以后，跨服务请求一慢，我一般先打开 Jaeger，找耗时最长的 span，再拿它的 trace ID 去翻对应服务的日志。
 
