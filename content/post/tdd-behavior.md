@@ -3,6 +3,7 @@ title: "Go 测试该断言什么"
 slug: "tdd-behavior"
 date: 2026-09-27T10:00:00+08:00
 draft: false
+image: /images/tdd-behavior-cover.jpg
 tags: ["Vibe Coding", "SDD", "TDD"]
 categories: ["AI"]
 ---

@@ -3,6 +3,7 @@ title: "需求中途变了，先改哪一份文件"
 slug: "sdd-change-midway"
 date: 2026-11-15T10:00:00+08:00
 draft: false
+image: /images/sdd-change-midway-cover.jpg
 tags: ["Vibe Coding", "SDD", "TDD"]
 categories: ["AI"]
 ---

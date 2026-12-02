@@ -3,6 +3,7 @@ title: "前后端各写各的，先约好错误长什么样"
 slug: "sdd-api-contract"
 date: 2026-10-11T10:00:00+08:00
 draft: false
+image: /images/sdd-api-contract-cover.jpg
 tags: ["Vibe Coding", "SDD", "TDD"]
 categories: ["AI"]
 ---

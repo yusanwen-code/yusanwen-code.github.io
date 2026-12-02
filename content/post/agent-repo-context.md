@@ -3,6 +3,7 @@ title: "给编码助手的仓库说明写到哪儿"
 slug: "agent-repo-context"
 date: 2026-10-25T10:00:00+08:00
 draft: false
+image: /images/agent-repo-context-cover.jpg
 tags: ["Vibe Coding", "SDD", "TDD"]
 categories: ["AI"]
 ---

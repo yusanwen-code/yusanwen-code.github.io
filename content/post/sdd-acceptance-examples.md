@@ -3,6 +3,7 @@ title: "把需求写成能验收的例子"
 slug: "sdd-acceptance-examples"
 date: 2026-09-13T10:00:00+08:00
 draft: false
+image: /images/sdd-acceptance-examples-cover.jpg
 tags: ["Vibe Coding", "SDD", "TDD"]
 categories: ["AI"]
 ---

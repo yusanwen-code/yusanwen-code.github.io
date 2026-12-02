@@ -3,6 +3,7 @@ title: "把计划切成一次能验收的改动"
 slug: "sdd-slice"
 date: 2026-10-04T10:00:00+08:00
 draft: false
+image: /images/sdd-slice-cover.jpg
 tags: ["Vibe Coding", "SDD", "TDD"]
 categories: ["AI"]
 ---

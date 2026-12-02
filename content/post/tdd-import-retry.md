@@ -3,6 +3,7 @@ title: "用户点了两次确认，测试怎么写"
 slug: "tdd-import-retry"
 date: 2026-11-08T10:00:00+08:00
 draft: false
+image: /images/tdd-import-retry-cover.jpg
 tags: ["Vibe Coding", "SDD", "TDD"]
 categories: ["AI"]
 ---

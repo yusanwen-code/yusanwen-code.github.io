@@ -3,6 +3,7 @@ title: "先做一个能扔掉的原型"
 slug: "vibe-spike"
 date: 2026-10-18T10:00:00+08:00
 draft: false
+image: /images/vibe-spike-cover.jpg
 tags: ["Vibe Coding", "SDD", "TDD"]
 categories: ["AI"]
 ---

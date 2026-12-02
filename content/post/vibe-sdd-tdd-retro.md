@@ -3,6 +3,7 @@ title: "小改动和大改动，用多少流程合适"
 slug: "vibe-sdd-tdd-retro"
 date: 2026-11-29T10:00:00+08:00
 draft: false
+image: /images/vibe-sdd-tdd-retro-cover.jpg
 tags: ["Vibe Coding", "SDD", "TDD"]
 categories: ["AI"]
 ---
