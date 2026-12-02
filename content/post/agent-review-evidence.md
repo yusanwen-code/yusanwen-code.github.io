@@ -3,6 +3,7 @@ title: "评审 AI 写的代码，先看它怎么验证"
 slug: "agent-review-evidence"
 date: 2026-11-22T10:00:00+08:00
 draft: false
+image: /images/agent-review-evidence-cover.jpg
 tags: ["Vibe Coding", "SDD", "TDD"]
 categories: ["AI"]
 ---
@@ -12,3 +13,5 @@ categories: ["AI"]
 看变更时可以挑一个业务规则往回追：用户上传坏文件后，页面是否仍能点确认？找到页面判断，再确认后端就算收到请求也会按规则拒绝。两个入口都看过，才知道刷新页面或绕开 UI 时会发生什么。
 
 最后记下暂时没验证的场景。比如没有用生产规模的 CSV 跑过，就把规模和耗时留成一条明确的待测项。后续接手的人可以直接补这个实验。
+
+封面漫画由 AI 生成。Agent 写了「测试通过」。评审的人打开了 diff。
