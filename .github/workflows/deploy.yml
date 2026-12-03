@@ -34,6 +34,11 @@ jobs:
           submodules: recursive  # 获取主题子模块
           fetch-depth: 0         # 获取完整历史用于 .GitInfo 和 .Lastmod
 
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.3"
+
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v2
         with:

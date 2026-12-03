@@ -1,0 +1,21 @@
+baseURL = "https://yusanwen-code.github.io/"
+locale = "zh-CN"
+defaultContentLanguage = "zh-cn"
+title = "姚玉亮的网络日志"
+_enabled_editors = ["visual", "content"]
+
+[taxonomies]
+category = 'categories'
+tag = 'tags'
+
+[module]
+replacements = "local/component-library -> ../component-library"
+
+[[module.imports]]
+path = 'local/component-library'
+
+[[module.imports]]
+path = 'github.com/cloudcannon/bookshop/hugo/v3'
+
+[markup.goldmark.renderer]
+unsafe = true
