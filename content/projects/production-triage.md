@@ -1,4 +1,6 @@
 ---
+build:
+  list: never
 title: 线上问题怎么查
 subtitle: 工程案例 · 可观测性
 date: 2026-07-19T10:30:00+08:00

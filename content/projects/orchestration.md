@@ -1,4 +1,6 @@
 ---
+build:
+  list: never
 title: Agent 会话编排迁移
 subtitle: 工程案例 · Go 与 LangGraph
 date: 2026-09-02T20:00:00+08:00

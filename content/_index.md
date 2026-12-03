@@ -9,10 +9,10 @@ content_blocks:
     cta_button: 阅读文章
     cta_button_link: /blog/
     works_button: 看项目
-    works_button_link: '#projects'
+    works_button_link: https://github.com/mindaxis-ai
   - _bookshop_name: projects-section
-    title: 项目与案例
-    description_html: <p>从开源 Agent 到后端架构和故障排查。</p>
+    title: MindAxis AI
+    description_html: <p>面向本地 AI 工作流的开源工具。</p>
     link_url: /projects/
     show_projects: true
   - _bookshop_name: blog-section
