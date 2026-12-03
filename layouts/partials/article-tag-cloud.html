@@ -1,0 +1,20 @@
+{{ $tags := site.Taxonomies.tags.ByCount }}
+{{ if $tags }}
+<section class="article-cloud" aria-label="标签词云" data-tag-cloud>
+  <ul class="article-cloud__list">
+    {{ range first 18 $tags }}
+      {{ partial "article-tag-link.html" . }}
+    {{ end }}
+  </ul>
+  {{ if gt (len $tags) 18 }}
+  <details class="article-cloud__more">
+    <summary>查看全部 {{ len $tags }} 个标签</summary>
+    <ul class="article-cloud__list">
+      {{ range after 18 $tags }}
+        {{ partial "article-tag-link.html" . }}
+      {{ end }}
+    </ul>
+  </details>
+  {{ end }}
+</section>
+{{ end }}

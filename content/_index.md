@@ -1,14 +1,13 @@
 ---
 content_blocks:
   - _bookshop_name: hero
-    title: 我是姚玉亮
+    title: 姚玉亮的网络日志
     description_html: >-
       <p><strong>AI Agent · Go · Java · Python · 全栈</strong></p>
-      <p>写 Agent，也做前后端。这里放我的项目和开发笔记。</p>
-    image: /images/post-71-cover.jpg
-    image_alt: 两位开发者结对编程
-    cta_button: 关于我
-    cta_button_link: /about/
+    image: /images/post-70-cover.jpg
+    image_alt: 正在电脑前学习编程的人
+    cta_button: 阅读文章
+    cta_button_link: /blog/
     works_button: 看项目
     works_button_link: '#projects'
   - _bookshop_name: projects-section

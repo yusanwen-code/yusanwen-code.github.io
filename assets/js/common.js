@@ -9,11 +9,11 @@ document.addEventListener("DOMContentLoaded", function () {
   menuCloseIcon = document.querySelector(".nav__icon-close"),
   menuList = document.querySelector(".main-nav");
 
-  menuOpenIcon.addEventListener("click", () => {
+  menuOpenIcon?.addEventListener("click", () => {
     menuOpen();
   });
 
-  menuCloseIcon.addEventListener("click", () => {
+  menuCloseIcon?.addEventListener("click", () => {
     menuClose();
   });
 

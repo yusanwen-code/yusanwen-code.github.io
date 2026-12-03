@@ -1,0 +1,8 @@
+{{ $name := .Page.LinkTitle }}
+{{ $size := "regular" }}
+{{ if ge .Count 10 }}{{ $size = "large" }}{{ else if ge .Count 4 }}{{ $size = "medium" }}{{ end }}
+<li>
+  <a class="article-cloud__tag article-cloud__tag--{{ $size }}" href="{{ "blog/" | relURL }}?tag={{ $name }}" data-cloud-tag="{{ $name }}">
+    {{ $name }} <span aria-label="{{ .Count }} 篇文章">{{ .Count }}</span>
+  </a>
+</li>

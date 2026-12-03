@@ -19,7 +19,7 @@
 
           <div class="post-tags">
             {{ range ($.GetTerms "tags") }}
-              <a href="{{ .Permalink }}" class="post-tags__tag">{{ .LinkTitle }}</a>
+              <a href="{{ "blog/" | relURL }}?tag={{ .LinkTitle }}" class="post-tags__tag">{{ .LinkTitle }}</a>
             {{ end }}
           </div>
 

@@ -1,6 +1,8 @@
 baseURL = "https://yusanwen-code.github.io/"
 locale = "zh-CN"
 defaultContentLanguage = "zh-cn"
+hasCJKLanguage = true
+summaryLength = 64
 title = "姚玉亮的网络日志"
 _enabled_editors = ["visual", "content"]
 

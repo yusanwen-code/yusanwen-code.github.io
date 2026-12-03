@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.Language.Locale }}">
 
   {{ partial "head.html" . }}
 
@@ -30,6 +30,9 @@
   {{ else }}
   <script src="{{ ($script | minify | fingerprint).RelPermalink }}"></script>
   <script src="{{ ($commonJs | minify | fingerprint).RelPermalink }}"></script>
+  {{ end }}
+  {{ if eq .Section "posts" }}
+  <script src="{{ (resources.Get "js/article-tags.js" | minify | fingerprint).RelPermalink }}" defer></script>
   {{ end }}
 </body>
 

@@ -1,5 +1,5 @@
 {{ $c := "c-blog-card" }}
-<div class="{{$c}} col col-4 col-d-6 col-t-12">
+<div class="{{$c}} col col-4 col-d-6 col-t-12" data-article-tags="{{ .tags | jsonify }}">
   <div class="{{$c}}__inner">
 
     {{ if .image }}
@@ -14,7 +14,7 @@
 
       <div class="{{$c}}__tags-box">
         {{ range .tags }}
-          <a href="/tags/{{ . }}" class="{{$c}}__tag">{{ . }}</a>
+          <a href="{{ "blog/" | relURL }}?tag={{ . }}" class="{{$c}}__tag">{{ . }}</a>
         {{ end }}
       </div>
 

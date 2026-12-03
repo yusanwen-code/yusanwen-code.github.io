@@ -71,5 +71,6 @@
   {{ $scss := $bookshop_scss_files | resources.Concat "css/bookshop.css" | css.Sass | resources.Minify |
   resources.Fingerprint }}
   <link rel="stylesheet" href="{{ $scss.Permalink }}">
+  <link rel="stylesheet" href="{{ (resources.Get "css/personal-layout.css" | minify | fingerprint).RelPermalink }}">
 </head>
 
