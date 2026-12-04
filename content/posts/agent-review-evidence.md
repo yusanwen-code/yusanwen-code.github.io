@@ -3,7 +3,7 @@ title: "评审 AI 写的代码，先看它怎么验证"
 slug: "agent-review-evidence"
 date: 2026-11-22T10:00:00+08:00
 draft: false
-image: /images/agent-review-evidence-cover.jpg
+image: /images/agent-review-evidence-photo.jpg
 tags: ["Vibe Coding", "SDD", "TDD"]
 categories: ["AI"]
 ---
@@ -15,3 +15,5 @@ categories: ["AI"]
 最后记下暂时没验证的场景。比如没有用生产规模的 CSV 跑过，就把规模和耗时留成一条明确的待测项。后续接手的人可以直接补这个实验。
 
 Agent 写了「测试通过」。评审的人打开了 diff。
+
+> 封面图：[Vajrapani666 / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pair_Programming_3.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)（缩放并压缩）

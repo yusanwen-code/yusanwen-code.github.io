@@ -3,7 +3,7 @@ title: "并行开发前先画出文件边界"
 slug: "agent-parallel-review"
 date: 2026-11-01T10:00:00+08:00
 draft: false
-image: /images/agent-parallel-review-cover.jpg
+image: /images/agent-parallel-review-photo.jpg
 tags: ["Vibe Coding", "SDD", "TDD"]
 categories: ["AI"]
 ---
@@ -15,3 +15,5 @@ CSV 预览的接口定下来以后，可以让一个任务负责后端、一个�
 合并之后要跑一次真实请求。各分支测试通过，只能说明他们各自的输入成立。把一份文件从页面送进真实后端，才能确认行号、字符编码和错误展示连得起来。
 
 两个 Agent 都很快，也都选中了同一个文件。
+
+> 封面图：[Lisamarie Babik / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pair_programming_1.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)（缩放并压缩）
