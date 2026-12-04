@@ -1,2 +1,12 @@
 social:
-  - {icon: Github, link: "https://github.com/yusanwen-code"}
+  - label: GitHub
+    glyph: ion-logo-github
+    link: https://github.com/yusanwen-code
+    new_tab: true
+  - label: send_email
+    glyph: ion-md-mail
+    link: mailto:yaodawang6@foxmail.com
+  - label: wechat_qr
+    image: images/social/wechat.png
+    link: https://github.com/yusanwen-code/Taixuan-Sutra/raw/main/About/image.png
+    new_tab: true

@@ -4,6 +4,11 @@ slug: "post-70"
 date: 2026-08-19T10:30:00+08:00
 draft: false
 image: /images/post-70-cover.jpg
+imageAttribution:
+  creator: Preply.com Images
+  source: https://commons.wikimedia.org/wiki/File:Learning_to_Code.jpg
+  license: https://creativecommons.org/licenses/by/2.0/
+  changes: 缩放并压缩
 tags: ["职业成长","AI","后端"]
 categories: ["随笔"]
 description: "从传统后端到 AI 全栈，我踩过的坑和总结的成长路径。"
@@ -73,5 +78,3 @@ alchemy-furnace 是第一次完整闭环：Go（Gin + GORM）做网关和多供�
 ## 小结
 
 上面是我走过的路线。做后端的经验一直用得上，尤其是模型接进系统以后，排障和上线仍是日常工作。我希望两年后回头看，还有几条判断站得住脚。
-
-> 封面图：[Learning to Code，Preply.com Images / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Learning_to_Code.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)（缩放并压缩）

@@ -1,0 +1,7 @@
+spec:
+  label: About cube
+  description: Four rotatable walls containing the site owner's profile.
+  structures:
+    - content_blocks
+blueprint: {}
+preview: {}

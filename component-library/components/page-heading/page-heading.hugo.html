@@ -8,7 +8,7 @@
         <a href="{{ "/tags/" | relLangURL }}{{ . | urlize}}" class="project-tags__tag">{{ $tag }}</a>
       {{ end }}
     </div>
-    <h1 class="{{$c}}__title">{{ humanize .title }}</h1>
+    <h1 class="{{$c}}__title">{{ .title }}</h1>
     {{ if .description }}
       <p class="{{$c}}__description">{{ .description }}</p>
     {{ end }}

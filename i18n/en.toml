@@ -1,0 +1,149 @@
+[nav_home]
+other = "Home"
+
+[nav_projects]
+other = "Projects"
+
+[nav_articles]
+other = "Articles"
+
+[nav_about]
+other = "About"
+
+[language]
+other = "Language"
+
+[nav_label]
+other = "Main navigation"
+
+[view_all]
+other = "View all"
+
+[all_articles]
+other = "All articles"
+
+[all_tags]
+other = "View all %d tags"
+
+[tag_cloud]
+other = "Tag cloud"
+
+[articles_chinese]
+other = "Articles are currently available in Chinese."
+
+[tag_count]
+other = "Showing %d articles"
+
+[tag_empty]
+other = "No articles match this tag."
+
+[about_label]
+other = "About Yuliang Yao"
+
+[cube_access]
+other = "Profile cube. Use the arrow keys to turn it, tap rapidly to split it, or press Escape to reset."
+
+[cube_name]
+other = "Yuliang Yao"
+
+[cube_intro]
+other = "An AI engineer who stays curious."
+
+[cube_ai]
+other = "AI applications"
+
+[cube_ai_text]
+other = "I explore agents, model integration, retrieval and evaluation."
+
+[cube_stack]
+other = "Full-stack engineering"
+
+[cube_open]
+other = "Open source"
+
+[cube_open_text]
+other = "At MindAxis AI I build local-first desktop tools."
+
+[cube_tools]
+other = "Working with AI"
+
+[cube_tools_text]
+other = "I prototype with AI and check the results through tests and hands-on use."
+
+[cube_curious]
+other = "Staying curious"
+
+[cube_curious_text]
+other = "When a question catches my attention, I like to try it for myself."
+
+[cube_discovery]
+other = "The seventh face · Curiosity"
+
+[cube_next]
+other = "Another question"
+
+[cube_found]
+other = "You found the seventh face."
+
+[cube_split]
+other = "%d cubes. Tap to split again, or press Escape to reset."
+
+[game_title]
+other = "More ideas are taking shape"
+
+[game_help]
+other = "Catch 10 sparks in 20 seconds. Click, tap, or use the space bar."
+
+[game_start]
+other = "Start game"
+
+[game_catch]
+other = "Catch the spark"
+
+[game_score]
+other = "Sparks %d / 10"
+
+[game_time]
+other = "%d s"
+
+[game_again]
+other = "Play again"
+
+[game_won]
+other = "You caught all 10 sparks!"
+
+[game_lost]
+other = "Time is up. You caught %d / 10 sparks."
+
+[game_restart]
+other = "Restart"
+
+[send_mail]
+other = "Send email"
+
+[wechat_qr]
+other = "Open WeChat QR code"
+
+[next_project]
+other = "Next project"
+
+[cube_note_one]
+other = "If a user confirms twice, how do we prove the import ran once?"
+
+[cube_note_two]
+other = "Can a one-line requirement become an acceptance example everyone understands?"
+
+[cube_note_three]
+other = "AI says the tests passed. What evidence should I check?"
+
+[article_tags]
+other = "Article tags"
+
+[related_articles]
+other = "Related articles"
+
+[prev_article]
+other = "Previous article"
+
+[next_article]
+other = "Next article"

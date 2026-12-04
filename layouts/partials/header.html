@@ -1,12 +1,33 @@
 <header class="personal-header">
   <div class="personal-header__inner">
-    <nav class="personal-nav" aria-label="主导航">
-      {{ $current := . }}
-      {{ range site.Data.navigation.menu__settings.menu__items }}
-        {{ $isCurrent := or (eq $current.RelPermalink .url) (and (eq .url "/blog/") (eq $current.Section "posts")) (and (eq .url "/projects/") (eq $current.Section "projects")) }}
-        <a href="{{ .url }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .title }}</a>
+    {{ $current := . }}
+    <nav class="personal-nav" aria-label="{{ i18n "nav_label" }}">
+      {{ range slice (dict "page" "/" "label" "nav_home") (dict "page" "/projects" "label" "nav_projects" "section" "projects") (dict "page" "/posts" "label" "nav_articles" "section" "posts") (dict "page" "/about" "label" "nav_about") }}
+        {{ $item := . }}
+        {{ with site.GetPage $item.page }}
+          {{ $isCurrent := or (eq $current.RelPermalink .RelPermalink) (and $item.section (eq $current.Section $item.section)) }}
+          <a href="{{ .RelPermalink }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ i18n $item.label }}</a>
+        {{ end }}
       {{ end }}
     </nav>
-    <a class="personal-github" href="https://github.com/yusanwen-code">GitHub <span aria-hidden="true">↗</span></a>
+    <div class="personal-header__actions">
+      <details class="site-language">
+        <summary aria-label="{{ i18n "language" }} · {{ .Language.Label }}">{{ .Language.Label }} <span aria-hidden="true">▾</span></summary>
+        <ul>
+          {{ range hugo.Sites }}
+            {{ $target := . }}
+            {{ $url := .Home.RelPermalink }}
+            {{ if $current.Section }}
+              {{ with .GetPage (printf "/%s" $current.Section) }}{{ $url = .RelPermalink }}{{ end }}
+            {{ end }}
+            {{ range $current.AllTranslations }}
+              {{ if eq .Language.Lang $target.Language.Lang }}{{ $url = .RelPermalink }}{{ end }}
+            {{ end }}
+            <li><a href="{{ $url }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}"{{ if eq .Language.Lang $current.Language.Lang }} aria-current="true"{{ end }}>{{ .Language.Label }}</a></li>
+          {{ end }}
+        </ul>
+      </details>
+      <a class="personal-github" href="https://github.com/yusanwen-code" aria-label="GitHub"><span class="personal-github__label">GitHub</span><span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </header>

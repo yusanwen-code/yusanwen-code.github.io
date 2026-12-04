@@ -1,0 +1,23 @@
+<section class="container" aria-labelledby="particle-heading">
+  <div class="particle-game" data-particle-game
+    data-score="{{ i18n "game_score" }}" data-time="{{ i18n "game_time" }}"
+    data-replay="{{ i18n "game_replay" }}" data-win="{{ i18n "game_win" }}"
+    data-timeout="{{ i18n "game_timeout" }}" data-restart="{{ i18n "game_restart" }}">
+    <div class="particle-game__header">
+      <div>
+        <h2 id="particle-heading">{{ i18n "game_heading" }}</h2>
+        <p>{{ i18n "game_help" }}</p>
+      </div>
+      <button type="button" data-game-start>{{ i18n "game_start" }}</button>
+    </div>
+    <div class="particle-game__field" data-game-field>
+      <canvas aria-hidden="true"></canvas>
+      <button type="button" class="particle-game__spark" data-game-spark aria-label="{{ i18n "game_catch" }}" hidden></button>
+    </div>
+    <div class="particle-game__stats">
+      <span role="status" data-game-score>{{ replace (i18n "game_score") "%d" "0" }}</span>
+      <span data-game-time>{{ replace (i18n "game_time") "%d" "20" }}</span>
+    </div>
+  </div>
+</section>
+<script src="{{ (resources.Get "js/project-particle-game.js" | minify | fingerprint).RelPermalink }}" defer></script>

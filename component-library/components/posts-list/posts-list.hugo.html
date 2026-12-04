@@ -50,9 +50,10 @@
 {{ else }}
 
 {{ if .show_posts }}
-<div class="container animate" data-tag-browser>
+<div class="container animate" data-tag-browser data-count="{{ i18n "tag_count" }}" data-empty="{{ i18n "tag_empty" }}">
+  {{ if ne site.Language.Lang "zh-cn" }}<p class="localized-article-notice">{{ i18n "articles_chinese" }}</p>{{ end }}
   {{ partial "article-tag-cloud.html" . }}
-  <p class="tag-results" data-tag-controls hidden><span role="status" data-tag-status></span> <a href="{{ "blog/" | relURL }}">全部文章</a></p>
+  <p class="tag-results" data-tag-controls hidden><span role="status" data-tag-status></span> <a href="{{ (site.GetPage "/posts").RelPermalink }}">{{ i18n "all_articles" }}</a></p>
   <div class="row" id="article-results">
     {{ range where site.RegularPages "Section" "posts" }}
       {{ partial "bookshop" (slice "blog-card" (dict "url" .RelPermalink "image" .Params.image "title" .Params.title

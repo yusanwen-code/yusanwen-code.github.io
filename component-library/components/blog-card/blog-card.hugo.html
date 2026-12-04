@@ -14,7 +14,7 @@
 
       <div class="{{$c}}__tags-box">
         {{ range .tags }}
-          <a href="{{ "blog/" | relURL }}?tag={{ . }}" class="{{$c}}__tag">{{ . }}</a>
+          <a href="{{ (site.GetPage "/posts").RelPermalink }}?tag={{ . }}" class="{{$c}}__tag">{{ . }}</a>
         {{ end }}
       </div>
 

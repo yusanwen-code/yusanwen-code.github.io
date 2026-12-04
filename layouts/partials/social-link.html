@@ -1,10 +1,16 @@
-{{ if .Site.Data.social_links.social }}
+{{ with site.Data.social_links.social }}
   <div class="social">
     <ul class="social__list list-reset">
-      {{ range .Site.Data.social_links.social }}
+      {{ range . }}
+      {{ $label := default .label (i18n .label) }}
       <li class="social__item">
-        <a class="social__link" href="{{ .link }}" target="_blank" rel="noopener"
-          aria-label="{{ .icon }} icon"><i class="ion ion-logo-{{ lower .icon }}"></i></a>
+        <a class="social__link" href="{{ .link }}" aria-label="{{ $label }}" title="{{ $label }}"{{ if .new_tab }} target="_blank" rel="noopener"{{ end }}>
+          {{ if .image }}
+            <img class="social__icon-image" src="{{ .image | relURL }}" alt="" width="17" height="17">
+          {{ else }}
+            <i class="ion {{ .glyph }}" aria-hidden="true"></i>
+          {{ end }}
+        </a>
       </li>
       {{ end }}
     </ul>

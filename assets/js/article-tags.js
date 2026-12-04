@@ -20,6 +20,6 @@
     }
   }
 
-  browser.querySelector("[data-tag-status]").textContent = shown ? `显示 ${shown} 篇文章` : "没有找到匹配此标签的文章。";
+  browser.querySelector("[data-tag-status]").textContent = shown ? browser.dataset.count.replace("%d", shown) : browser.dataset.empty;
   browser.querySelector("[data-tag-controls]").hidden = false;
 })();

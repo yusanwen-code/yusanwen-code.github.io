@@ -1,3 +1,15 @@
+{{ if hasPrefix .image "/images/project-logos/" }}
+<article class="col col-4 col-d-6 col-t-12">
+  <a class="mindaxis-card" href="{{ .url }}">
+    <img src="{{ .image }}" alt="" width="128" height="128" loading="lazy">
+    <div>
+      <h3>{{ .title }}</h3>
+      <p>{{ .subtitle }}</p>
+    </div>
+    <span aria-hidden="true">↗</span>
+  </a>
+</article>
+{{ else }}
 {{ $c := "c-project-card" }}
 <article class="{{$c}} col col-4 col-d-6 col-t-12">
   <div class="{{$c}}__content">
@@ -16,3 +28,4 @@
     </div>
   </div>
 </article>
+{{ end }}

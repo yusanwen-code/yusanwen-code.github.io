@@ -3,7 +3,7 @@
 
   {{ partial "head.html" . }}
 
-<body>
+<body{{ if eq .Path "/about" }} class="about-page"{{ end }}>
 
   {{ if .Site.Data.general_settings.google_analytics }}
     {{ partial "google-analytics.html" . }}

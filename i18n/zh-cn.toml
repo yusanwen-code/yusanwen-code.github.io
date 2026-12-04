@@ -1,0 +1,149 @@
+[nav_home]
+other = "首页"
+
+[nav_projects]
+other = "项目"
+
+[nav_articles]
+other = "文章"
+
+[nav_about]
+other = "关于"
+
+[language]
+other = "语言"
+
+[nav_label]
+other = "主导航"
+
+[view_all]
+other = "查看全部"
+
+[all_articles]
+other = "全部文章"
+
+[all_tags]
+other = "查看全部 %d 个标签"
+
+[tag_cloud]
+other = "标签词云"
+
+[articles_chinese]
+other = "现有文章以中文提供。"
+
+[tag_count]
+other = "显示 %d 篇文章"
+
+[tag_empty]
+other = "没有找到匹配此标签的文章。"
+
+[about_label]
+other = "关于姚玉亮"
+
+[cube_access]
+other = "个人介绍立方体。用方向键翻面，连点触发彩蛋，Esc 恢复。"
+
+[cube_name]
+other = "姚玉亮"
+
+[cube_intro]
+other = "一个总是有好奇心的 AI Engineer"
+
+[cube_ai]
+other = "AI 应用"
+
+[cube_ai_text]
+other = "我在探索 Agent、模型接入、知识检索与评测。"
+
+[cube_stack]
+other = "全栈工程"
+
+[cube_open]
+other = "开源实践"
+
+[cube_open_text]
+other = "我在 MindAxis AI 做本地优先的桌面工具。"
+
+[cube_tools]
+other = "拥抱 AI"
+
+[cube_tools_text]
+other = "用 AI 试原型，用测试和实际操作验证。"
+
+[cube_curious]
+other = "保持好奇"
+
+[cube_curious_text]
+other = "遇到有意思的问题，就想动手试一遍。"
+
+[cube_discovery]
+other = "第七面 · 好奇心"
+
+[cube_next]
+other = "换个问题"
+
+[cube_found]
+other = "发现了第七面。"
+
+[cube_split]
+other = "%d 个立方体。继续点会分裂。按 Esc 恢复。"
+
+[game_title]
+other = "更多项目，持续创意迸发中"
+
+[game_help]
+other = "20 秒内捕捉 10 颗光点。可用点击、触屏或空格键。"
+
+[game_start]
+other = "开始游戏"
+
+[game_catch]
+other = "捕捉光点"
+
+[game_score]
+other = "光点 %d / 10"
+
+[game_time]
+other = "%d 秒"
+
+[game_again]
+other = "再玩一次"
+
+[game_won]
+other = "集齐了 10 颗光点！"
+
+[game_lost]
+other = "时间到，捕捉到 %d / 10 颗光点。"
+
+[game_restart]
+other = "重新开始"
+
+[send_mail]
+other = "发送邮件"
+
+[wechat_qr]
+other = "查看微信二维码"
+
+[next_project]
+other = "下一个项目"
+
+[cube_note_one]
+other = "用户按了两次确认，怎么证明真的只导入了一次？"
+
+[cube_note_two]
+other = "一句需求能不能写成所有人都读得懂的验收例子？"
+
+[cube_note_three]
+other = "AI 说测试通过了，我该看哪一条证据？"
+
+[article_tags]
+other = "文章标签"
+
+[related_articles]
+other = "相关文章"
+
+[prev_article]
+other = "上一篇"
+
+[next_article]
+other = "下一篇"

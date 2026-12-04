@@ -1,17 +1,19 @@
-{{ $tags := site.Taxonomies.tags.ByCount }}
+{{ $tags := hugo.Sites.Default.Taxonomies.tags.ByCount }}
 {{ if $tags }}
-<section class="article-cloud" aria-label="标签词云" data-tag-cloud>
+{{ $visible := 36 }}
+{{ $maxCount := (index $tags 0).Count }}
+<section class="article-cloud" aria-label="{{ i18n "tag_cloud" }}" data-tag-cloud>
   <ul class="article-cloud__list">
-    {{ range first 18 $tags }}
-      {{ partial "article-tag-link.html" . }}
+    {{ range first $visible $tags }}
+      {{ partial "article-tag-link.html" (dict "term" . "maxCount" $maxCount) }}
     {{ end }}
   </ul>
-  {{ if gt (len $tags) 18 }}
+  {{ if gt (len $tags) $visible }}
   <details class="article-cloud__more">
-    <summary>查看全部 {{ len $tags }} 个标签</summary>
+    <summary>{{ replace (i18n "all_tags") "%d" (string (len $tags)) }}</summary>
     <ul class="article-cloud__list">
-      {{ range after 18 $tags }}
-        {{ partial "article-tag-link.html" . }}
+      {{ range after $visible $tags }}
+        {{ partial "article-tag-link.html" (dict "term" . "maxCount" $maxCount) }}
       {{ end }}
     </ul>
   </details>

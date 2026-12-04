@@ -14,7 +14,7 @@
       {{ if .Params.tags }}
       <div class="article-tags__box">
         {{ range ($.GetTerms "tags") }}
-        <a href="{{ "blog/" | relURL }}?tag={{ .LinkTitle }}" class="article__tag">{{ .LinkTitle }}</a>
+        <a href="{{ (site.GetPage "/posts").RelPermalink }}?tag={{ .LinkTitle }}" class="article__tag">{{ .LinkTitle }}</a>
         {{ end }}
       </div>
       {{ end }}

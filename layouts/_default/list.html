@@ -1,5 +1,9 @@
 {{ define "main" }}
 
+{{ if and .IsSection (eq .Section "projects") }}
+  {{ partial "project-particle-game.html" . }}
+{{ end }}
+
 {{ if (eq .Section "tags") }}
 
 {{ partial "bookshop" (slice "page-heading" (dict "title" .Params.title)) }}

@@ -6,7 +6,11 @@
 
   {{ partial "bookshop" (slice "page-heading" (dict "title" .Params.title "description" .Params.subtitle "tags" .Params.tags)) }}
 
+  {{ if hasPrefix .Params.image "/images/project-logos/" }}
+    <img class="mindaxis-project-logo" src="{{ .Params.image }}" alt="{{ .Title }} Logo" width="180" height="180">
+  {{ else }}
   {{ partial "bookshop" (slice "page-image" (dict "image" .Params.image "image_alt" .Params.title)) }}
+  {{ end }}
 
   <div class="page animate">
     {{ .Content }}
@@ -16,7 +20,7 @@
   <div class="project__navigation">
     <a class="project__prev" href="{{ .PrevInSection.Permalink }}">
       <div class="project__box">
-        <span class="project__nav__info">Next Project</span>
+        <span class="project__nav__info">{{ i18n "next_project" }}</span>
         <h2 class="project__nav__title">{{ .PrevInSection.Title }}<i
             class="ion ion-md-arrow-round-forward arrow-right"></i></h2>
       </div>

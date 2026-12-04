@@ -21,3 +21,33 @@ path = 'github.com/cloudcannon/bookshop/hugo/v3'
 
 [markup.goldmark.renderer]
 unsafe = true
+
+[languages.zh-cn]
+label = "简体中文"
+locale = "zh-CN"
+title = "姚玉亮的网络日志"
+weight = 1
+
+[languages.en]
+label = "English"
+locale = "en-US"
+title = "Yuliang Yao’s Journal"
+weight = 2
+
+[languages.ja]
+label = "日本語"
+locale = "ja-JP"
+title = "姚玉亮の開発ノート"
+weight = 3
+
+[[module.mounts]]
+source = "content"
+target = "content"
+
+# Use the original article Markdown for the English and Japanese reading pages.
+[[module.mounts]]
+source = "content/posts"
+target = "content/posts"
+files = ["!_index*.md", "**"]
+[module.mounts.sites.matrix]
+languages = ["en", "ja"]
