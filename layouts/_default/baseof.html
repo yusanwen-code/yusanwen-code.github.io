@@ -3,7 +3,8 @@
 
   {{ partial "head.html" . }}
 
-<body{{ if eq .Path "/about" }} class="about-page"{{ end }}>
+{{ $isAbout := eq .Path "/about" }}
+<body{{ if $isAbout }} class="about-page"{{ end }}>
 
   {{ if .Site.Data.general_settings.google_analytics }}
     {{ partial "google-analytics.html" . }}
@@ -19,7 +20,9 @@
 
   <div class="top" title="Top"><i class="ion ion-ios-arrow-up"></i></div>
 
-  {{ partial "footer.html" . }}
+  {{ if not $isAbout }}
+    {{ partial "footer.html" . }}
+  {{ end }}
 
   {{ $script := resources.Get "js/scripts.js" }}
   {{ $commonJs := resources.Get "js/common.js" }}

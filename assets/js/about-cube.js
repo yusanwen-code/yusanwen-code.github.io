@@ -4,6 +4,7 @@
 
   const stage = panel.querySelector("[data-cube-stage]");
   const solid = panel.querySelector("[data-cube-solid]");
+  const scene = panel.querySelector("[data-cube-scene]");
   const faces = [...panel.querySelectorAll("[data-cube-face]")];
   const canvas = panel.querySelector("[data-cube-party]");
   const status = panel.querySelector("[data-cube-status]");
@@ -28,9 +29,180 @@
   let joined = false;
   let pointer;
 
+  function attachField() {
+    const art = panel.querySelector("[data-cube-field]");
+    const ink = art.getContext("2d");
+    if (!ink) return { aim() {}, turn() {}, refresh() {} };
+
+    const colors = [[168,226,210], [121,240,255], [188,170,255], [250,187,127], [113,179,253], [234,237,145]];
+    const segments = 88;
+    const circle = Array.from({length:segments + 1}, (_, i) => {
+      const angle = i / segments * Math.PI * 2;
+      return [angle, Math.cos(angle), Math.sin(angle)];
+    });
+    let seed = 48271;
+    function sample() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    const starColors = ["#b2d9ff", "#c5b9ff", "#ffd1b3", "#b0f2e1", "#ffb9da"];
+    const stars = Array.from({length:430}, (_, i) => {
+      const x = sample();
+      const dust = i >= 220;
+      const y = dust ? (1.05 - x * .9) + (sample() + sample() - 1) * .29 : sample();
+      return {x, y, dust, depth:sample(), brightness:sample(), color:starColors[i % starColors.length]};
+    });
+    let width = 0, height = 0, centerX = 0, centerY = 0, radius = 0;
+    let visible = false, request = 0, last = 0, pulseTime = -Infinity;
+    let targetX = 0, targetY = 0, offsetX = 0, offsetY = 0;
+    let color = colors[0].slice(), targetColor = colors[0];
+
+    function draw(time) {
+      if (!width || !height) return;
+      const still = motion.matches;
+      const phase = still ? 0 : time * .00036;
+      const pulse = still ? 2 : (time - pulseTime) / 1050;
+      const blend = still ? 1 : .11;
+      offsetX += (targetX - offsetX) * blend;
+      offsetY += (targetY - offsetY) * blend;
+      for (let i = 0; i < color.length; i++) color[i] += (targetColor[i] - color[i]) * blend;
+      const rgb = color.map(Math.round).join(",");
+      const rotation = new DOMMatrixReadOnly(getComputedStyle(solid).transform);
+      const yaw = Math.atan2(rotation.m31, rotation.m11) + 31 * Math.PI / 180;
+      const pitch = Math.atan2(rotation.m23, rotation.m22) + 21 * Math.PI / 180;
+      const bank = -.44 + Math.sin(yaw) * .51 - Math.sin(pitch) * .25;
+      const tilt = .92 + Math.sin(pitch) * .39 + (1 - Math.cos(yaw)) * .16;
+      const twist = Math.sin(yaw) * .67 + Math.sin(pitch) * .38;
+      const cosBank = Math.cos(bank);
+      const sinBank = Math.sin(bank);
+      const focusX = centerX + radius * Math.sin(yaw) * .16;
+      const focusY = centerY + radius * Math.sin(pitch) * .13;
+      ink.clearRect(0, 0, width, height);
+      for (const star of stars) {
+        const drift = 7 + star.depth * 26;
+        const x = (star.x * width + offsetX * drift + width) % width;
+        const y = (star.y * height + offsetY * drift + height) % height;
+        const scale = star.dust ? .35 : .5 + star.depth * .85;
+        const twinkle = .88 + .12 * Math.cos(phase * 5 + star.x * 23);
+        ink.globalAlpha = (star.dust ? .11 : .23 + star.brightness * .48) * twinkle;
+        ink.fillStyle = star.color;
+        ink.fillRect(x, y, scale, scale);
+        if (!star.dust && star.brightness > .985) {
+          ink.globalAlpha *= .45;
+          ink.fillRect(x - 2, y + .35, 5, .55);
+          ink.fillRect(x + .35, y - 2, .55, 5);
+        }
+      }
+      ink.globalAlpha = 1;
+      ink.save();
+      ink.translate(focusX, focusY);
+      ink.rotate(bank);
+      ink.scale(1, tilt * .68);
+      const glow = ink.createRadialGradient(0, 0, 0, 0, 0, radius);
+      glow.addColorStop(0, `rgba(${rgb},.24)`);
+      glow.addColorStop(.44, `rgba(${rgb},.12)`);
+      glow.addColorStop(1, `rgba(${rgb},0)`);
+      ink.fillStyle = glow;
+      ink.fillRect(-radius, -radius, radius * 2, radius * 2);
+      ink.restore();
+
+      const left = focusX - radius * 1.3;
+      const right = focusX + radius * 1.1;
+      const bands = width < 700 ? 27 : 37;
+      for (let i = 0; i < bands; i++) {
+        const t = i / (bands - 1);
+        const wave = Math.max(0, 1 - Math.abs(t - pulse) * 11);
+        const fineLine = i % 7 === 0;
+        const intensity = .09 + t * .24 + wave * .38;
+        const line = ink.createLinearGradient(left, centerY + radius * .6, right, centerY - radius * .4);
+        line.addColorStop(0, "transparent");
+        line.addColorStop(.29, `rgba(${rgb},${intensity * .72})`);
+        line.addColorStop(.58, `rgba(${rgb},${intensity})`);
+        line.addColorStop(.82, `rgba(233,241,179,${intensity * (fineLine ? 1 : .38)})`);
+        line.addColorStop(1, "transparent");
+
+        ink.beginPath();
+        for (const [angle, cosine, sine] of circle) {
+          // Warp concentric paths through an oblique plane to form a folded ribbon.
+          const flare = .95 + .17 * Math.sin(angle * 3 + phase + twist + t * 3.4);
+          const x = cosine * radius * (.64 + t * .67) * flare;
+          const y = (sine * radius * (.27 + t * .24)
+            + radius * Math.sin(angle * 2 - phase - twist + t * 3.1) * (.08 + t * .11)) * tilt;
+          const px = focusX + x * cosBank - y * sinBank + offsetX * (9 + t * 23);
+          const py = focusY + x * sinBank + y * cosBank + offsetY * (9 + t * 23);
+          ink.lineTo(px, py);
+        }
+        ink.strokeStyle = line;
+        ink.lineWidth = fineLine ? 1.15 : .68;
+        ink.stroke();
+      }
+    }
+
+    function tick(time) {
+      request = 0;
+      if (!visible || document.hidden || motion.matches) return;
+      if (time - last >= 30) {
+        draw(time);
+        last = time;
+      }
+      request = requestAnimationFrame(tick);
+    }
+
+    function updatePlayback() {
+      if (visible && !document.hidden && !motion.matches) {
+        if (!request) request = requestAnimationFrame(tick);
+      } else {
+        cancelAnimationFrame(request);
+        request = 0;
+        if (motion.matches) draw(0);
+      }
+    }
+
+    function fit() {
+      const bounds = scene.getBoundingClientRect();
+      const anchor = stage.getBoundingClientRect();
+      const density = Math.min(devicePixelRatio || 1, 1.6);
+      width = bounds.width;
+      height = bounds.height;
+      centerX = anchor.left - bounds.left + anchor.width * .51;
+      centerY = anchor.top - bounds.top + anchor.height * .50;
+      radius = Math.min(width * .64, height * .80, solid.offsetWidth * 1.8);
+      art.width = Math.round(width * density);
+      art.height = Math.round(height * density);
+      ink.setTransform(density, 0, 0, density, 0, 0);
+      draw(performance.now());
+    }
+
+    new ResizeObserver(fit).observe(scene);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updatePlayback();
+    }).observe(scene);
+    document.addEventListener("visibilitychange", updatePlayback);
+    motion.addEventListener("change", updatePlayback);
+
+    return {
+      aim(x, y) {
+        targetX = x;
+        targetY = y;
+      },
+      refresh() {
+        if (motion.matches) draw(0);
+      },
+      turn(index) {
+        targetColor = colors[index];
+        pulseTime = performance.now();
+        if (motion.matches) draw(0);
+      }
+    };
+  }
+
+  const field = attachField();
+
   function drawOrientation(dx = 0, dy = 0) {
-    solid.style.setProperty("--cube-yaw", `${-12 - side * 90 + dx}deg`);
-    solid.style.setProperty("--cube-pitch", `${pitch * 90 - 9 + dy}deg`);
+    solid.style.setProperty("--cube-yaw", `${-31 - side * 90 + dx}deg`);
+    solid.style.setProperty("--cube-pitch", `${pitch * 90 - 21 + dy}deg`);
+    field.refresh();
   }
 
   function flip(horizontal, vertical) {
@@ -54,6 +226,8 @@
       status.textContent = panel.dataset.found;
     }
     drawOrientation();
+    scene.dataset.channel = active;
+    field.turn(active);
   }
 
   function stopParty() {
@@ -165,8 +339,8 @@
     notes[noteIndex].hidden = false;
   });
 
-  stage.addEventListener("click", () => {
-    if (!suppressClick) tap();
+  stage.addEventListener("click", (event) => {
+    if (!suppressClick && (joined || solid.contains(event.target))) tap();
     suppressClick = false;
   });
 
@@ -183,17 +357,20 @@
   });
 
   stage.addEventListener("pointerdown", (event) => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0 || !solid.contains(event.target)) return;
     suppressClick = false;
     drag = {id:event.pointerId, x:event.clientX, y:event.clientY};
-    stage.setPointerCapture(event.pointerId);
+    solid.setPointerCapture(event.pointerId);
     solid.classList.add("is-dragging");
   });
   stage.addEventListener("pointermove", (event) => {
-    if (!motion.matches && event.pointerType === "mouse") {
+    if (!motion.matches) {
       const bounds = stage.getBoundingClientRect();
-      stage.style.setProperty("--light-x", `${(event.clientX - bounds.left) / bounds.width * 100}%`);
-      stage.style.setProperty("--light-y", `${(event.clientY - bounds.top) / bounds.height * 100}%`);
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      field.aim(x * 2 - 1, y * 2 - 1);
+      solid.style.setProperty("--shine-x", `${x * 100}%`);
+      solid.style.setProperty("--shine-y", `${y * 100}%`);
     }
     if (event.pointerId !== drag?.id) return;
     const dx = event.clientX - drag.x;
@@ -217,13 +394,17 @@
   stage.addEventListener("pointerup", finish);
   stage.addEventListener("pointercancel", finish);
   stage.addEventListener("pointerleave", () => {
-    stage.style.removeProperty("--light-x");
-    stage.style.removeProperty("--light-y");
+    field.aim(0, 0);
+    solid.style.removeProperty("--shine-x");
+    solid.style.removeProperty("--shine-y");
   });
   addEventListener("pointermove", (event) => {
     if (joined && !motion.matches) pointer = {x:event.clientX, y:event.clientY};
   }, {passive:true});
   addEventListener("resize", resize);
+  panel.addEventListener("about:hide", () => {
+    if (joined) stopParty();
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && joined) stopParty();
   });

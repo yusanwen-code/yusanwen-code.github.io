@@ -147,3 +147,18 @@ other = "Previous article"
 
 [next_article]
 other = "Next article"
+
+[portrait_next]
+other = "Next introduction"
+
+[about_themes]
+other = "About page themes"
+
+[about_theme_sculpture]
+other = "Metal sculpture"
+
+[about_theme_space]
+other = "Deep-space cube"
+
+[cube_profile]
+other = "About me"

@@ -147,3 +147,18 @@ other = "上一篇"
 
 [next_article]
 other = "下一篇"
+
+[portrait_next]
+other = "下一段介绍"
+
+[about_themes]
+other = "关于页主题"
+
+[about_theme_sculpture]
+other = "金属雕塑"
+
+[about_theme_space]
+other = "深空立方体"
+
+[cube_profile]
+other = "关于我"

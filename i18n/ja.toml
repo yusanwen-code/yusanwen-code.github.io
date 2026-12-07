@@ -147,3 +147,18 @@ other = "前の記事"
 
 [next_article]
 other = "次の記事"
+
+[portrait_next]
+other = "次の紹介"
+
+[about_themes]
+other = "自己紹介ページのテーマ"
+
+[about_theme_sculpture]
+other = "金属彫刻"
+
+[about_theme_space]
+other = "深宇宙の立方体"
+
+[cube_profile]
+other = "自己紹介"
