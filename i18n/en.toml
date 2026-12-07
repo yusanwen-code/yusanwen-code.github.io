@@ -162,3 +162,9 @@ other = "Deep-space cube"
 
 [cube_profile]
 other = "About me"
+
+[about_theme_tidal]
+other = "Tidal print"
+
+[about_tidal_ripple]
+other = "Send a ripple across the print"

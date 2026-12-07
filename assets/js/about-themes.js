@@ -8,6 +8,7 @@
   }));
 
   function select(selected) {
+    exhibit.dataset.theme = selected;
     for (const {button, panel} of choices) {
       const active = panel.id === selected;
       if (!active && !panel.hidden) panel.dispatchEvent(new Event("about:hide"));

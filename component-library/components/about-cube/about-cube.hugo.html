@@ -1,9 +1,10 @@
-<div class="about-exhibit" data-about-exhibit>
+<div class="about-exhibit" data-about-exhibit data-theme="about-tidal">
   <div class="about-exhibit__switch" role="group" aria-label="{{ i18n "about_themes" }}" data-about-switch hidden>
-    <button type="button" aria-label="{{ i18n "about_theme_sculpture" }}" title="{{ i18n "about_theme_sculpture" }}" aria-controls="about-portrait" aria-pressed="true"></button>
+    <button type="button" aria-label="{{ i18n "about_theme_sculpture" }}" title="{{ i18n "about_theme_sculpture" }}" aria-controls="about-portrait" aria-pressed="false"></button>
     <button type="button" aria-label="{{ i18n "about_theme_space" }}" title="{{ i18n "about_theme_space" }}" aria-controls="about-deep-space" aria-pressed="false"></button>
+    <button type="button" aria-label="{{ i18n "about_theme_tidal" }}" title="{{ i18n "about_theme_tidal" }}" aria-controls="about-tidal" aria-pressed="true"></button>
   </div>
-  <section id="about-portrait" class="about-portrait" aria-labelledby="about-name" data-portrait>
+  <section id="about-portrait" class="about-portrait" hidden aria-labelledby="about-name" data-portrait>
     <header class="about-portrait__identity">
       <h1 id="about-name">{{ i18n "cube_name" }}</h1>
       <p class="about-portrait__role" lang="en">AI Engineer</p>
@@ -84,7 +85,19 @@
     <canvas class="about-cube__party" data-cube-party aria-hidden="true" hidden></canvas>
     <p class="about-cube__status" data-cube-status role="status"></p>
   </section>
+  <section id="about-tidal" class="about-tidal" aria-labelledby="about-tidal-name">
+    <header class="about-tidal__identity">
+      <h1 id="about-tidal-name">{{ i18n "cube_name" }}</h1>
+      <p class="about-tidal__role" lang="en">AI Engineer</p>
+      <p class="about-tidal__intro">{{ i18n "cube_intro" }}</p>
+    </header>
+    <div class="about-tidal__art" data-tidal-art>
+      <canvas aria-hidden="true"></canvas>
+      <button type="button" aria-label="{{ i18n "about_tidal_ripple" }}" data-tidal-ripple hidden></button>
+    </div>
+  </section>
 </div>
 <script src="{{ (resources.Get "js/about-portrait.js" | minify | fingerprint).RelPermalink }}" defer></script>
 <script src="{{ (resources.Get "js/about-cube.js" | minify | fingerprint).RelPermalink }}" defer></script>
 <script src="{{ (resources.Get "js/about-themes.js" | minify | fingerprint).RelPermalink }}" defer></script>
+<script src="{{ (resources.Get "js/about-tidal.js" | minify | fingerprint).RelPermalink }}" defer></script>
