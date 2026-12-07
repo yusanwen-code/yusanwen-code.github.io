@@ -611,6 +611,17 @@
   outline: 1px solid #b8eedf;
   outline-offset: -2px;
 }
+.about-cube__gesture {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: 2;
+  width: min(100%, calc(var(--cube-edge) * 1.48));
+  height: calc(var(--cube-edge) * 1.53);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+}
+.about-cube__gesture:active { cursor: grabbing; }
 .about-cube__solid {
   position: relative;
   width: var(--cube-edge);
@@ -618,11 +629,9 @@
   transform-style: preserve-3d;
   transform: rotateX(var(--cube-pitch, -21deg)) rotateY(var(--cube-yaw, -31deg));
   transition: transform .72s cubic-bezier(.19,.74,.24,1), opacity .24s ease-out;
-  cursor: grab;
-  touch-action: none;
   user-select: none;
 }
-.about-cube__solid.is-dragging { cursor: grabbing; transition: none; }
+.about-cube__solid.is-dragging { transition: none; }
 .about-cube__solid.is-split { opacity: 0; }
 
 .about-cube__face {

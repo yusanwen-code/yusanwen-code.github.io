@@ -4,6 +4,7 @@
 
   const stage = panel.querySelector("[data-cube-stage]");
   const solid = panel.querySelector("[data-cube-solid]");
+  const gesture = panel.querySelector("[data-cube-gesture]");
   const scene = panel.querySelector("[data-cube-scene]");
   const faces = [...panel.querySelectorAll("[data-cube-face]")];
   const canvas = panel.querySelector("[data-cube-party]");
@@ -340,7 +341,7 @@
   });
 
   stage.addEventListener("click", (event) => {
-    if (!suppressClick && (joined || solid.contains(event.target))) tap();
+    if (!suppressClick && (joined || event.target === gesture)) tap();
     suppressClick = false;
   });
 
@@ -356,11 +357,11 @@
     }
   });
 
-  stage.addEventListener("pointerdown", (event) => {
-    if (!event.isPrimary || event.button !== 0 || !solid.contains(event.target)) return;
+  gesture.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
     suppressClick = false;
     drag = {id:event.pointerId, x:event.clientX, y:event.clientY};
-    solid.setPointerCapture(event.pointerId);
+    gesture.setPointerCapture(event.pointerId);
     solid.classList.add("is-dragging");
   });
   stage.addEventListener("pointermove", (event) => {
@@ -393,6 +394,7 @@
   }
   stage.addEventListener("pointerup", finish);
   stage.addEventListener("pointercancel", finish);
+  gesture.addEventListener("lostpointercapture", finish);
   stage.addEventListener("pointerleave", () => {
     field.aim(0, 0);
     solid.style.removeProperty("--shine-x");
