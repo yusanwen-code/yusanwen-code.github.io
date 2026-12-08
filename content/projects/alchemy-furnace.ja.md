@@ -8,3 +8,5 @@ image: /images/project-logos/alchemy-furnace-logo.png
 組み合わせ可能な「金丹」で AI キャラクターの振る舞いを設定し、対話で試します。
 
 [GitHub](https://github.com/mindaxis-ai/alchemy-furnace#readme)
+
+[公式サイト](https://mindaxis-ai.pages.dev/alchemy-furnace/)

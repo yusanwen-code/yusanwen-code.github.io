@@ -1,10 +1,4 @@
-/* ==========================================================================
-   Apple Luxury Additive Polish Layer (assets/css/apple-polish.css)
-   - Zero destructive changes to personal-layout.css or blog-card.scss
-   - Preserves all 3 About animations (Tidal / Portrait / Deep-Space Cube)
-   - Preserves same-row flex card alignment (7541c48)
-   - Applies OKLCH Apple neutral palette, SF Pro hierarchy & expo-out motion
-   ========================================================================== */
+/* Personal site palette, navigation, and reading styles. */
 
 :root {
   --ap-bg: oklch(97.2% 0.002 260);
@@ -212,11 +206,10 @@ body:not(.about-page) p {
   background: var(--ap-surface);
   border: 1px solid var(--ap-border);
   box-shadow: var(--ap-shadow-sm);
-  transition: box-shadow 0.35s var(--ap-ease), border-color 0.25s var(--ap-ease), transform 0.35s var(--ap-ease);
+  transition: box-shadow 0.35s var(--ap-ease), border-color 0.25s var(--ap-ease);
 }
 
 .c-blog-card:hover .c-blog-card__inner {
-  transform: translateY(-4px);
   box-shadow: var(--ap-shadow-md);
   border-color: var(--ap-border-strong);
 }
@@ -370,7 +363,7 @@ body:not(.about-page) p {
 
 /* 9. Reading Post (68ch Measure) */
 .reading-post.post {
-  max-width: 68ch;
+  max-width: 720px;
 }
 
 .reading-post__tags a {
@@ -440,4 +433,25 @@ body:not(.about-page) p {
   .mindaxis-card {
     transition: none !important;
   }
+}
+
+
+body::after { display: none; }
+
+.reading-post .post__content {
+  line-height: 1.82;
+  overflow-wrap: anywhere;
+}
+.reading-post .post__content h2 {
+  margin-block: 2em .65em;
+  font-size: clamp(23px, 3vw, 29px);
+}
+
+@media (max-width: 620px) {
+  .personal-nav a { font-size: clamp(12px, 3.25vw, 15px); }
+  .personal-github { padding-inline: 8px; }
+  .c-blog-card__content { padding: 22px; }
+}
+@media (max-width: 360px) {
+  .personal-nav a { font-size: 11px; }
 }

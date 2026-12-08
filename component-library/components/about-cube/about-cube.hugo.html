@@ -1,7 +1,6 @@
 <div class="about-exhibit" data-about-exhibit data-theme="about-tidal">
   <div class="about-exhibit__switch" role="group" aria-label="{{ i18n "about_themes" }}" data-about-switch hidden>
     <button type="button" aria-label="{{ i18n "about_theme_sculpture" }}" title="{{ i18n "about_theme_sculpture" }}" aria-controls="about-portrait" aria-pressed="false"></button>
-    <button type="button" aria-label="{{ i18n "about_theme_space" }}" title="{{ i18n "about_theme_space" }}" aria-controls="about-deep-space" aria-pressed="false"></button>
     <button type="button" aria-label="{{ i18n "about_theme_tidal" }}" title="{{ i18n "about_theme_tidal" }}" aria-controls="about-tidal" aria-pressed="true"></button>
   </div>
   <section id="about-portrait" class="about-portrait" hidden aria-labelledby="about-name" data-portrait>
@@ -31,61 +30,6 @@
       <button type="button" class="about-portrait__next" data-portrait-next aria-label="{{ i18n "portrait_next" }}" title="{{ i18n "portrait_next" }}" hidden><span aria-hidden="true">↗</span></button>
     </div>
   </section>
-  <section id="about-deep-space" class="about-cube" hidden aria-label="{{ i18n "about_label" }}" data-about-cube data-found="{{ i18n "cube_found" }}" data-split="{{ i18n "cube_split" }}">
-    <div class="about-cube__scene" data-cube-scene>
-      <canvas class="about-cube__field" data-cube-field aria-hidden="true"></canvas>
-      <header class="about-cube__identity">
-        <h1>{{ i18n "cube_name" }}</h1>
-        <p lang="en">AI Engineer</p>
-      </header>
-      <div class="about-cube__stage" data-cube-stage tabindex="0" role="group" aria-label="{{ i18n "cube_access" }}">
-        <span class="about-cube__gesture" data-cube-gesture aria-hidden="true"></span>
-        <div class="about-cube__solid" data-cube-solid>
-          <div class="about-cube__face about-cube__face--front" data-cube-face data-face-lit>
-            <h2>{{ i18n "cube_profile" }}</h2>
-            <p>{{ i18n "cube_intro" }}</p>
-          </div>
-          <div class="about-cube__face about-cube__face--right" data-cube-face inert>
-            <h2>{{ i18n "cube_ai" }}</h2>
-            <p>{{ i18n "cube_ai_text" }}</p>
-          </div>
-          <div class="about-cube__face about-cube__face--back" data-cube-face inert>
-            <h2>{{ i18n "cube_stack" }}</h2>
-            <p>Go · Java · Python · Rust<br>React · Vue · Docker</p>
-          </div>
-          <div class="about-cube__face about-cube__face--left" data-cube-face inert>
-            <h2>{{ i18n "cube_open" }}</h2>
-            <p>{{ i18n "cube_open_text" }}</p>
-          </div>
-          <div class="about-cube__face about-cube__face--top" data-cube-face inert>
-            <h2>{{ i18n "cube_tools" }}</h2>
-            <p>{{ i18n "cube_tools_text" }}</p>
-          </div>
-          <div class="about-cube__face about-cube__face--bottom" data-cube-face inert>
-            <h2>{{ i18n "cube_curious" }}</h2>
-            <p>{{ i18n "cube_curious_text" }}</p>
-          </div>
-        </div>
-      </div>
-      <aside class="about-cube__discovery" data-cube-discovery aria-label="{{ i18n "cube_discovery" }}" hidden>
-        <p class="about-cube__discovery-label">{{ i18n "cube_discovery" }}</p>
-        <div class="about-cube__notes" aria-live="polite">
-          {{ $notes := slice
-            (dict "slug" "tdd-import-retry" "question" (i18n "cube_note_one"))
-            (dict "slug" "sdd-acceptance-examples" "question" (i18n "cube_note_two"))
-            (dict "slug" "agent-review-evidence" "question" (i18n "cube_note_three")) }}
-          {{ range $index, $note := $notes }}
-            {{ with site.GetPage (printf "/posts/%s" $note.slug) }}
-              <p data-cube-note{{ if $index }} hidden{{ end }}><a href="{{ .RelPermalink }}">{{ $note.question }} <span aria-hidden="true">↗</span></a></p>
-            {{ end }}
-          {{ end }}
-        </div>
-        <button type="button" data-cube-next-note>{{ i18n "cube_next" }}</button>
-      </aside>
-    </div>
-    <canvas class="about-cube__party" data-cube-party aria-hidden="true" hidden></canvas>
-    <p class="about-cube__status" data-cube-status role="status"></p>
-  </section>
   <section id="about-tidal" class="about-tidal" aria-labelledby="about-tidal-name">
     <header class="about-tidal__identity">
       <h1 id="about-tidal-name">{{ i18n "cube_name" }}</h1>
@@ -99,6 +43,5 @@
   </section>
 </div>
 <script src="{{ (resources.Get "js/about-portrait.js" | minify | fingerprint).RelPermalink }}" defer></script>
-<script src="{{ (resources.Get "js/about-cube.js" | minify | fingerprint).RelPermalink }}" defer></script>
 <script src="{{ (resources.Get "js/about-themes.js" | minify | fingerprint).RelPermalink }}" defer></script>
 <script src="{{ (resources.Get "js/about-tidal.js" | minify | fingerprint).RelPermalink }}" defer></script>

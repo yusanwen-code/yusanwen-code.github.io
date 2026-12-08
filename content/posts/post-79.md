@@ -3,6 +3,7 @@ title: "让 AI 全量重构我的 Hugo 博客，翻车后的几次复盘"
 slug: "post-79"
 date: 2026-12-08T22:45:00+08:00
 draft: false
+image: /images/post-79-photo.jpg
 tags: ["AI 协作", "Vibe Coding", "Hugo", "前端", "复盘"]
 categories: ["AI"]
 description: "一次让 AI 全量重构个人博客的踩坑记录，以及换了协作方式后做 MindAxis 官网的对照复盘。"
@@ -10,7 +11,7 @@ description: "一次让 AI 全量重构个人博客的踩坑记录，以及换�
 
 今天本来想省点事，让 AI 帮我把 Hugo 个人博客做一次全量重构。结果折腾了一圈，不仅出了不少岔子，做出来的页面也不耐看，最后我直接回滚回了原版。
 
-同一天，我又和同一个 AI 一起从零搭了 MindAxis（灵枢）的开源官网，后半程反而越做越顺。把这一正一反两次协作放在一起看，问题出在哪里其实挺清楚。
+同一天，我又和同一个 AI 一起从零搭了 [MindAxis（灵枢）的开源官网](https://mindaxis-ai.pages.dev/)，后半程反而越做越顺。把这一正一反两次协作放在一起看，问题出在哪里其实挺清楚。
 
 ## 为什么「全量重构」直接翻车了
 
@@ -36,3 +37,5 @@ description: "一次让 AI 全量重构个人博客的踩坑记录，以及换�
 4. **小步验收，别等最后一起看**。每完成一个小模块就真机看一眼、发现别扭立刻打回去改，比让 AI 一口气改几十个文件再返工省心得多。
 
 工具本身没有变，变的是我给它的边界和验收粒度。全量重构的坑踩一次就够了，以后不管改博客还是写新站，先定规矩、小步推进，反而更快。
+
+> 封面图：[Shixart1985 / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Writing_notes_while_using_a_laptop_at_a_desk.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)（缩放并压缩）

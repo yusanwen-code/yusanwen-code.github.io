@@ -37,12 +37,6 @@ other = "%d 件の記事を表示"
 [tag_empty]
 other = "該当するタグの記事がありません。"
 
-[about_label]
-other = "姚玉亮について"
-
-[cube_access]
-other = "自己紹介キューブ。矢印キーで回転、連打で分裂、Esc で元に戻ります。"
-
 [cube_name]
 other = "姚玉亮"
 
@@ -75,18 +69,6 @@ other = "好奇心を大切に"
 
 [cube_curious_text]
 other = "面白い問いに出会ったら、自分で手を動かして確かめたくなります。"
-
-[cube_discovery]
-other = "第七面 · 好奇心"
-
-[cube_next]
-other = "別の問いを見る"
-
-[cube_found]
-other = "第七面を見つけました。"
-
-[cube_split]
-other = "キューブ %d 個。連続タップで分裂、Esc で元に戻ります。"
 
 [game_title]
 other = "次のアイデアも制作中"
@@ -127,15 +109,6 @@ other = "WeChat の QR コードを開く"
 [next_project]
 other = "次のプロジェクト"
 
-[cube_note_one]
-other = "確認ボタンを二度押しても、取り込みが一度だけだとどう確かめる？"
-
-[cube_note_two]
-other = "一行の要件を、誰でも分かる受け入れ例にできる？"
-
-[cube_note_three]
-other = "AI がテストに通ったと言うとき、何を根拠として確認する？"
-
 [article_tags]
 other = "記事のタグ"
 
@@ -157,14 +130,11 @@ other = "自己紹介ページのテーマ"
 [about_theme_sculpture]
 other = "金属彫刻"
 
-[about_theme_space]
-other = "深宇宙の立方体"
-
-[cube_profile]
-other = "自己紹介"
-
 [about_theme_tidal]
 other = "潮の版画"
 
 [about_tidal_ripple]
 other = "版画に波紋を広げる"
+
+[project_website]
+other = "MindAxis 公式サイト"

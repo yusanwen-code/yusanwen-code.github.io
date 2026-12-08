@@ -8,3 +8,5 @@ image: /images/project-logos/the-archive-logo.png
 手元の資料について質問し、回答に付いた引用から原文を確認します。
 
 企画中。[GitHub](https://github.com/mindaxis-ai/the-archive#readme)
+
+[公式サイト](https://mindaxis-ai.pages.dev/the-archive/)

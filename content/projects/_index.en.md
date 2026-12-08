@@ -6,4 +6,5 @@ content_blocks:
     description: Local-first desktop AI tools.
   - _bookshop_name: projects-list
     show_projects: true
+    website: https://mindaxis-ai.pages.dev/
 ---

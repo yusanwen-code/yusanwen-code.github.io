@@ -37,12 +37,6 @@ other = "显示 %d 篇文章"
 [tag_empty]
 other = "没有找到匹配此标签的文章。"
 
-[about_label]
-other = "关于姚玉亮"
-
-[cube_access]
-other = "个人介绍立方体。用方向键翻面，连点触发彩蛋，Esc 恢复。"
-
 [cube_name]
 other = "姚玉亮"
 
@@ -75,18 +69,6 @@ other = "保持好奇"
 
 [cube_curious_text]
 other = "遇到有意思的问题，就想动手试一遍。"
-
-[cube_discovery]
-other = "第七面 · 好奇心"
-
-[cube_next]
-other = "换个问题"
-
-[cube_found]
-other = "发现了第七面。"
-
-[cube_split]
-other = "%d 个立方体。继续点会分裂。按 Esc 恢复。"
 
 [game_title]
 other = "更多项目，持续创意迸发中"
@@ -127,15 +109,6 @@ other = "查看微信二维码"
 [next_project]
 other = "下一个项目"
 
-[cube_note_one]
-other = "用户按了两次确认，怎么证明真的只导入了一次？"
-
-[cube_note_two]
-other = "一句需求能不能写成所有人都读得懂的验收例子？"
-
-[cube_note_three]
-other = "AI 说测试通过了，我该看哪一条证据？"
-
 [article_tags]
 other = "文章标签"
 
@@ -157,14 +130,11 @@ other = "关于页主题"
 [about_theme_sculpture]
 other = "金属雕塑"
 
-[about_theme_space]
-other = "深空立方体"
-
-[cube_profile]
-other = "关于我"
-
 [about_theme_tidal]
 other = "潮汐版画"
 
 [about_tidal_ripple]
 other = "在版画上荡起涟漪"
+
+[project_website]
+other = "MindAxis 官网"

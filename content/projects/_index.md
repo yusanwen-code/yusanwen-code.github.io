@@ -6,5 +6,6 @@ content_blocks:
     description: 本地优先的 AI 工具。
   - _bookshop_name: projects-list
     show_projects: true
+    website: https://mindaxis-ai.pages.dev/
     _live_render: false
 ---

@@ -37,12 +37,6 @@ other = "Showing %d articles"
 [tag_empty]
 other = "No articles match this tag."
 
-[about_label]
-other = "About Yuliang Yao"
-
-[cube_access]
-other = "Profile cube. Use the arrow keys to turn it, tap rapidly to split it, or press Escape to reset."
-
 [cube_name]
 other = "Yuliang Yao"
 
@@ -75,18 +69,6 @@ other = "Staying curious"
 
 [cube_curious_text]
 other = "When a question catches my attention, I like to try it for myself."
-
-[cube_discovery]
-other = "The seventh face · Curiosity"
-
-[cube_next]
-other = "Another question"
-
-[cube_found]
-other = "You found the seventh face."
-
-[cube_split]
-other = "%d cubes. Tap to split again, or press Escape to reset."
 
 [game_title]
 other = "More ideas are taking shape"
@@ -127,15 +109,6 @@ other = "Open WeChat QR code"
 [next_project]
 other = "Next project"
 
-[cube_note_one]
-other = "If a user confirms twice, how do we prove the import ran once?"
-
-[cube_note_two]
-other = "Can a one-line requirement become an acceptance example everyone understands?"
-
-[cube_note_three]
-other = "AI says the tests passed. What evidence should I check?"
-
 [article_tags]
 other = "Article tags"
 
@@ -157,14 +130,11 @@ other = "About page themes"
 [about_theme_sculpture]
 other = "Metal sculpture"
 
-[about_theme_space]
-other = "Deep-space cube"
-
-[cube_profile]
-other = "About me"
-
 [about_theme_tidal]
 other = "Tidal print"
 
 [about_tidal_ripple]
 other = "Send a ripple across the print"
+
+[project_website]
+other = "MindAxis website"

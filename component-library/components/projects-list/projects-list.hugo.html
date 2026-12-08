@@ -31,6 +31,9 @@
 
 {{ if .show_projects }}
 <div class="container animate">
+  {{ with .website }}
+  <p class="project-site-link"><a href="{{ . }}">{{ i18n "project_website" }} <span aria-hidden="true">↗</span></a></p>
+  {{ end }}
   <div class="row">
     {{ range where site.RegularPages "Section" "projects" }}
     {{ partial "bookshop" (slice "project-card" (dict "url" .RelPermalink "image" .Params.image "title" .Params.title
