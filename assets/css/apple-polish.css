@@ -1,0 +1,443 @@
+/* ==========================================================================
+   Apple Luxury Additive Polish Layer (assets/css/apple-polish.css)
+   - Zero destructive changes to personal-layout.css or blog-card.scss
+   - Preserves all 3 About animations (Tidal / Portrait / Deep-Space Cube)
+   - Preserves same-row flex card alignment (7541c48)
+   - Applies OKLCH Apple neutral palette, SF Pro hierarchy & expo-out motion
+   ========================================================================== */
+
+:root {
+  --ap-bg: oklch(97.2% 0.002 260);
+  --ap-surface: oklch(99.4% 0.001 260);
+  --ap-subtle: oklch(94.6% 0.003 260);
+  --ap-ink: oklch(17.5% 0.003 260);
+  --ap-ink-2: oklch(45% 0.004 260);
+  --ap-ink-3: oklch(58% 0.004 260);
+  --ap-border: oklch(18% 0.003 260 / 0.08);
+  --ap-border-strong: oklch(18% 0.003 260 / 0.16);
+  --ap-accent: oklch(49% 0.14 252);
+
+  --ap-dark-bg: oklch(11.5% 0.002 260);
+  --ap-dark-surface: oklch(16.5% 0.003 260);
+  --ap-dark-ink: oklch(96% 0.001 260);
+  --ap-dark-muted: oklch(66% 0.003 260);
+  --ap-dark-border: oklch(96% 0.001 260 / 0.12);
+
+  --ap-shadow-sm: 0 2px 10px oklch(15% 0.003 260 / 0.04), 0 1px 2px oklch(15% 0.003 260 / 0.03);
+  --ap-shadow-md: 0 20px 44px -14px oklch(15% 0.003 260 / 0.12), 0 4px 12px oklch(15% 0.003 260 / 0.05);
+  --ap-shadow-hero: 0 28px 64px -24px oklch(15% 0.003 260 / 0.22);
+
+  --ap-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ap-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --ap-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --ap-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+/* 1. Global Apple Neutral Surface & Typography */
+html,
+body {
+  background-color: var(--ap-bg);
+  color: var(--ap-ink);
+  font-family: var(--ap-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body:not(.about-page) h1,
+body:not(.about-page) h2,
+body:not(.about-page) h3,
+body:not(.about-page) h4 {
+  font-family: var(--ap-display);
+  color: var(--ap-ink);
+  letter-spacing: -0.025em;
+}
+
+body:not(.about-page) p {
+  color: var(--ap-ink-2);
+}
+
+/* 2. Sticky Apple Translucent Header */
+.personal-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  color: var(--ap-ink);
+  background: oklch(97.2% 0.002 260 / 0.84);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--ap-border);
+}
+
+.personal-header__inner {
+  min-height: 58px;
+}
+
+.personal-nav a {
+  padding-block: 16px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ap-ink-2);
+  transition: color 0.2s var(--ap-ease);
+}
+
+.personal-nav a:hover,
+.personal-nav a[aria-current="page"] {
+  color: var(--ap-ink);
+}
+
+.personal-nav a[aria-current="page"]::after {
+  height: 1.5px;
+  background: var(--ap-ink);
+}
+
+.personal-github {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--ap-ink);
+  color: var(--ap-surface);
+  font-size: 12px;
+  font-weight: 500;
+  transition: opacity 0.2s var(--ap-ease), transform 0.25s var(--ap-ease);
+}
+
+.personal-github:hover {
+  color: var(--ap-surface);
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.site-language summary {
+  color: var(--ap-ink-2);
+  background: var(--ap-surface);
+  border-color: var(--ap-border);
+}
+
+.site-language summary:hover,
+.site-language[open] summary {
+  background: var(--ap-surface);
+  border-color: var(--ap-border-strong);
+  color: var(--ap-ink);
+}
+
+.site-language ul {
+  background: var(--ap-surface);
+  border-color: var(--ap-border);
+  box-shadow: var(--ap-shadow-md);
+}
+
+.site-language a:hover,
+.site-language a[aria-current="true"] {
+  background: var(--ap-subtle);
+  color: var(--ap-ink);
+}
+
+/* 3. Apple Keynote Hero & Pill Buttons */
+.c-hero .c-hero__title {
+  font-family: var(--ap-display);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  color: var(--ap-ink);
+}
+
+.c-hero .c-hero__description p {
+  color: var(--ap-ink-2);
+  max-width: 62ch;
+  margin-inline: auto;
+}
+
+.c-hero .c-hero__image img {
+  box-shadow: var(--ap-shadow-hero);
+}
+
+.c-button,
+.button {
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  transition: transform 0.28s var(--ap-ease), background-color 0.2s var(--ap-ease), opacity 0.2s var(--ap-ease) !important;
+}
+
+.c-button--primary,
+.button--primary {
+  background: var(--ap-ink) !important;
+  color: var(--ap-surface) !important;
+  border: 1px solid var(--ap-ink) !important;
+}
+
+.c-button--primary:hover,
+.button--primary:hover {
+  background: oklch(26% 0.003 260) !important;
+  transform: translateY(-2px);
+}
+
+.c-button--secondary,
+.button--secondary {
+  background: var(--ap-surface) !important;
+  color: var(--ap-ink) !important;
+  border: 1px solid var(--ap-border-strong) !important;
+  box-shadow: var(--ap-shadow-sm);
+}
+
+.c-button--secondary:hover,
+.button--secondary:hover {
+  background: var(--ap-subtle) !important;
+  transform: translateY(-2px);
+}
+
+/* 4. Section Headings */
+.section__info .section__head .section__title {
+  font-family: var(--ap-display);
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--ap-ink);
+}
+
+.section__info .section__head .section__link {
+  color: var(--ap-accent);
+  font-weight: 500;
+}
+
+.section__info .section__head .section__link i {
+  background: var(--ap-surface);
+  color: var(--ap-accent);
+  border: 1px solid var(--ap-border);
+}
+
+/* 5. Apple Newsroom Blog Cards (Preserves 7541c48 Flex Alignment 100%) */
+.c-blog-card__inner {
+  border-radius: 22px;
+  background: var(--ap-surface);
+  border: 1px solid var(--ap-border);
+  box-shadow: var(--ap-shadow-sm);
+  transition: box-shadow 0.35s var(--ap-ease), border-color 0.25s var(--ap-ease), transform 0.35s var(--ap-ease);
+}
+
+.c-blog-card:hover .c-blog-card__inner {
+  transform: translateY(-4px);
+  box-shadow: var(--ap-shadow-md);
+  border-color: var(--ap-border-strong);
+}
+
+.c-blog-card__image {
+  background: var(--ap-subtle);
+}
+
+.c-blog-card__image img {
+  transition: transform 0.55s var(--ap-ease);
+}
+
+.c-blog-card:hover .c-blog-card__image img {
+  transform: scale(1.035);
+}
+
+.c-blog-card__content {
+  background: var(--ap-surface);
+  border-radius: 20px 20px 0 0;
+}
+
+.c-blog-card__tag {
+  background: var(--ap-subtle) !important;
+  color: var(--ap-ink-2) !important;
+  border: 1px solid var(--ap-border);
+  border-radius: 999px !important;
+  padding: 5px 11px !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  transition: background-color 0.2s var(--ap-ease), color 0.2s var(--ap-ease);
+}
+
+.c-blog-card__tag::before {
+  display: none !important;
+}
+
+.c-blog-card__tag:hover {
+  background: var(--ap-ink) !important;
+  color: var(--ap-surface) !important;
+}
+
+.c-blog-card__title {
+  font-size: 21px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em;
+  line-height: 1.32 !important;
+}
+
+.c-blog-card__excerpt {
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  color: var(--ap-ink-2) !important;
+}
+
+.c-blog-card__date {
+  color: var(--ap-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 6. Refined Monochrome Tag Cloud (Replaces 6-Color Pastels) */
+.article-cloud {
+  border-color: var(--ap-border);
+  border-radius: 26px;
+  background: var(--ap-surface);
+  box-shadow: var(--ap-shadow-sm);
+}
+
+.article-cloud__list li:nth-child(n) {
+  --tag-ink: var(--ap-ink);
+  --tag-fill: var(--ap-subtle);
+}
+
+.article-cloud__tag {
+  border: 1px solid var(--ap-border);
+  border-radius: 999px;
+  padding: 5px 0.62em;
+  font-family: var(--ap-display);
+  font-weight: 500;
+  transition: background-color 0.2s var(--ap-ease), color 0.2s var(--ap-ease), border-color 0.2s var(--ap-ease), transform 0.25s var(--ap-ease);
+}
+
+.article-cloud__tag:hover,
+.article-cloud__tag:focus-visible,
+.article-cloud__tag[aria-current="true"] {
+  background: var(--ap-ink);
+  color: var(--ap-surface);
+  border-color: var(--ap-ink);
+  transform: translateY(-2px);
+}
+
+.article-cloud__more summary {
+  color: var(--ap-accent);
+  font-weight: 500;
+}
+
+/* 7. MindAxis Cards */
+.mindaxis-card {
+  color: var(--ap-ink);
+  border-color: var(--ap-border);
+  border-radius: 22px;
+  background: var(--ap-surface);
+  box-shadow: var(--ap-shadow-sm);
+  transition: border-color 0.25s var(--ap-ease), transform 0.35s var(--ap-ease), box-shadow 0.35s var(--ap-ease);
+}
+
+.mindaxis-card:hover,
+.mindaxis-card:focus-visible {
+  border-color: var(--ap-border-strong);
+  box-shadow: var(--ap-shadow-md);
+  transform: translateY(-4px);
+}
+
+.mindaxis-card p { color: var(--ap-ink-2); }
+.mindaxis-card span { color: var(--ap-ink-3); }
+.mindaxis-card:hover span { color: var(--ap-ink); }
+
+/* 8. Particle Game — Apple Space Black Titanium */
+.particle-game {
+  color: var(--ap-dark-ink);
+  border-radius: 26px;
+  background: var(--ap-dark-bg);
+  border: 1px solid var(--ap-dark-border);
+  box-shadow: var(--ap-shadow-hero);
+}
+
+.particle-game h2 { color: var(--ap-dark-ink); letter-spacing: -0.03em; }
+.particle-game p,
+.particle-game__stats { color: var(--ap-dark-muted); }
+
+.particle-game__header button {
+  border-radius: 999px;
+  padding: 9px 20px;
+  background: var(--ap-dark-ink);
+  color: var(--ap-dark-bg);
+  font-weight: 600;
+}
+
+.particle-game__field {
+  border-color: var(--ap-dark-border);
+  border-radius: 16px;
+  background-color: oklch(9% 0.002 260);
+  background-image: radial-gradient(oklch(96% 0.001 260 / 0.14) 1px, transparent 1px);
+}
+
+.particle-game__spark {
+  border-color: oklch(96% 0.001 260 / 0.65);
+  background: radial-gradient(circle, oklch(99% 0.001 260) 10%, oklch(82% 0.004 260) 40%, oklch(35% 0.004 260) 100%);
+  box-shadow: 0 0 24px oklch(96% 0.001 260 / 0.35);
+}
+
+/* 9. Reading Post (68ch Measure) */
+.reading-post.post {
+  max-width: 68ch;
+}
+
+.reading-post__tags a {
+  border-color: var(--ap-border);
+  border-radius: 999px;
+  background: var(--ap-surface);
+  color: var(--ap-ink-2);
+}
+
+.reading-post__tags a:hover {
+  background: var(--ap-ink);
+  color: var(--ap-surface);
+}
+
+.reading-post__cover {
+  border-radius: 20px;
+  background: var(--ap-subtle);
+  box-shadow: var(--ap-shadow-sm);
+}
+
+.reading-post__cover img {
+  border-radius: 20px;
+}
+
+/* 10. Minimalist Apple Footer (Replaces Loud Cyan-Navy Gradient) */
+.footer {
+  background: var(--ap-subtle) !important;
+  border-top: 1px solid var(--ap-border);
+  padding: 64px 0 48px !important;
+}
+
+.footer .social .social__link {
+  color: var(--ap-ink) !important;
+  background: var(--ap-surface) !important;
+  border: 1px solid var(--ap-border);
+  box-shadow: var(--ap-shadow-sm);
+}
+
+.footer .social .social__link:hover {
+  transform: translateY(-2px) !important;
+  color: var(--ap-ink) !important;
+}
+
+.footer .footer_nav .footer_nav__link {
+  color: var(--ap-ink-2) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.footer .footer_nav .footer_nav__link:hover {
+  color: var(--ap-ink) !important;
+}
+
+.copyright {
+  color: var(--ap-ink-3) !important;
+  font-size: 13px !important;
+}
+
+.copyright a {
+  color: var(--ap-ink-2) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-blog-card__inner,
+  .c-blog-card__image img,
+  .article-cloud__tag,
+  .mindaxis-card {
+    transition: none !important;
+  }
+}
