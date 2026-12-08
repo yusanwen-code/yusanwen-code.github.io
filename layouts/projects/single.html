@@ -6,6 +6,19 @@
 
   {{ partial "bookshop" (slice "page-heading" (dict "title" .Params.title "description" .Params.subtitle "tags" .Params.tags)) }}
 
+  {{ if .Params.projectWebsite }}
+  <section class="project-overview">
+    <img src="{{ .Params.image }}" alt="{{ .Title }} Logo" width="144" height="144">
+    <div class="project-overview__copy">
+      {{ .Content }}
+      <div class="project-overview__links">
+        {{ range slice .Params.projectWebsite .Params.projectRepository .Params.projectDesign }}
+          {{ with . }}<a href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ else }}
   {{ if hasPrefix .Params.image "/images/project-logos/" }}
     <img class="mindaxis-project-logo" src="{{ .Params.image }}" alt="{{ .Title }} Logo" width="180" height="180">
   {{ else }}
@@ -15,6 +28,8 @@
   <div class="page animate">
     {{ .Content }}
   </div>
+
+  {{ end }}
 
   {{ if .PrevInSection }}
   <div class="project__navigation">
