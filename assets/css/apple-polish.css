@@ -1,31 +1,35 @@
 /* ==========================================================================
-   Apple Luxury Additive Polish Layer (assets/css/apple-polish.css)
+   Tidal Mist × Prussian Navy Editorial Theme (assets/css/apple-polish.css)
+   Inspired directly by the blog's signature about-tidal animation:
+   - Pale glacial mist canvas (#EDF5F4) & soft seafoam wash (#DCEEEE)
+   - Deep Prussian navy typography (#0B2852) & cobalt blue accent (#16529A)
    - Zero destructive changes to personal-layout.css or blog-card.scss
    - Preserves all 3 About animations (Tidal / Portrait / Deep-Space Cube)
    - Preserves same-row flex card alignment (7541c48)
-   - Applies OKLCH Apple neutral palette, SF Pro hierarchy & expo-out motion
    ========================================================================== */
 
 :root {
-  --ap-bg: oklch(97.2% 0.002 260);
-  --ap-surface: oklch(99.4% 0.001 260);
-  --ap-subtle: oklch(94.6% 0.003 260);
-  --ap-ink: oklch(17.5% 0.003 260);
-  --ap-ink-2: oklch(45% 0.004 260);
-  --ap-ink-3: oklch(58% 0.004 260);
-  --ap-border: oklch(18% 0.003 260 / 0.08);
-  --ap-border-strong: oklch(18% 0.003 260 / 0.16);
-  --ap-accent: oklch(49% 0.14 252);
+  --ap-bg: #edf5f4;
+  --ap-bg-wash: #dceeee;
+  --ap-surface: #f8fcfc;
+  --ap-subtle: #e2efef;
+  --ap-ink: #0b2852;
+  --ap-ink-2: #334e63;
+  --ap-ink-3: #5e7a8d;
+  --ap-border: rgba(11, 40, 82, 0.12);
+  --ap-border-strong: rgba(22, 82, 154, 0.28);
+  --ap-accent: #16529a;
+  --ap-accent-soft: rgba(22, 82, 154, 0.09);
 
-  --ap-dark-bg: oklch(11.5% 0.002 260);
-  --ap-dark-surface: oklch(16.5% 0.003 260);
-  --ap-dark-ink: oklch(96% 0.001 260);
-  --ap-dark-muted: oklch(66% 0.003 260);
-  --ap-dark-border: oklch(96% 0.001 260 / 0.12);
+  --ap-dark-bg: #08182e;
+  --ap-dark-surface: #0e2545;
+  --ap-dark-ink: #edf5f4;
+  --ap-dark-muted: #93b0c7;
+  --ap-dark-border: rgba(173, 212, 238, 0.18);
 
-  --ap-shadow-sm: 0 2px 10px oklch(15% 0.003 260 / 0.04), 0 1px 2px oklch(15% 0.003 260 / 0.03);
-  --ap-shadow-md: 0 20px 44px -14px oklch(15% 0.003 260 / 0.12), 0 4px 12px oklch(15% 0.003 260 / 0.05);
-  --ap-shadow-hero: 0 28px 64px -24px oklch(15% 0.003 260 / 0.22);
+  --ap-shadow-sm: 0 2px 12px rgba(11, 40, 82, 0.045), 0 1px 2px rgba(11, 40, 82, 0.03);
+  --ap-shadow-md: 0 20px 44px -16px rgba(11, 40, 82, 0.14), 0 4px 12px rgba(11, 40, 82, 0.06);
+  --ap-shadow-hero: 0 28px 64px -24px rgba(11, 40, 82, 0.22);
 
   --ap-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ap-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", sans-serif;
@@ -33,7 +37,7 @@
   --ap-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
 }
 
-/* 1. Global Apple Neutral Surface & Typography */
+/* 1. Global Glacial Mist Surface & Prussian Navy Typography */
 html,
 body {
   background-color: var(--ap-bg);
@@ -41,6 +45,13 @@ body {
   font-family: var(--ap-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body:not(.about-page) {
+  background-image:
+    radial-gradient(960px 540px at 88% -8%, rgba(22, 82, 154, 0.065), transparent 68%),
+    radial-gradient(720px 480px at 8% 24%, rgba(160, 214, 216, 0.22), transparent 72%);
+  background-attachment: fixed;
 }
 
 body:not(.about-page) h1,
@@ -56,15 +67,20 @@ body:not(.about-page) p {
   color: var(--ap-ink-2);
 }
 
-/* 2. Sticky Apple Translucent Header */
+::selection {
+  background: var(--ap-ink);
+  color: var(--ap-surface);
+}
+
+/* 2. Sticky Frosted Glacial Header & Capsule Controls */
 .personal-header {
   position: sticky;
   top: 0;
   z-index: 60;
   color: var(--ap-ink);
-  background: oklch(97.2% 0.002 260 / 0.84);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: rgba(237, 245, 244, 0.84);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
   border-bottom: 1px solid var(--ap-border);
 }
 
@@ -87,12 +103,13 @@ body:not(.about-page) p {
 
 .personal-nav a[aria-current="page"]::after {
   height: 1.5px;
-  background: var(--ap-ink);
+  background: var(--ap-accent);
 }
 
 .personal-github {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   height: 30px;
   padding: 0 13px;
   border-radius: 999px;
@@ -100,12 +117,12 @@ body:not(.about-page) p {
   color: var(--ap-surface);
   font-size: 12px;
   font-weight: 500;
-  transition: opacity 0.2s var(--ap-ease), transform 0.25s var(--ap-ease);
+  transition: background-color 0.2s var(--ap-ease), transform 0.25s var(--ap-ease);
 }
 
 .personal-github:hover {
+  background: var(--ap-accent);
   color: var(--ap-surface);
-  opacity: 0.88;
   transform: translateY(-1px);
 }
 
@@ -113,6 +130,7 @@ body:not(.about-page) p {
   color: var(--ap-ink-2);
   background: var(--ap-surface);
   border-color: var(--ap-border);
+  border-radius: 999px;
 }
 
 .site-language summary:hover,
@@ -134,11 +152,60 @@ body:not(.about-page) p {
   color: var(--ap-ink);
 }
 
-/* 3. Apple Keynote Hero & Pill Buttons */
+/* Header Search Capsule (Mirrors the Tidal Pill Aesthetic) */
+.blog-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ap-border);
+  background: var(--ap-surface);
+  color: var(--ap-ink-2);
+  font-family: var(--ap-text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ap-ease), color 0.2s var(--ap-ease), background-color 0.2s var(--ap-ease);
+}
+
+.blog-search-trigger:hover {
+  border-color: var(--ap-border-strong);
+  color: var(--ap-ink);
+  background: #ffffff;
+}
+
+.blog-search-trigger svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.blog-search-kbd {
+  font-family: var(--ap-mono);
+  font-size: 10.5px;
+  color: var(--ap-ink-3);
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--ap-subtle);
+}
+
+@media (max-width: 640px) {
+  .blog-search-trigger__text,
+  .blog-search-kbd {
+    display: none;
+  }
+  .blog-search-trigger {
+    padding: 0 9px;
+  }
+}
+
+/* 3. Hero & Capsule Buttons */
 .c-hero .c-hero__title {
   font-family: var(--ap-display);
   font-weight: 700;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   color: var(--ap-ink);
 }
 
@@ -156,7 +223,7 @@ body:not(.about-page) p {
 .button {
   border-radius: 999px !important;
   font-weight: 500 !important;
-  transition: transform 0.28s var(--ap-ease), background-color 0.2s var(--ap-ease), opacity 0.2s var(--ap-ease) !important;
+  transition: transform 0.28s var(--ap-ease), background-color 0.2s var(--ap-ease), border-color 0.2s var(--ap-ease) !important;
 }
 
 .c-button--primary,
@@ -168,7 +235,8 @@ body:not(.about-page) p {
 
 .c-button--primary:hover,
 .button--primary:hover {
-  background: oklch(26% 0.003 260) !important;
+  background: var(--ap-accent) !important;
+  border-color: var(--ap-accent) !important;
   transform: translateY(-2px);
 }
 
@@ -206,9 +274,9 @@ body:not(.about-page) p {
   border: 1px solid var(--ap-border);
 }
 
-/* 5. Apple Newsroom Blog Cards (Preserves 7541c48 Flex Alignment 100%) */
+/* 5. Glacial Editorial Blog Cards (Preserves 7541c48 Flex Alignment 100%) */
 .c-blog-card__inner {
-  border-radius: 22px;
+  border-radius: 20px;
   background: var(--ap-surface);
   border: 1px solid var(--ap-border);
   box-shadow: var(--ap-shadow-sm);
@@ -235,12 +303,12 @@ body:not(.about-page) p {
 
 .c-blog-card__content {
   background: var(--ap-surface);
-  border-radius: 20px 20px 0 0;
+  border-radius: 18px 18px 0 0;
 }
 
 .c-blog-card__tag {
   background: var(--ap-subtle) !important;
-  color: var(--ap-ink-2) !important;
+  color: var(--ap-accent) !important;
   border: 1px solid var(--ap-border);
   border-radius: 999px !important;
   padding: 5px 11px !important;
@@ -264,6 +332,7 @@ body:not(.about-page) p {
   font-weight: 600 !important;
   letter-spacing: -0.025em;
   line-height: 1.32 !important;
+  color: var(--ap-ink) !important;
 }
 
 .c-blog-card__excerpt {
@@ -277,10 +346,10 @@ body:not(.about-page) p {
   font-variant-numeric: tabular-nums;
 }
 
-/* 6. Refined Monochrome Tag Cloud (Replaces 6-Color Pastels) */
+/* 6. Refined Tidal Tag Cloud */
 .article-cloud {
   border-color: var(--ap-border);
-  border-radius: 26px;
+  border-radius: 24px;
   background: var(--ap-surface);
   box-shadow: var(--ap-shadow-sm);
 }
@@ -317,7 +386,7 @@ body:not(.about-page) p {
 .mindaxis-card {
   color: var(--ap-ink);
   border-color: var(--ap-border);
-  border-radius: 22px;
+  border-radius: 20px;
   background: var(--ap-surface);
   box-shadow: var(--ap-shadow-sm);
   transition: border-color 0.25s var(--ap-ease), transform 0.35s var(--ap-ease), box-shadow 0.35s var(--ap-ease);
@@ -331,13 +400,13 @@ body:not(.about-page) p {
 }
 
 .mindaxis-card p { color: var(--ap-ink-2); }
-.mindaxis-card span { color: var(--ap-ink-3); }
+.mindaxis-card span { color: var(--ap-accent); }
 .mindaxis-card:hover span { color: var(--ap-ink); }
 
-/* 8. Particle Game — Apple Space Black Titanium */
+/* 8. Particle Game — Deep Prussian Ocean Night */
 .particle-game {
   color: var(--ap-dark-ink);
-  border-radius: 26px;
+  border-radius: 24px;
   background: var(--ap-dark-bg);
   border: 1px solid var(--ap-dark-border);
   box-shadow: var(--ap-shadow-hero);
@@ -358,26 +427,31 @@ body:not(.about-page) p {
 .particle-game__field {
   border-color: var(--ap-dark-border);
   border-radius: 16px;
-  background-color: oklch(9% 0.002 260);
-  background-image: radial-gradient(oklch(96% 0.001 260 / 0.14) 1px, transparent 1px);
+  background-color: #051122;
+  background-image: radial-gradient(rgba(173, 212, 238, 0.16) 1px, transparent 1px);
 }
 
 .particle-game__spark {
-  border-color: oklch(96% 0.001 260 / 0.65);
-  background: radial-gradient(circle, oklch(99% 0.001 260) 10%, oklch(82% 0.004 260) 40%, oklch(35% 0.004 260) 100%);
-  box-shadow: 0 0 24px oklch(96% 0.001 260 / 0.35);
+  border-color: rgba(173, 212, 238, 0.72);
+  background: radial-gradient(circle, #f8fcfc 12%, #6ba3dc 46%, #16529a 100%);
+  box-shadow: 0 0 24px rgba(107, 163, 220, 0.42);
 }
 
-/* 9. Reading Post (68ch Measure) */
+/* 9. Reading Post (68ch Measure & Cobalt Links) */
 .reading-post.post {
   max-width: 68ch;
+}
+
+.reading-post a {
+  color: var(--ap-accent);
+  text-decoration-color: rgba(22, 82, 154, 0.35);
 }
 
 .reading-post__tags a {
   border-color: var(--ap-border);
   border-radius: 999px;
   background: var(--ap-surface);
-  color: var(--ap-ink-2);
+  color: var(--ap-accent);
 }
 
 .reading-post__tags a:hover {
@@ -386,20 +460,21 @@ body:not(.about-page) p {
 }
 
 .reading-post__cover {
-  border-radius: 20px;
+  border-radius: 18px;
   background: var(--ap-subtle);
+  border: 1px solid var(--ap-border);
   box-shadow: var(--ap-shadow-sm);
 }
 
 .reading-post__cover img {
-  border-radius: 20px;
+  border-radius: 18px;
 }
 
-/* 10. Minimalist Apple Footer (Replaces Loud Cyan-Navy Gradient) */
+/* 10. Minimalist Glacial Footer */
 .footer {
   background: var(--ap-subtle) !important;
   border-top: 1px solid var(--ap-border);
-  padding: 64px 0 48px !important;
+  padding: 60px 0 46px !important;
 }
 
 .footer .social .social__link {
@@ -411,7 +486,8 @@ body:not(.about-page) p {
 
 .footer .social .social__link:hover {
   transform: translateY(-2px) !important;
-  color: var(--ap-ink) !important;
+  border-color: var(--ap-border-strong);
+  color: var(--ap-accent) !important;
 }
 
 .footer .footer_nav .footer_nav__link {
@@ -421,7 +497,7 @@ body:not(.about-page) p {
 }
 
 .footer .footer_nav .footer_nav__link:hover {
-  color: var(--ap-ink) !important;
+  color: var(--ap-accent) !important;
 }
 
 .copyright {
@@ -430,7 +506,179 @@ body:not(.about-page) p {
 }
 
 .copyright a {
-  color: var(--ap-ink-2) !important;
+  color: var(--ap-accent) !important;
+}
+
+/* 11. Instant Article Search Modal (Tidal Mist Palette) */
+.blog-search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(11vh, 96px) 16px 24px;
+  background: rgba(11, 40, 82, 0.36);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.blog-search-modal.is-open {
+  display: flex;
+}
+
+.blog-search-panel {
+  width: 100%;
+  max-width: 640px;
+  max-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ap-surface);
+  border: 1px solid var(--ap-border-strong);
+  border-radius: 20px;
+  box-shadow: var(--ap-shadow-hero);
+  overflow: hidden;
+}
+
+.blog-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ap-border);
+  background: #ffffff;
+}
+
+.blog-search-bar svg {
+  width: 18px;
+  height: 18px;
+  color: var(--ap-accent);
+  flex-shrink: 0;
+}
+
+.blog-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--ap-text);
+  font-size: 15.5px;
+  color: var(--ap-ink);
+}
+
+.blog-search-input::placeholder {
+  color: var(--ap-ink-3);
+}
+
+.blog-search-close {
+  border: 1px solid var(--ap-border);
+  border-radius: 8px;
+  background: var(--ap-bg);
+  color: var(--ap-ink-2);
+  font-family: var(--ap-mono);
+  font-size: 11px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.blog-search-close:hover {
+  border-color: var(--ap-border-strong);
+  color: var(--ap-ink);
+}
+
+.blog-search-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 18px;
+  font-size: 12px;
+  color: var(--ap-ink-3);
+  background: var(--ap-bg);
+  border-bottom: 1px solid var(--ap-border);
+}
+
+.blog-search-results {
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.blog-search-item {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.15s var(--ap-ease), border-color 0.15s var(--ap-ease);
+}
+
+.blog-search-item:hover,
+.blog-search-item.is-active {
+  background: var(--ap-bg);
+  border-color: var(--ap-border);
+}
+
+.blog-search-item__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.blog-search-item__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ap-ink);
+  line-height: 1.4;
+}
+
+.blog-search-item__date {
+  font-family: var(--ap-mono);
+  font-size: 11.5px;
+  color: var(--ap-ink-3);
+  flex-shrink: 0;
+}
+
+.blog-search-item__excerpt {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ap-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blog-search-item__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.blog-search-item__tags span {
+  font-size: 11px;
+  color: var(--ap-accent);
+  background: var(--ap-accent-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.blog-search-item mark {
+  background: rgba(22, 82, 154, 0.16);
+  color: var(--ap-ink);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.blog-search-empty {
+  padding: 36px 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ap-ink-3);
 }
 
 @media (prefers-reduced-motion: reduce) {

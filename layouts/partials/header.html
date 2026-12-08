@@ -11,6 +11,11 @@
       {{ end }}
     </nav>
     <div class="personal-header__actions">
+      <button class="blog-search-trigger" id="blog-search-open" type="button" data-search-index="{{ "index.json" | relLangURL }}" aria-label="{{ if eq .Language.Lang "en" }}Search articles{{ else if eq .Language.Lang "ja" }}記事を検索{{ else }}搜索文章{{ end }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="blog-search-trigger__text">{{ if eq .Language.Lang "en" }}Search{{ else if eq .Language.Lang "ja" }}検索{{ else }}搜索{{ end }}</span>
+        <span class="blog-search-kbd">⌘K</span>
+      </button>
       <details class="site-language">
         <summary aria-label="{{ i18n "language" }} · {{ .Language.Label }}">{{ .Language.Label }} <span aria-hidden="true">▾</span></summary>
         <ul>

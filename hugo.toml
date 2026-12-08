@@ -6,6 +6,9 @@ summaryLength = 64
 title = "姚玉亮的网络日志"
 _enabled_editors = ["visual", "content"]
 
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
 [taxonomies]
 category = 'categories'
 tag = 'tags'

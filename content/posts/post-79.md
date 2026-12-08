@@ -3,6 +3,7 @@ title: "让 AI 全量重构我的 Hugo 博客，翻车后的几次复盘"
 slug: "post-79"
 date: 2026-12-08T22:45:00+08:00
 draft: false
+image: /images/post-79-cover.svg
 tags: ["AI 协作", "Vibe Coding", "Hugo", "前端", "复盘"]
 categories: ["AI"]
 description: "一次让 AI 全量重构个人博客的踩坑记录，以及换了协作方式后做 MindAxis 官网的对照复盘。"
