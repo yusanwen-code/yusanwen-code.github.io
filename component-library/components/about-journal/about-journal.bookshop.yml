@@ -1,0 +1,7 @@
+spec:
+  label: About journal
+  description: An author introduction with expandable notes.
+  structures:
+    - content_blocks
+blueprint: {}
+preview: {}

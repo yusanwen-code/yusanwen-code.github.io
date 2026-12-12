@@ -1,0 +1,26 @@
+<main class="about-journal" aria-labelledby="about-name">
+  <header class="about-journal__identity">
+    <figure class="journal-photo about-journal__photo">
+      <img src="{{ "images/journal-portrait.jpg" | relURL }}" alt="" width="384" height="384">
+    </figure>
+    <span class="about-journal__role">{{ i18n "journal_role" }} <span aria-hidden="true">✦</span></span>
+    <h1 id="about-name">{{ i18n "journal_name" }}</h1>
+  </header>
+  <div class="about-journal__notes">
+    {{ $notes := slice
+      (dict "title" (i18n "about_ai") "text" (i18n "about_ai_text"))
+      (dict "title" (i18n "about_open") "text" (i18n "about_open_text"))
+      (dict "title" (i18n "about_stack") "text" "Go · Java · Python · Rust · React · Vue")
+      (dict "title" (i18n "about_tools") "text" (i18n "about_tools_text"))
+      (dict "title" (i18n "about_curious") "text" (i18n "about_curious_text")) }}
+    {{ range $index, $note := $notes }}
+      <details class="about-journal__note" name="about-notes"{{ if not $index }} open{{ end }}>
+        <summary>
+          {{ $note.title }}
+          <span class="about-journal__fold" aria-hidden="true"></span>
+        </summary>
+        <p>{{ $note.text }}</p>
+      </details>
+    {{ end }}
+  </div>
+</main>

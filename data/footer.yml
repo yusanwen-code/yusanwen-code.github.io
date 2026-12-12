@@ -5,4 +5,4 @@ footer_menu__settings:
     - {title: 文章, url: /blog/}
     - {title: 关于, url: /about/}
 copyright_text_html: >-
-  <p>© 姚玉亮 · <a href="https://github.com/CloudCannon/vonge-hugo-bookshop-template">Vonge</a></p>
+  <p>© 姚玉亮</p>

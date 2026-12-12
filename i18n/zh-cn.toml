@@ -37,37 +37,31 @@ other = "显示 %d 篇文章"
 [tag_empty]
 other = "没有找到匹配此标签的文章。"
 
-[cube_name]
-other = "姚玉亮"
-
-[cube_intro]
-other = "一个总是有好奇心的 AI Engineer"
-
-[cube_ai]
+[about_ai]
 other = "AI 应用"
 
-[cube_ai_text]
+[about_ai_text]
 other = "我在探索 Agent、模型接入、知识检索与评测。"
 
-[cube_stack]
+[about_stack]
 other = "全栈工程"
 
-[cube_open]
+[about_open]
 other = "开源实践"
 
-[cube_open_text]
+[about_open_text]
 other = "我在 MindAxis AI 做本地优先的桌面工具。"
 
-[cube_tools]
+[about_tools]
 other = "拥抱 AI"
 
-[cube_tools_text]
+[about_tools_text]
 other = "用 AI 试原型，用测试和实际操作验证。"
 
-[cube_curious]
+[about_curious]
 other = "保持好奇"
 
-[cube_curious_text]
+[about_curious_text]
 other = "遇到有意思的问题，就想动手试一遍。"
 
 [game_title]
@@ -121,20 +115,47 @@ other = "上一篇"
 [next_article]
 other = "下一篇"
 
-[portrait_next]
-other = "下一段介绍"
-
-[about_themes]
-other = "关于页主题"
-
-[about_theme_sculpture]
-other = "金属雕塑"
-
-[about_theme_tidal]
-other = "潮汐版画"
-
-[about_tidal_ripple]
-other = "在版画上荡起涟漪"
-
 [project_website]
 other = "MindAxis 官网"
+
+[journal_name]
+other = "姚玉亮"
+
+[journal_masthead]
+other = "开发手账"
+
+[journal_role]
+other = "AI 探索者"
+
+[journal_building]
+other = "正在做"
+
+[journal_writing]
+other = "在写"
+
+[journal_notes]
+other = "AI Agent 开发笔记"
+
+[journal_stack]
+other = "常用"
+
+[journal_drag]
+other = "可拖动便签"
+
+[journal_dark]
+other = "深色"
+
+[journal_light]
+other = "浅色"
+
+[journal_scroll]
+other = "往下翻"
+
+[journal_theme]
+other = "配色"
+
+[journal_auto]
+other = "自动配色"
+
+[journal_beijing_time]
+other = "北京时间"

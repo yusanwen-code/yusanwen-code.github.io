@@ -37,37 +37,31 @@ other = "Showing %d articles"
 [tag_empty]
 other = "No articles match this tag."
 
-[cube_name]
-other = "Yuliang Yao"
-
-[cube_intro]
-other = "An AI engineer who stays curious."
-
-[cube_ai]
+[about_ai]
 other = "AI applications"
 
-[cube_ai_text]
+[about_ai_text]
 other = "I explore agents, model integration, retrieval and evaluation."
 
-[cube_stack]
+[about_stack]
 other = "Full-stack engineering"
 
-[cube_open]
+[about_open]
 other = "Open source"
 
-[cube_open_text]
+[about_open_text]
 other = "At MindAxis AI I build local-first desktop tools."
 
-[cube_tools]
+[about_tools]
 other = "Working with AI"
 
-[cube_tools_text]
+[about_tools_text]
 other = "I prototype with AI and check the results through tests and hands-on use."
 
-[cube_curious]
+[about_curious]
 other = "Staying curious"
 
-[cube_curious_text]
+[about_curious_text]
 other = "When a question catches my attention, I like to try it for myself."
 
 [game_title]
@@ -121,20 +115,47 @@ other = "Previous article"
 [next_article]
 other = "Next article"
 
-[portrait_next]
-other = "Next introduction"
-
-[about_themes]
-other = "About page themes"
-
-[about_theme_sculpture]
-other = "Metal sculpture"
-
-[about_theme_tidal]
-other = "Tidal print"
-
-[about_tidal_ripple]
-other = "Send a ripple across the print"
-
 [project_website]
 other = "MindAxis website"
+
+[journal_name]
+other = "Yuliang Yao"
+
+[journal_masthead]
+other = "Developer’s journal"
+
+[journal_role]
+other = "AI Explorer"
+
+[journal_building]
+other = "Building"
+
+[journal_writing]
+other = "Writing"
+
+[journal_notes]
+other = "Notes on AI agents"
+
+[journal_stack]
+other = "Working with"
+
+[journal_drag]
+other = "Drag the notes"
+
+[journal_dark]
+other = "Dark"
+
+[journal_light]
+other = "Light"
+
+[journal_scroll]
+other = "Turn the page"
+
+[journal_theme]
+other = "Color theme"
+
+[journal_auto]
+other = "Auto theme"
+
+[journal_beijing_time]
+other = "Beijing time"

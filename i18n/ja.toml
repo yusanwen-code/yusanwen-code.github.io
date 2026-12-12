@@ -37,37 +37,31 @@ other = "%d 件の記事を表示"
 [tag_empty]
 other = "該当するタグの記事がありません。"
 
-[cube_name]
-other = "姚玉亮"
-
-[cube_intro]
-other = "いつも好奇心を持ち続ける AI エンジニア。"
-
-[cube_ai]
+[about_ai]
 other = "AI アプリ開発"
 
-[cube_ai_text]
+[about_ai_text]
 other = "エージェント、モデル連携、検索と評価を探究しています。"
 
-[cube_stack]
+[about_stack]
 other = "フルスタック開発"
 
-[cube_open]
+[about_open]
 other = "オープンソース"
 
-[cube_open_text]
+[about_open_text]
 other = "MindAxis AI でローカルファーストのデスクトップツールを作っています。"
 
-[cube_tools]
+[about_tools]
 other = "AI と開発する"
 
-[cube_tools_text]
+[about_tools_text]
 other = "AI で試作し、テストと実際の操作で結果を確かめます。"
 
-[cube_curious]
+[about_curious]
 other = "好奇心を大切に"
 
-[cube_curious_text]
+[about_curious_text]
 other = "面白い問いに出会ったら、自分で手を動かして確かめたくなります。"
 
 [game_title]
@@ -121,20 +115,47 @@ other = "前の記事"
 [next_article]
 other = "次の記事"
 
-[portrait_next]
-other = "次の紹介"
-
-[about_themes]
-other = "自己紹介ページのテーマ"
-
-[about_theme_sculpture]
-other = "金属彫刻"
-
-[about_theme_tidal]
-other = "潮の版画"
-
-[about_tidal_ripple]
-other = "版画に波紋を広げる"
-
 [project_website]
 other = "MindAxis 公式サイト"
+
+[journal_name]
+other = "姚玉亮"
+
+[journal_masthead]
+other = "開発ノート"
+
+[journal_role]
+other = "AI 探究者"
+
+[journal_building]
+other = "制作中"
+
+[journal_writing]
+other = "執筆中"
+
+[journal_notes]
+other = "AI エージェント開発ノート"
+
+[journal_stack]
+other = "よく使う言語"
+
+[journal_drag]
+other = "付箋をドラッグ"
+
+[journal_dark]
+other = "ダーク"
+
+[journal_light]
+other = "ライト"
+
+[journal_scroll]
+other = "下にスクロール"
+
+[journal_theme]
+other = "配色"
+
+[journal_auto]
+other = "自動配色"
+
+[journal_beijing_time]
+other = "北京時間"

@@ -1,5 +1,7 @@
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/jpeg" href="{{ "images/journal-portrait.jpg" | relURL }}">
+  <script src="{{ (resources.Get "js/journal-theme.js" | minify | fingerprint).RelPermalink }}"></script>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
@@ -73,5 +75,12 @@
   <link rel="stylesheet" href="{{ $scss.Permalink }}">
   <link rel="stylesheet" href="{{ (resources.Get "css/personal-layout.css" | minify | fingerprint).RelPermalink }}">
   <link rel="stylesheet" href="{{ (resources.Get "css/apple-polish.css" | minify | fingerprint).RelPermalink }}">
+  <link rel="stylesheet" href="{{ (resources.Get "css/journal.css" | minify | fingerprint).RelPermalink }}">
+  {{ if or .IsHome (eq .Path "/about") (eq .Section "projects") }}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,850&display=swap">
+  {{ end }}
+  {{ if .IsHome }}
+  <script src="{{ (resources.Get "js/journal.js" | minify | fingerprint).RelPermalink }}" defer></script>
+  {{ end }}
 </head>
 

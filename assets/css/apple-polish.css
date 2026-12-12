@@ -50,84 +50,6 @@ body:not(.about-page) p {
   color: var(--ap-ink-2);
 }
 
-/* 2. Sticky Apple Translucent Header */
-.personal-header {
-  position: sticky;
-  top: 0;
-  z-index: 60;
-  color: var(--ap-ink);
-  background: oklch(97.2% 0.002 260 / 0.84);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--ap-border);
-}
-
-.personal-header__inner {
-  min-height: 58px;
-}
-
-.personal-nav a {
-  padding-block: 16px;
-  font-size: 14.5px;
-  font-weight: 500;
-  color: var(--ap-ink-2);
-  transition: color 0.2s var(--ap-ease);
-}
-
-.personal-nav a:hover,
-.personal-nav a[aria-current="page"] {
-  color: var(--ap-ink);
-}
-
-.personal-nav a[aria-current="page"]::after {
-  height: 1.5px;
-  background: var(--ap-ink);
-}
-
-.personal-github {
-  display: inline-flex;
-  align-items: center;
-  height: 30px;
-  padding: 0 13px;
-  border-radius: 999px;
-  background: var(--ap-ink);
-  color: var(--ap-surface);
-  font-size: 12px;
-  font-weight: 500;
-  transition: opacity 0.2s var(--ap-ease), transform 0.25s var(--ap-ease);
-}
-
-.personal-github:hover {
-  color: var(--ap-surface);
-  opacity: 0.88;
-  transform: translateY(-1px);
-}
-
-.site-language summary {
-  color: var(--ap-ink-2);
-  background: var(--ap-surface);
-  border-color: var(--ap-border);
-}
-
-.site-language summary:hover,
-.site-language[open] summary {
-  background: var(--ap-surface);
-  border-color: var(--ap-border-strong);
-  color: var(--ap-ink);
-}
-
-.site-language ul {
-  background: var(--ap-surface);
-  border-color: var(--ap-border);
-  box-shadow: var(--ap-shadow-md);
-}
-
-.site-language a:hover,
-.site-language a[aria-current="true"] {
-  background: var(--ap-subtle);
-  color: var(--ap-ink);
-}
-
 /* 3. Apple Keynote Hero & Pill Buttons */
 .c-hero .c-hero__title {
   font-family: var(--ap-display);
@@ -306,27 +228,6 @@ body:not(.about-page) p {
   font-weight: 500;
 }
 
-/* 7. MindAxis Cards */
-.mindaxis-card {
-  color: var(--ap-ink);
-  border-color: var(--ap-border);
-  border-radius: 22px;
-  background: var(--ap-surface);
-  box-shadow: var(--ap-shadow-sm);
-  transition: border-color 0.25s var(--ap-ease), transform 0.35s var(--ap-ease), box-shadow 0.35s var(--ap-ease);
-}
-
-.mindaxis-card:hover,
-.mindaxis-card:focus-visible {
-  border-color: var(--ap-border-strong);
-  box-shadow: var(--ap-shadow-md);
-  transform: translateY(-4px);
-}
-
-.mindaxis-card p { color: var(--ap-ink-2); }
-.mindaxis-card span { color: var(--ap-ink-3); }
-.mindaxis-card:hover span { color: var(--ap-ink); }
-
 /* 8. Particle Game — Apple Space Black Titanium */
 .particle-game {
   color: var(--ap-dark-ink);
@@ -429,8 +330,7 @@ body:not(.about-page) p {
 @media (prefers-reduced-motion: reduce) {
   .c-blog-card__inner,
   .c-blog-card__image img,
-  .article-cloud__tag,
-  .mindaxis-card {
+  .article-cloud__tag {
     transition: none !important;
   }
 }
@@ -448,10 +348,5 @@ body::after { display: none; }
 }
 
 @media (max-width: 620px) {
-  .personal-nav a { font-size: clamp(12px, 3.25vw, 15px); }
-  .personal-github { padding-inline: 8px; }
   .c-blog-card__content { padding: 22px; }
-}
-@media (max-width: 360px) {
-  .personal-nav a { font-size: 11px; }
 }

@@ -1,5 +1,64 @@
 {{ define "main" }}
+{{ $projects := site.GetPage "/projects" }}
+{{ $posts := site.GetPage "/posts" }}
+{{ $about := site.GetPage "/about" }}
+<main id="journal">
+  <section class="journal-cover" aria-labelledby="journal-title">
+    <div class="journal-cover__bar">
+      <span class="journal-stamp">{{ i18n "journal_masthead" }} <span aria-hidden="true">✳</span></span>
+      <div class="journal-cover__tools">
+        <div class="journal-clock" data-journal-clock hidden>
+          <span>{{ i18n "journal_beijing_time" }}</span>
+          <time></time>
+        </div>
+        <select class="journal-stamp journal-theme" data-journal-theme aria-label="{{ i18n "journal_theme" }}" hidden>
+          <option value="auto">{{ i18n "journal_auto" }}</option>
+          <option value="light">{{ i18n "journal_light" }}</option>
+          <option value="dark">{{ i18n "journal_dark" }}</option>
+        </select>
+      </div>
+    </div>
 
-<!-- Render a `content` component directly, passing in extra data -->
+    <div class="journal-cover__intro">
+      <span class="journal-cover__spark" aria-hidden="true">✦</span>
+      <h1 id="journal-title">{{ i18n "journal_name" }}</h1>
+      <p>{{ i18n "journal_role" }}</p>
+      <div class="journal-cover__links">
+        <a href="{{ $projects.RelPermalink }}">{{ i18n "nav_projects" }} <span aria-hidden="true">↗</span></a>
+        <a href="{{ $posts.RelPermalink }}">{{ i18n "nav_articles" }} <span aria-hidden="true">↗</span></a>
+        <a href="{{ $about.RelPermalink }}">{{ i18n "nav_about" }} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
 
+    <figure class="journal-photo">
+      <img src="{{ "images/journal-portrait.jpg" | relURL }}" alt="" width="384" height="384">
+      <figcaption>Yuliang Yao</figcaption>
+    </figure>
+
+    <div class="journal-notes">
+      <div class="journal-note journal-note--projects" data-journal-note>
+        <span>{{ i18n "journal_building" }}</span>
+        <strong>MindAxis AI</strong>
+      </div>
+      <div class="journal-note journal-note--stack" data-journal-note>
+        <span>{{ i18n "journal_stack" }}</span>
+        <strong>Go · Java · Python</strong>
+      </div>
+      <div class="journal-note journal-note--writing" data-journal-note>
+        <span>{{ i18n "journal_writing" }}</span>
+        <strong>{{ i18n "journal_notes" }}</strong>
+      </div>
+    </div>
+
+    <div class="journal-cover__bottom">
+      <a href="#projects">{{ i18n "journal_scroll" }} <span aria-hidden="true">↓</span></a>
+      <span class="journal-drag-hint" data-journal-drag-hint hidden><span aria-hidden="true">⤴</span> {{ i18n "journal_drag" }}</span>
+    </div>
+  </section>
+
+  <div class="journal-sections">
+    {{ partial "bookshop_bindings" `.Params.content_blocks` }}
+    {{ partial "bookshop_partial" (slice "page" .Params.content_blocks) }}
+  </div>
+</main>
 {{ end }}

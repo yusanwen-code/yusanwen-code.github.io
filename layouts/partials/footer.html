@@ -1,15 +1,29 @@
-<!-- begin footer -->
 <footer class="footer">
   <div class="container">
-    <div class="row">
-      <div class="col col-12">
+    {{ $current := . }}
+    <nav class="footer-navigation" aria-label="{{ i18n "nav_label" }}">
+      {{ range slice (dict "page" "/" "label" "nav_home") (dict "page" "/projects" "label" "nav_projects") (dict "page" "/posts" "label" "nav_articles") (dict "page" "/about" "label" "nav_about") }}
+        {{ $item := . }}
+        {{ with site.GetPage $item.page }}
+          <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $current.RelPermalink }} aria-current="page"{{ end }}>{{ i18n $item.label }}</a>
+        {{ end }}
+      {{ end }}
+    </nav>
+    <nav class="footer-navigation" aria-label="{{ i18n "language" }}">
+      {{ range hugo.Sites }}
+        {{ $target := . }}
+        {{ $url := .Home.RelPermalink }}
+        {{ if $current.Section }}
+          {{ with .GetPage (printf "/%s" $current.Section) }}{{ $url = .RelPermalink }}{{ end }}
+        {{ end }}
+        {{ range $current.AllTranslations }}
+          {{ if eq .Language.Lang $target.Language.Lang }}{{ $url = .RelPermalink }}{{ end }}
+        {{ end }}
+        <a href="{{ $url }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}"{{ if eq .Language.Lang $current.Language.Lang }} aria-current="true"{{ end }}>{{ .Language.Label }}</a>
+      {{ end }}
+    </nav>
 
-        {{ partial "social-link.html" . }}
-
-        <div class="copyright">{{ .Site.Data.footer.copyright_text_html | safeHTML }}</div>
-
-      </div>
-    </div>
+    {{ partial "social-link.html" . }}
+    <div class="copyright">{{ .Site.Data.footer.copyright_text_html | safeHTML }}</div>
   </div>
 </footer>
-<!-- end footer -->
