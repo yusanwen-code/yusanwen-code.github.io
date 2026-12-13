@@ -5,6 +5,7 @@
     </figure>
     <span class="about-journal__role">{{ i18n "journal_role" }} <span aria-hidden="true">✦</span></span>
     <h1 id="about-name">{{ i18n "journal_name" }}</h1>
+    <p>{{ i18n "arcade_bio" | markdownify }}</p>
   </header>
   <div class="about-journal__notes">
     {{ $notes := slice

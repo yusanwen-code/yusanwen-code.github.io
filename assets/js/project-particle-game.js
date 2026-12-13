@@ -2,6 +2,7 @@
   const game = document.querySelector("[data-particle-game]");
   if (!game) return;
 
+  const sound = window.arcadeWorld.sound;
   const start = game.querySelector("[data-game-start]");
   const field = game.querySelector("[data-game-field]");
   const spark = game.querySelector("[data-game-spark]");
@@ -76,6 +77,7 @@
 
   start.addEventListener("click", (event) => {
     clearInterval(tick);
+    sound.jump();
     hits = 0;
     deadline = performance.now() + duration * 1000;
     score.textContent = game.dataset.score.replace("%d", 0);
@@ -96,9 +98,11 @@
     burst();
     hits += 1;
     if (hits === goal) {
+      sound.star();
       end(true);
       return;
     }
+    sound.coin();
     score.textContent = game.dataset.score.replace("%d", hits);
     moveSpark();
   });

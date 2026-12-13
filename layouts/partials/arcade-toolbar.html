@@ -1,0 +1,26 @@
+<header class="arcade-toolbar">
+  <div class="arcade-toolbar__inner">
+    <a class="world-control arcade-toolbar__brand" href="{{ site.Home.RelPermalink }}">{{ i18n "journal_masthead" }} <span aria-hidden="true">✦</span></a>
+    <nav class="arcade-toolbar__nav" aria-label="{{ i18n "nav_label" }}">
+      {{ $page := . }}
+      {{ range slice (dict "path" "/projects" "label" "nav_projects") (dict "path" "/posts" "label" "nav_articles") (dict "path" "/about" "label" "nav_about") }}
+        {{ $item := . }}
+        {{ with site.GetPage $item.path }}
+          <a href="{{ .RelPermalink }}"{{ if eq $page.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ i18n $item.label }}</a>
+        {{ end }}
+      {{ end }}
+    </nav>
+    <div class="arcade-toolbar__tools" hidden data-arcade-tools>
+      <select class="world-control" data-arcade-theme aria-label="{{ i18n "arcade_theme" }}">
+        <option value="auto">{{ i18n "arcade_auto" }}</option>
+        {{ range slice "meadow" "breezy" "blackhole" }}
+          <option value="{{ . }}">{{ i18n (printf "arcade_%s" .) }}</option>
+        {{ end }}
+      </select>
+      <button type="button" class="world-control arcade-toolbar__sound" data-arcade-sound aria-label="{{ i18n "arcade_sound" }}">
+        <span aria-hidden="true" data-sound-on>♪</span>
+        <span aria-hidden="true" data-sound-off>♪̸</span>
+      </button>
+    </div>
+  </div>
+</header>

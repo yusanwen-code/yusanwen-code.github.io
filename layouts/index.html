@@ -1,64 +1,376 @@
 {{ define "main" }}
-{{ $projects := site.GetPage "/projects" }}
-{{ $posts := site.GetPage "/posts" }}
-{{ $about := site.GetPage "/about" }}
-<main id="journal">
-  <section class="journal-cover" aria-labelledby="journal-title">
-    <div class="journal-cover__bar">
-      <span class="journal-stamp">{{ i18n "journal_masthead" }} <span aria-hidden="true">✳</span></span>
-      <div class="journal-cover__tools">
-        <div class="journal-clock" data-journal-clock hidden>
-          <span>{{ i18n "journal_beijing_time" }}</span>
-          <time></time>
+<header
+    class="sticky top-0 z-40 border-b"
+    style="background-color: var(--bg-page); border-color: var(--border-hairline);"
+  >
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <a href="#top" class="ctrl-btn px-3 py-1 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+        <span>{{ i18n "journal_masthead" }}</span>
+        <span style="color: var(--accent);">·</span>
+        <span id="brandCode" class="font-mono text-[11px]" style="color: var(--ink-muted);">01</span>
+      </a>
+      <div class="flex items-center gap-2 sm:gap-2.5 relative">
+        <div
+          id="meadowCoinHud"
+          class="coin-hud-hidden ctrl-btn px-2.5 py-1 text-xs font-mono font-bold flex items-center gap-1.5 select-none"
+          aria-live="polite"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <ellipse cx="12" cy="12" rx="8" ry="10" fill="var(--accent-alt)" stroke="var(--border-strong)" stroke-width="2" />
+            <rect x="10.5" y="7" width="3" height="10" rx="1" fill="var(--accent-alt-deep)" />
+          </svg>
+          <span>×<span id="meadowCoinCount">00</span></span>
         </div>
-        <select class="journal-stamp journal-theme" data-journal-theme aria-label="{{ i18n "journal_theme" }}" hidden>
-          <option value="auto">{{ i18n "journal_auto" }}</option>
-          <option value="light">{{ i18n "journal_light" }}</option>
-          <option value="dark">{{ i18n "journal_dark" }}</option>
-        </select>
+        <div
+          class="arcade-clock flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono border"
+          style="background-color: var(--bg-surface); border-color: var(--border-hairline); border-radius: var(--radius); color: var(--ink-muted);"
+        >
+          <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
+          <span class="arcade-clock-label">{{ i18n "journal_beijing_time" }}</span>
+          <span id="beijingClock" class="font-semibold" style="color: var(--ink-primary);">--:--:--</span>
+        </div>
+        <button
+          id="soundToggleBtn"
+          type="button"
+          class="ctrl-btn px-2.5 h-8 flex items-center gap-1.5 text-xs font-medium cursor-pointer"
+          aria-label="切换音效"
+        >
+          <span id="soundDot" class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
+          <span id="soundLabel" class="hidden sm:inline">音效</span>
+        </button>
+        <button
+          id="switcherTrigger"
+          type="button"
+          class="ctrl-btn px-2.5 h-8 flex items-center gap-2 text-xs font-semibold cursor-pointer"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="switcherDrawer"
+        >
+          <span id="triggerSwatches" class="inline-flex items-center gap-0.5 shrink-0" aria-hidden="true"></span>
+          <span id="triggerCode" class="font-mono font-bold" style="color: var(--accent);">01</span>
+          <span id="triggerName" class="font-bold">晴空</span>
+          <kbd class="hidden md:inline font-mono text-[10px] px-1 border" style="border-color: var(--border-hairline); color: var(--ink-muted);">T</kbd>
+        </button>
+        <button
+          id="quickCycleBtn"
+          type="button"
+          class="ctrl-btn w-8 h-8 flex items-center justify-center text-xs font-bold cursor-pointer"
+          aria-label="切换下一个世界"
+        >
+          ↻
+        </button>
+        <div
+          id="switcherDrawer"
+          class="switcher-drawer absolute right-0 top-[calc(100%+8px)] w-72 sm:w-80 overflow-hidden z-50"
+          role="group"
+          aria-label="世界切换匣"
+        >
+          <div
+            class="px-3.5 py-2 border-b flex items-center justify-between text-[11px] font-mono"
+            style="border-color: var(--border-hairline); color: var(--ink-muted);"
+          >
+            <span>世界切换匣</span>
+            <span id="drawerChannelTag" style="color: var(--accent);">01 / 03</span>
+          </div>
+          <div id="worldSlotList" class="divide-y" style="border-color: var(--border-hairline);"></div>
+          <div
+            id="meadowSubRow"
+            class="px-3.5 py-2 border-t flex items-center justify-between gap-2 text-xs"
+            style="border-color: var(--border-hairline); background-color: var(--bg-surface-muted);"
+          >
+            <span class="font-mono text-[11px]" style="color: var(--ink-muted);">场景</span>
+            <div id="meadowSubPills" class="flex items-center gap-1.5"></div>
+          </div>
+          <div
+            class="px-3.5 py-2.5 border-t flex items-center justify-between gap-2 text-xs"
+            style="border-color: var(--border-hairline); background-color: var(--bg-surface-muted); color: var(--ink-secondary);"
+          >
+            <button
+              id="autoTimeBtn"
+              type="button"
+              class="flex items-center gap-2 cursor-pointer bg-transparent border-0 p-0 text-inherit"
+            >
+              <span id="autoTimeSwitch" class="mini-switch" aria-pressed="false"></span>
+              <span class="text-[11px] font-medium">{{ i18n "arcade_auto" }}</span>
+            </button>
+            <span class="font-mono text-[10px]" style="color: var(--ink-muted);">1-3 / T</span>
+          </div>
+        </div>
       </div>
     </div>
-
-    <div class="journal-cover__intro">
-      <span class="journal-cover__spark" aria-hidden="true">✦</span>
-      <h1 id="journal-title">{{ i18n "journal_name" }}</h1>
-      <p>{{ i18n "journal_role" }}</p>
-      <div class="journal-cover__links">
-        <a href="{{ $projects.RelPermalink }}">{{ i18n "nav_projects" }} <span aria-hidden="true">↗</span></a>
-        <a href="{{ $posts.RelPermalink }}">{{ i18n "nav_articles" }} <span aria-hidden="true">↗</span></a>
-        <a href="{{ $about.RelPermalink }}">{{ i18n "nav_about" }} <span aria-hidden="true">↗</span></a>
+  </header>
+  <div id="top">
+    <section
+      class="world-hero relative overflow-hidden"
+      data-for="meadow"
+      style="background: linear-gradient(180deg, var(--bg-hero-top) 0%, var(--bg-hero-bottom) 100%);"
+    >
+      <div class="meadow-cloud-wrap" style="top: 11%; animation-duration: 54s; animation-delay: -10s;">
+        <button type="button" class="meadow-cloud-btn" aria-label="云朵">
+          <svg class="w-24 h-12" viewBox="0 0 120 60">
+            <path d="M22 48 H98 C108 48 114 40 112 31 C110 23 102 19 95 21 C91 10 78 5 66 10 C58 3 43 6 39 17 C29 14 18 20 17 30 C10 33 11 48 22 48 Z" fill="oklch(99% 0.004 230)" stroke="var(--border-strong)" stroke-width="2.4" />
+          </svg>
+        </button>
       </div>
-    </div>
-
-    <figure class="journal-photo">
-      <img src="{{ "images/journal-portrait.jpg" | relURL }}" alt="" width="384" height="384">
-      <figcaption>Yuliang Yao</figcaption>
-    </figure>
-
-    <div class="journal-notes">
-      <div class="journal-note journal-note--projects" data-journal-note>
-        <span>{{ i18n "journal_building" }}</span>
-        <strong>MindAxis AI</strong>
+      <div class="meadow-cloud-wrap hidden sm:block" style="top: 20%; animation-duration: 66s; animation-delay: -36s;">
+        <button type="button" class="meadow-cloud-btn" aria-label="云朵">
+          <svg class="w-20 h-10" viewBox="0 0 120 60">
+            <path d="M22 48 H98 C108 48 114 40 112 31 C110 23 102 19 95 21 C91 10 78 5 66 10 C58 3 43 6 39 17 C29 14 18 20 17 30 C10 33 11 48 22 48 Z" fill="oklch(99% 0.004 230)" stroke="var(--border-strong)" stroke-width="2.4" />
+          </svg>
+        </button>
       </div>
-      <div class="journal-note journal-note--stack" data-journal-note>
-        <span>{{ i18n "journal_stack" }}</span>
-        <strong>Go · Java · Python</strong>
-      </div>
-      <div class="journal-note journal-note--writing" data-journal-note>
-        <span>{{ i18n "journal_writing" }}</span>
-        <strong>{{ i18n "journal_notes" }}</strong>
-      </div>
-    </div>
+      <svg class="pointer-events-none absolute bottom-8 left-0 w-full h-20 opacity-45" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 100 Q 130 10 260 100 Z" fill="var(--accent-green)" />
+        <path d="M880 100 Q 1030 20 1180 100 Z" fill="var(--accent-green-dark)" />
+      </svg>
 
-    <div class="journal-cover__bottom">
-      <a href="#projects">{{ i18n "journal_scroll" }} <span aria-hidden="true">↓</span></a>
-      <span class="journal-drag-hint" data-journal-drag-hint hidden><span aria-hidden="true">⤴</span> {{ i18n "journal_drag" }}</span>
-    </div>
-  </section>
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+          <div class="lg:col-span-3 flex flex-col items-center lg:items-start gap-8">
+            <div class="relative">
+              <div aria-hidden="true" class="w-14 h-3.5 mx-auto -mb-2 relative z-10 rounded-xs opacity-90" style="background-color: var(--accent-alt);"></div>
+              <button
+                id="meadowAvatarBtn"
+                type="button"
+                class="relative p-2.5 pb-4 rounded-xl border-[1.5px] -rotate-3 hover:rotate-0 transition-transform duration-200 cursor-pointer text-center focus:outline-none"
+                style="background-color: var(--bg-surface); border-color: var(--border-strong); box-shadow: 0 12px 26px oklch(24% 0.03 245 / 0.14);"
+              >
+                <div
+                  class="w-36 h-36 sm:w-40 sm:h-40 rounded-lg overflow-hidden border flex items-center justify-center"
+                  style="background: linear-gradient(180deg, oklch(78% 0.11 235) 0%, oklch(91% 0.05 225) 100%); border-color: var(--border-hairline);"
+                >
+                  <img src="{{ "images/journal-portrait.jpg" | relURL }}" alt="" width="384" height="384" class="w-full h-full object-cover">
+                </div>
+                <div class="mt-2 font-hand text-base font-bold">Yuliang Yao</div>
+              </button>
+            </div>
+            <div class="note-slot w-52">
+              <div class="note-secret">
+                <button type="button" class="note-coin-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10px] font-pixel cursor-pointer" style="border-color: var(--border-strong); background: var(--bg-surface); color: var(--accent-green);">
+                  <span>●</span><span>AGENT</span>
+                </button>
+              </div>
+              <div class="draggable-note p-3.5 text-center" style="background-color: var(--note-2-bg); transform: rotate(-2deg);">
+                <div class="text-[11px] font-semibold opacity-75">{{ i18n "journal_writing" }}</div>
+                <div class="font-hand text-lg font-bold mt-0.5">{{ i18n "journal_notes" }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-6 text-center flex flex-col items-center">
+            <button
+              id="meadowStarBtn"
+              type="button"
+              class="mb-2 p-1.5 rounded-full cursor-pointer transition-transform duration-150 hover:scale-110 focus:outline-none"
+              aria-label="星星"
+            >
+              <svg class="w-10 h-10" viewBox="0 0 64 64">
+                <polygon points="32,5 40,22 59,24 45,37 48,56 32,47 16,56 19,37 5,24 24,22" fill="var(--accent-alt)" stroke="var(--border-strong)" stroke-width="3.2" stroke-linejoin="round" />
+                <ellipse cx="26" cy="29" rx="2.2" ry="4.5" fill="var(--border-strong)" />
+                <ellipse cx="38" cy="29" rx="2.2" ry="4.5" fill="var(--border-strong)" />
+              </svg>
+            </button>
 
-  <div class="journal-sections">
-    {{ partial "bookshop_bindings" `.Params.content_blocks` }}
-    {{ partial "bookshop_partial" (slice "page" .Params.content_blocks) }}
+            <h1 class="font-display text-6xl sm:text-7xl font-black leading-none">
+              {{ if eq site.Language.Lang "en" }}
+              <span class="meadow-char cursor-pointer inline-block select-none" data-idx="0">Yu</span><span class="meadow-char cursor-pointer inline-block select-none" data-idx="1">liang</span> <span class="meadow-char cursor-pointer inline-block select-none" data-idx="2">Yao</span>
+              {{ else }}
+              <span class="meadow-char cursor-pointer inline-block select-none" data-idx="0">姚</span><span class="meadow-char cursor-pointer inline-block select-none" data-idx="1">玉</span><span class="meadow-char cursor-pointer inline-block select-none" data-idx="2">亮</span>
+              {{ end }}
+            </h1>
+
+            <div class="w-48 sm:w-60 h-4 mt-2">
+              <svg class="w-full h-full" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 12 Q 120 2 236 10" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <p class="mt-3 text-lg font-semibold tracking-wide" style="color: var(--ink-secondary);">{{ i18n "journal_role" }}</p>
+
+            <nav aria-label="页面导航" class="mt-6 flex items-center justify-center gap-6 text-sm sm:text-base font-semibold">
+              <a href="#projects" class="pb-0.5 border-b-2 hover:opacity-75" style="border-color: var(--accent);">{{ i18n "nav_projects" }} ↗</a>
+              <a href="#articles" class="pb-0.5 border-b-2 hover:opacity-75" style="border-color: var(--border-strong);">{{ i18n "nav_articles" }} ↗</a>
+              <a href="#about" class="pb-0.5 border-b-2 hover:opacity-75" style="border-color: var(--accent-green);">{{ i18n "nav_about" }} ↗</a>
+            </nav>
+          </div>
+          <div class="lg:col-span-3 flex flex-col items-center lg:items-end gap-10">
+            <div class="note-slot w-52">
+              <div class="note-secret">
+                <button type="button" class="note-coin-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10px] font-pixel cursor-pointer" style="border-color: var(--border-strong); background: var(--bg-surface); color: var(--accent);">
+                  <span>●</span><span>MINDAXIS</span>
+                </button>
+              </div>
+              <div class="draggable-note p-3.5 text-center" style="background-color: var(--note-1-bg); transform: rotate(2.5deg);">
+                <div class="text-[11px] font-semibold opacity-75">{{ i18n "journal_building" }}</div>
+                <div class="font-hand text-lg font-bold mt-0.5">MindAxis AI</div>
+              </div>
+            </div>
+
+            <div class="note-slot w-52">
+              <div class="note-secret">
+                <button type="button" class="note-coin-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10px] font-pixel cursor-pointer" style="border-color: var(--border-strong); background: var(--bg-surface); color: var(--ink-primary);">
+                  <span>●</span><span>GO·PY</span>
+                </button>
+              </div>
+              <div class="draggable-note p-3.5 text-center" style="background-color: var(--note-3-bg); transform: rotate(-1.5deg);">
+                <div class="text-[11px] font-semibold opacity-75">{{ i18n "journal_stack" }}</div>
+                <div class="font-hand text-base sm:text-lg font-bold mt-0.5">Go · Java · Python</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button id="meadowGrassStrip" type="button" aria-label="{{ i18n "arcade_ground" }}" class="meadow-ground"></button>
+    </section>
+    <section class="world-hero" data-for="breezy">
+      <div class="max-w-[70ch] mx-auto px-4 sm:px-6 pt-20 pb-14 border-b" style="border-color: var(--border-hairline);">
+        <div class="flex items-start justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center gap-3.5">
+              <h1 class="font-display text-5xl sm:text-6xl font-bold leading-none">{{ i18n "journal_name" }}</h1>
+              <button
+                id="breezySealBtn"
+                type="button"
+                class="w-7 h-7 border text-xs font-display font-bold flex items-center justify-center cursor-pointer focus:outline-none select-none"
+                style="border-color: var(--accent-alt); color: var(--accent-alt); background-color: var(--bg-surface);"
+                aria-label="姚印"
+              >
+                姚
+              </button>
+            </div>
+            <p class="text-base leading-relaxed" style="color: var(--ink-secondary);">
+              {{ i18n "journal_role" }}</p>
+            <nav aria-label="页面导航" class="flex items-center gap-6 text-sm pt-2" style="color: var(--ink-muted);">
+              <a href="#projects" class="hover:underline underline-offset-4" style="color: var(--ink-primary);">{{ i18n "nav_projects" }}</a>
+              <a href="#articles" class="hover:underline underline-offset-4" style="color: var(--ink-primary);">{{ i18n "nav_articles" }}</a>
+              <a href="#about" class="hover:underline underline-offset-4" style="color: var(--ink-primary);">{{ i18n "nav_about" }}</a>
+            </nav>
+          </div>
+          <button
+            id="breezyChimeBtn"
+            type="button"
+            class="p-2 bg-transparent border-0 cursor-pointer shrink-0 focus:outline-none"
+            style="color: var(--accent);"
+            aria-label="风铃"
+          >
+            <svg class="w-8 h-16" viewBox="0 0 32 64" fill="none" stroke="currentColor" stroke-width="1.3">
+              <line x1="16" y1="0" x2="16" y2="12" />
+              <path d="M7 26 C7 15, 25 15, 25 26 Z" />
+              <line x1="16" y1="26" x2="16" y2="38" />
+              <rect x="13" y="38" width="6" height="22" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="world-hero border-b" data-for="blackhole" style="border-color: var(--border-hairline);">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <div class="md:col-span-7 space-y-5">
+            <div class="flex items-center gap-4 text-[11px] font-mono tracking-wider" style="color: var(--ink-muted);">
+              <span>39.9042° N, 116.4074° E</span>
+              <button
+                id="bhFormulaBtn"
+                type="button"
+                class="bg-transparent border-0 p-0 font-mono text-[11px] cursor-pointer hover:underline underline-offset-4"
+                style="color: var(--accent);"
+              >
+                Rs = 2GM/c²
+              </button>
+            </div>
+
+            <h1 class="font-display text-5xl sm:text-7xl font-bold leading-none">{{ i18n "journal_name" }}</h1>
+
+            <p class="text-sm sm:text-base max-w-[54ch] leading-relaxed" style="color: var(--ink-secondary);">
+              {{ i18n "journal_role" }}</p>
+
+            <nav aria-label="页面导航" class="flex items-center gap-6 text-xs font-mono pt-2" style="color: var(--ink-muted);">
+              <a href="#projects" class="hover:underline underline-offset-4" style="color: var(--ink-primary);">01 / {{ i18n "nav_projects" }}</a>
+              <a href="#articles" class="hover:underline underline-offset-4" style="color: var(--ink-primary);">02 / {{ i18n "nav_articles" }}</a>
+              <a href="#about" class="hover:underline underline-offset-4" style="color: var(--ink-primary);">03 / {{ i18n "nav_about" }}</a>
+            </nav>
+          </div>
+          <div class="md:col-span-5 flex justify-center md:justify-end">
+            <canvas
+              id="blackholeCanvas"
+              width="260"
+              height="260"
+              class="cursor-pointer block"
+              aria-label="事件视界图谱"
+            ></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
-</main>
+  <main id="mainContent" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 space-y-20">
+    <section id="projects" class="scroll-mt-20">
+      {{ $projects := site.GetPage "/projects" }}
+      <div class="arcade-section-heading">
+        <h2>{{ i18n "nav_projects" }}</h2>
+        <a href="{{ $projects.RelPermalink }}">{{ i18n "view_all" }} ↗</a>
+      </div>
+      {{ range $projects.RegularPages.ByWeight }}
+        <article class="arcade-project">
+          <div>
+            <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+            {{ with .Params.projectRepository }}<a class="arcade-meta" href="{{ .url }}">{{ .label }} ↗</a>{{ end }}
+          </div>
+          {{ with or .Params.subtitle .Description .Summary }}<p>{{ . | plainify }}</p>{{ end }}
+        </article>
+      {{ end }}
+    </section>
+    <section id="articles" class="scroll-mt-20">
+      {{ $posts := site.GetPage "/posts" }}
+      <div class="arcade-section-heading">
+        <h2>{{ i18n "nav_articles" }}</h2>
+        <a href="{{ $posts.RelPermalink }}">{{ i18n "view_all" }} ↗</a>
+      </div>
+      <div id="articleList">
+        {{ range $index, $article := first 6 $posts.RegularPages.ByDate.Reverse }}
+          {{ with $article }}
+          <article class="arcade-article" data-idx="{{ printf "%02d" (add $index 1) }}" data-article="{{ .RelPermalink }}">
+            <div class="min-w-0">
+              <h3><a href="{{ .RelPermalink }}" data-open-article>{{ .LinkTitle }}</a></h3>
+              <p class="arcade-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time> · {{ .ReadingTime }} min{{ with .Params.tags }} · {{ index . 0 }}{{ end }}</p>
+              <template data-article-summary><p>{{ plainify .Summary }}</p></template>
+            </div>
+            <button type="button" data-like-article class="like-btn" aria-label="{{ i18n "arcade_react" }}" hidden></button>
+          </article>
+          {{ end }}
+        {{ end }}
+      </div>
+    </section>
+    <section id="about" class="scroll-mt-20">
+      <div class="arcade-section-heading">
+        <h2>{{ i18n "nav_about" }}</h2>
+        <a href="{{ (site.GetPage "/about").RelPermalink }}">{{ i18n "view_all" }} ↗</a>
+      </div>
+      <p class="pt-6">{{ i18n "arcade_bio" | markdownify }}</p>
+    </section>
+  </main>
+  <dialog
+    id="readerModal"
+    class="arcade-dialog p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div
+      id="modalBox"
+      class="relative w-full max-w-2xl max-h-[86vh] overflow-y-auto p-6 sm:p-8"
+      style="background-color: var(--bg-surface); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius);"
+    >
+      <div class="flex items-start justify-between gap-4 pb-4 border-b" style="border-color: var(--border-hairline);">
+        <div>
+          <div id="modalMeta" class="text-xs font-mono mb-1.5" style="color: var(--ink-muted);"></div>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold leading-snug"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="ctrl-btn w-8 h-8 flex items-center justify-center text-xs font-bold shrink-0 cursor-pointer" aria-label="关闭">✕</button>
+      </div>
+
+      <div id="modalBody" class="py-6 space-y-4 text-sm sm:text-[15px] leading-relaxed max-w-[68ch]" style="color: var(--ink-secondary);"></div>
+      <a id="modalArticleLink" class="font-bold hover:underline">{{ i18n "arcade_full_article" }} ↗</a>
+      <div id="modalFooter" class="pt-5 border-t flex items-end justify-between gap-4" style="border-color: var(--border-hairline);"></div>
+    </div>
+  </dialog>
 {{ end }}

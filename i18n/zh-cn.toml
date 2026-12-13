@@ -159,3 +159,39 @@ other = "自动配色"
 
 [journal_beijing_time]
 other = "北京时间"
+
+[arcade_react]
+other = "给文章加一颗星"
+
+[arcade_full_article]
+other = "阅读全文"
+
+[arcade_bio]
+other = "我是一名由好奇心驱动的 **AI Engineer**，喜欢深入探索和使用 AI。"
+
+[arcade_ground]
+other = "探索草地"
+
+[arcade_theme]
+other = "主题"
+
+[arcade_sound]
+other = "音效"
+
+[arcade_auto]
+other = "随北京时间切换"
+
+[arcade_meadow]
+other = "晴空草原"
+
+[arcade_breezy]
+other = "清风"
+
+[arcade_blackhole]
+other = "事件视界"
+
+[footer_email]
+other = "邮件"
+
+[footer_wechat]
+other = "微信"

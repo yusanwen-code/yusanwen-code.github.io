@@ -1,0 +1,139 @@
+:root,
+body[data-world="meadow"],
+body[data-world="meadow"][data-sub="overworld"] {
+  --bg-page: oklch(97.2% 0.012 85);
+  --bg-hero-top: oklch(76% 0.125 232);
+  --bg-hero-bottom: oklch(94.5% 0.032 222);
+  --bg-surface: oklch(99.1% 0.006 85);
+  --bg-surface-muted: oklch(94.2% 0.014 85);
+  --ink-primary: oklch(21% 0.022 252);
+  --ink-secondary: oklch(42% 0.024 248);
+  --ink-muted: oklch(55% 0.02 245);
+  --border-hairline: oklch(86% 0.016 85);
+  --border-strong: oklch(23% 0.025 252);
+  --accent: oklch(56% 0.22 27);
+  --accent-alt: oklch(81% 0.165 86);
+  --accent-alt-deep: oklch(64% 0.155 72);
+  --accent-green: oklch(60% 0.18 145);
+  --accent-green-light: oklch(73% 0.17 145);
+  --accent-green-dark: oklch(45% 0.14 145);
+  --grass-top: oklch(64% 0.175 142);
+  --earth-bg: oklch(68% 0.105 62);
+  --earth-dark: oklch(53% 0.095 55);
+  --note-1-bg: oklch(91% 0.095 72);
+  --note-2-bg: oklch(89% 0.095 152);
+  --note-3-bg: oklch(89% 0.075 248);
+  --radius: 10px;
+  --border-w: 1.5px;
+  --shadow-tactile: 0 2.5px 0 oklch(23% 0.025 252 / 0.88);
+}
+
+body[data-world="meadow"][data-sub="underground"] {
+  --bg-page: oklch(16.5% 0.024 252);
+  --bg-hero-top: oklch(12.5% 0.028 255);
+  --bg-hero-bottom: oklch(18.5% 0.026 248);
+  --bg-surface: oklch(21.5% 0.026 250);
+  --bg-surface-muted: oklch(25.5% 0.028 248);
+  --ink-primary: oklch(93.5% 0.012 90);
+  --ink-secondary: oklch(76% 0.022 232);
+  --ink-muted: oklch(60% 0.022 236);
+  --border-hairline: oklch(31% 0.032 246);
+  --border-strong: oklch(72% 0.085 212);
+  --accent: oklch(64% 0.21 27);
+  --accent-alt: oklch(84% 0.16 88);
+  --accent-alt-deep: oklch(68% 0.15 74);
+  --accent-green: oklch(66% 0.16 155);
+  --accent-green-light: oklch(77% 0.15 155);
+  --accent-green-dark: oklch(49% 0.13 155);
+  --grass-top: oklch(58% 0.11 208);
+  --earth-bg: oklch(32% 0.065 216);
+  --earth-dark: oklch(23% 0.05 220);
+  --note-1-bg: oklch(34% 0.075 68);
+  --note-2-bg: oklch(31% 0.07 162);
+  --note-3-bg: oklch(32% 0.075 232);
+  --shadow-tactile: 0 2.5px 0 oklch(9% 0.02 252 / 0.92);
+}
+
+body[data-world="meadow"][data-sub="starlight"] {
+  --bg-page: oklch(19% 0.038 276);
+  --bg-hero-top: oklch(14% 0.048 280);
+  --bg-hero-bottom: oklch(22% 0.04 272);
+  --bg-surface: oklch(24.5% 0.04 275);
+  --bg-surface-muted: oklch(28.5% 0.042 275);
+  --ink-primary: oklch(94.5% 0.014 92);
+  --ink-secondary: oklch(78% 0.026 274);
+  --ink-muted: oklch(63% 0.026 274);
+  --border-hairline: oklch(34% 0.042 275);
+  --border-strong: oklch(82% 0.09 90);
+  --accent: oklch(66% 0.2 24);
+  --accent-alt: oklch(86% 0.15 90);
+  --accent-alt-deep: oklch(70% 0.14 78);
+  --accent-green: oklch(68% 0.16 156);
+  --accent-green-light: oklch(78% 0.15 156);
+  --accent-green-dark: oklch(52% 0.13 156);
+  --grass-top: oklch(56% 0.12 278);
+  --earth-bg: oklch(31% 0.055 276);
+  --earth-dark: oklch(22% 0.045 278);
+  --note-1-bg: oklch(35% 0.075 76);
+  --note-2-bg: oklch(33% 0.068 166);
+  --note-3-bg: oklch(34% 0.075 266);
+  --shadow-tactile: 0 2.5px 0 oklch(10% 0.028 276 / 0.92);
+}
+
+/* 02 清风 · 和纸白描 (Washi Paper & Ink) */
+body[data-world="breezy"] {
+  --bg-page: oklch(97.5% 0.008 85);
+  --bg-surface: oklch(98.6% 0.005 85);
+  --bg-surface-muted: oklch(94.4% 0.011 85);
+  --ink-primary: oklch(22% 0.008 75);
+  --ink-secondary: oklch(42% 0.01 75);
+  --ink-muted: oklch(57% 0.009 75);
+  --border-hairline: oklch(88.5% 0.011 84);
+  --border-strong: oklch(76% 0.014 82);
+  --accent: oklch(54% 0.06 168);
+  --accent-alt: oklch(52% 0.17 26);
+  --radius: 2px;
+  --border-w: 1px;
+  --shadow-tactile: none;
+}
+
+/* 03 黑洞 · 瑞士深空图谱 (Swiss Deep-Space Monograph) */
+body[data-world="blackhole"] {
+  --bg-page: oklch(13% 0.012 255);
+  --bg-surface: oklch(15.5% 0.012 255);
+  --bg-surface-muted: oklch(19% 0.013 255);
+  --ink-primary: oklch(92% 0.008 245);
+  --ink-secondary: oklch(72% 0.01 248);
+  --ink-muted: oklch(54% 0.01 252);
+  --border-hairline: oklch(25.5% 0.014 255);
+  --border-strong: oklch(40% 0.016 255);
+  --accent: oklch(76% 0.14 72);
+  --accent-alt: oklch(64% 0.09 72);
+  --radius: 0px;
+  --border-w: 1px;
+  --shadow-tactile: none;
+}
+:root, body[data-world] {
+  --bg-hero-mid: color-mix(in oklch, var(--bg-hero-top), var(--bg-hero-bottom));
+  --shadow-soft: 0 12px 28px oklch(28% 0.035 240 / 0.12);
+  --accent-blue: var(--accent);
+}
+
+body[data-world="breezy"], body[data-world="blackhole"] {
+  --bg-hero-top: var(--bg-page);
+  --bg-hero-bottom: var(--bg-page);
+  --note-1-bg: var(--bg-surface-muted);
+  --note-2-bg: var(--bg-surface);
+  --note-3-bg: var(--bg-surface-muted);
+}
+
+.world-control {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: var(--border-w) solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-tactile);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.world-control:hover { transform: translateY(-1px); }
+.world-control:active { transform: translateY(1.5px); }

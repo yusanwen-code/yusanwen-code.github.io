@@ -1,0 +1,404 @@
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Inter", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body[data-world="breezy"] {
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+}
+
+body[data-world="blackhole"] {
+  background-image:
+    linear-gradient(90deg, oklch(92% 0.008 245 / 0.03) 1px, transparent 1px),
+    linear-gradient(0deg, oklch(92% 0.008 245 / 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.font-display {
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+  letter-spacing: -0.03em;
+}
+
+.font-hand { font-family: "ZCOOL KuaiLe", "Noto Sans SC", cursive; }
+.font-pixel { font-family: "Press Start 2P", monospace; }
+
+/* World Hero Visibility */
+.world-hero { display: none; }
+body[data-world="meadow"] .world-hero[data-for="meadow"],
+body[data-world="breezy"] .world-hero[data-for="breezy"],
+body[data-world="blackhole"] .world-hero[data-for="blackhole"] {
+  display: block;
+}
+
+/* Tactile Controls */
+.ctrl-btn {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: var(--border-w) solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-tactile);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ctrl-btn:hover { transform: translateY(-1px); }
+.ctrl-btn:active { transform: translateY(1px); }
+
+/* World Switcher Drawer */
+.switcher-drawer {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: var(--border-w) solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 40px oklch(15% 0.015 255 / 0.18);
+  transform-origin: top right;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.switcher-drawer.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.world-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.world-slot:hover,
+.world-slot[aria-checked="true"] {
+  background-color: var(--bg-surface-muted);
+}
+.world-slot[aria-checked="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 18%; bottom: 18%;
+  width: 3px;
+  background-color: var(--accent);
+}
+
+/* Mini toggle switch */
+.mini-switch {
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  position: relative;
+  display: inline-block;
+  shrink: 0;
+}
+.mini-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background-color: var(--ink-muted);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mini-switch[aria-pressed="true"] {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+.mini-switch[aria-pressed="true"]::after {
+  transform: translateX(12px);
+  background-color: var(--bg-surface);
+}
+
+/* ==========================================================================
+   3. WORLD 01: MARIO ANIMATIONS & INTERACTIONS
+   ========================================================================== */
+.coin-hud-hidden {
+  opacity: 0;
+  max-width: 0;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  border-width: 0 !important;
+  overflow: hidden;
+  pointer-events: none;
+}
+.coin-hud-visible {
+  opacity: 1;
+  max-width: 112px;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), max-width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cloudDrift {
+  0% { transform: translate3d(-14vw, 0, 0); }
+  100% { transform: translate3d(114vw, 0, 0); }
+}
+.meadow-cloud-wrap {
+  position: absolute;
+  z-index: 4;
+  will-change: transform;
+  animation: cloudDrift linear infinite;
+}
+.meadow-cloud-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.meadow-cloud-btn.puff { transform: scale(1.16); opacity: 0.72; }
+
+.meadow-ground {
+  position: relative;
+  height: 36px;
+  background-color: var(--earth-bg);
+  background-image:
+    linear-gradient(90deg, transparent 0, transparent 22px, var(--earth-dark) 22px, var(--earth-dark) 24px),
+    linear-gradient(0deg, transparent 0, transparent 16px, var(--earth-dark) 16px, var(--earth-dark) 18px);
+  background-size: 24px 18px;
+  border-top: 8px solid var(--grass-top);
+  border-bottom: 1.5px solid var(--border-strong);
+  cursor: pointer;
+}
+
+@keyframes meadowBump {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-12px) scale(1.04); }
+  100% { transform: translateY(0) scale(1); }
+}
+.anim-bump { animation: meadowBump 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@keyframes starShimmer {
+  0%, 100% { box-shadow: 0 0 0 3px oklch(84% 0.18 90); }
+  33% { box-shadow: 0 0 0 4px oklch(64% 0.22 27); }
+  66% { box-shadow: 0 0 0 4px oklch(68% 0.18 220); }
+}
+.meadow-star-active { animation: starShimmer 0.5s linear infinite; }
+
+@keyframes coinSpinX {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.22); }
+}
+.coin-spin { animation: coinSpinX 0.36s linear infinite; }
+
+.note-slot { position: relative; min-height: 88px; }
+.note-secret { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 5; }
+.draggable-note {
+  position: relative;
+  z-index: 18;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 10px 22px oklch(22% 0.03 245 / 0.12), 0 3px 0 var(--border-strong);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.draggable-note.is-dragging { cursor: grabbing; z-index: 55; }
+
+.q-like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.62rem;
+  border-radius: 9px;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 2.5px 0 var(--border-strong);
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+.q-like-btn .q-tile {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(145deg, var(--accent-alt) 0%, var(--accent-alt-deep) 100%);
+  border: 1.5px solid oklch(23% 0.025 252);
+  color: oklch(20% 0.02 250);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.modal-flag-banner { transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1); }
+.modal-flag-banner.lowered { transform: translateY(32px); }
+
+/* ==========================================================================
+   4. WORLD 02: QINGFENG (WASHI PAPER & INK) ANIMATIONS
+   ========================================================================== */
+@keyframes sealPress {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.88); }
+  100% { transform: scale(1); }
+}
+.anim-seal-press { animation: sealPress 0.26s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@keyframes inkRipple {
+  0% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(3.2); }
+}
+.ink-ripple-fx {
+  position: fixed;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent-alt);
+  pointer-events: none;
+  z-index: 90;
+  animation: inkRipple 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes chimeSway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(11deg); }
+  60% { transform: rotate(-8deg); }
+  85% { transform: rotate(4deg); }
+}
+.anim-chime-sway { transform-origin: top center; animation: chimeSway 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
+
+.breezy-leaf {
+  position: fixed;
+  pointer-events: none;
+  z-index: 88;
+  will-change: transform, opacity;
+}
+
+/* Article dog-ear corner fold in World 02 */
+.dog-ear-btn {
+  position: relative;
+  overflow: hidden;
+}
+.dog-ear-fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(225deg, var(--bg-page) 50%, var(--border-strong) 50%);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+  transform: scale(0);
+  transform-origin: top right;
+  opacity: 0;
+}
+.dog-ear-fold.is-folded {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   5. WORLD 03: BLACK HOLE (SWISS DEEP-SPACE) MICRO-INTERACTIONS
+   ========================================================================== */
+.bh-row .bh-idx {
+  display: inline-block;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+}
+.bh-row:hover .bh-idx {
+  transform: translateX(7px);
+  color: var(--accent);
+}
+
+/* Floating particle feedback */
+.fx-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 95;
+  transform: translate(-50%, 0);
+  animation: fxRise 0.82s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes fxRise {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
+  20% { opacity: 1; transform: translate(-50%, -16px) scale(1.06); }
+  80% { opacity: 1; transform: translate(-50%, -38px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -52px) scale(0.92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+.arcade-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: 12px;
+}
+.arcade-section-heading h2 { font-size: clamp(1.25rem, 3vw, 1.55rem); font-weight: 800; }
+.arcade-section-heading a, .arcade-meta { font-size: .8rem; color: var(--ink-secondary); }
+.arcade-project, .arcade-article {
+  display: grid;
+  gap: 12px 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+.arcade-project h3, .arcade-article h3 { font-weight: 750; }
+.arcade-project p { color: var(--ink-secondary); line-height: 1.65; }
+.arcade-article { grid-template-columns: 1fr auto; align-items: start; }
+.arcade-article .arcade-meta { margin-top: 5px; }
+.arcade-project a:hover, .arcade-article a:hover, .arcade-section-heading a:hover, footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.arcade-dialog {
+  margin: auto;
+  max-width: min(740px, 100%);
+  background: transparent;
+  color: var(--ink-primary);
+  overflow: visible;
+}
+.arcade-dialog::backdrop { background: #1720339e; backdrop-filter: blur(4px); }
+.hero-ground-strip { width: 100%; border: 0; cursor: pointer; }
+.journal-home :is(a, button):focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 4px;
+}
+@media (min-width: 650px) {
+  .arcade-project { grid-template-columns: 1fr 2fr; }
+}
+
+.journal-home :is(a, button, [role="button"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.meadow-ground { width: 100%; border-inline: 0; cursor: pointer; }
+#blackholeCanvas { max-width: 100%; height: auto; }
+body[data-world="blackhole"] .arcade-article::before {
+  content: attr(data-idx);
+  color: var(--ink-muted);
+  font: 600 .75rem/1.8 monospace;
+}
+body[data-world="blackhole"] .arcade-article { grid-template-columns: auto minmax(0, 1fr) auto; }
+@media (max-width: 640px) {
+  .arcade-clock-label, #triggerSwatches, #triggerCode, #quickCycleBtn { display: none; }
+  .arcade-clock { padding-inline: 5px; font-size: 11px; }
+  .switcher-drawer { max-width: calc(100vw - 32px); }
+  #meadowCoinHud { position: absolute; top: calc(100% + 8px); right: 0; }
+  .world-hero[data-for="meadow"] h1 { font-size: clamp(1.9rem, 10vw, 3.75rem); }
+}

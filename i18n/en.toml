@@ -159,3 +159,39 @@ other = "Auto theme"
 
 [journal_beijing_time]
 other = "Beijing time"
+
+[arcade_react]
+other = "Give this article a star"
+
+[arcade_full_article]
+other = "Read full article"
+
+[arcade_bio]
+other = "I'm a curiosity-driven **AI Engineer** who likes to explore AI and use it in depth."
+
+[arcade_ground]
+other = "Explore the meadow"
+
+[arcade_theme]
+other = "Theme"
+
+[arcade_sound]
+other = "Sound"
+
+[arcade_auto]
+other = "Follow Beijing time"
+
+[arcade_meadow]
+other = "Meadow Arcade"
+
+[arcade_breezy]
+other = "Breezy"
+
+[arcade_blackhole]
+other = "Event Horizon"
+
+[footer_email]
+other = "Email"
+
+[footer_wechat]
+other = "WeChat"

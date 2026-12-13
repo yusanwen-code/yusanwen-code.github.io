@@ -46,31 +46,6 @@
 .section__info .section__head .section__link:hover,
 .post__content a:hover { color: var(--ap-accent); }
 
-.footer-navigation {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 22px;
-  margin-bottom: 16px;
-}
-
-.footer-navigation a {
-  color: var(--ap-ink-2);
-  font-size: 14px;
-}
-
-.footer-navigation a:hover,
-.footer-navigation a[aria-current] {
-  color: var(--ap-ink);
-  text-decoration: underline;
-  text-underline-offset: .25em;
-}
-
-.footer-navigation a:focus-visible {
-  outline: 2px solid var(--ap-accent);
-  outline-offset: 3px;
-}
-
 .journal-cover {
   position: relative;
   isolation: isolate;
@@ -448,4 +423,20 @@ article:nth-child(even) .mindaxis-card { rotate: 1.4deg; }
   .journal-stamp { padding-inline: 7px; }
   .journal-clock:not([hidden]) { gap: 4px; font-size: 11px; }
   .journal-clock::before { width: 5px; height: 5px; }
+}
+
+body:not(.journal-home) {
+  --ap-bg: var(--bg-page);
+  --ap-surface: var(--bg-surface);
+  --ap-subtle: var(--bg-surface-muted);
+  --ap-ink: var(--ink-primary);
+  --ap-ink-2: var(--ink-secondary);
+  --ap-ink-3: var(--ink-muted);
+  --ap-border: var(--border-hairline);
+  --ap-border-strong: var(--border-hairline);
+  --ap-accent: var(--accent);
+  --journal-orange: var(--accent);
+  --journal-tape: var(--accent-alt);
+  background-color: var(--ap-bg);
+  color: var(--ap-ink);
 }

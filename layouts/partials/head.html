@@ -1,7 +1,6 @@
 <head>
   <meta charset="UTF-8">
   <link rel="icon" type="image/jpeg" href="{{ "images/journal-portrait.jpg" | relURL }}">
-  <script src="{{ (resources.Get "js/journal-theme.js" | minify | fingerprint).RelPermalink }}"></script>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
@@ -61,8 +60,14 @@
   <meta name="googlebot" content="noindex">
   {{ end }}
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ (resources.Get "css/arcade-palettes.css" | minify | fingerprint).RelPermalink }}">
+  <script src="{{ (resources.Get "js/arcade-audio.js" | minify | fingerprint).RelPermalink }}" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&family=Press+Start+2P&family=ZCOOL+KuaiLe&display=swap">
+  {{ if .IsHome }}
+  <link rel="stylesheet" href="{{ (resources.Get "css/arcade-utilities.css" | minify | fingerprint).RelPermalink }}">
+  <link rel="stylesheet" href="{{ (resources.Get "css/arcade.css" | minify | fingerprint).RelPermalink }}">
+  <script src="{{ (resources.Get "js/arcade.js" | minify | fingerprint).RelPermalink }}" defer></script>
+  {{ else }}
   
   <!-- Ionicons -->
   <link href="https://unpkg.com/ionicons@4.5.10-0/dist/css/ionicons.min.css" rel="stylesheet">
@@ -76,11 +81,8 @@
   <link rel="stylesheet" href="{{ (resources.Get "css/personal-layout.css" | minify | fingerprint).RelPermalink }}">
   <link rel="stylesheet" href="{{ (resources.Get "css/apple-polish.css" | minify | fingerprint).RelPermalink }}">
   <link rel="stylesheet" href="{{ (resources.Get "css/journal.css" | minify | fingerprint).RelPermalink }}">
-  {{ if or .IsHome (eq .Path "/about") (eq .Section "projects") }}
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,850&display=swap">
+  <link rel="stylesheet" href="{{ (resources.Get "css/arcade-inner.css" | minify | fingerprint).RelPermalink }}">
   {{ end }}
-  {{ if .IsHome }}
-  <script src="{{ (resources.Get "js/journal.js" | minify | fingerprint).RelPermalink }}" defer></script>
-  {{ end }}
+  <link rel="stylesheet" href="{{ (resources.Get "css/site-footer.css" | minify | fingerprint).RelPermalink }}">
 </head>
 

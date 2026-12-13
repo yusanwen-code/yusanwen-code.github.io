@@ -4,9 +4,11 @@ social:
     link: https://github.com/yusanwen-code
     new_tab: true
   - label: send_email
+    footer_label: footer_email
     glyph: ion-md-mail
     link: mailto:yaodawang6@foxmail.com
   - label: wechat_qr
+    footer_label: footer_wechat
     image: images/social/wechat.png
     link: https://github.com/yusanwen-code/Taixuan-Sutra/raw/main/About/image.png
     new_tab: true

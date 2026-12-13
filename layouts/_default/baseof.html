@@ -4,7 +4,9 @@
   {{ partial "head.html" . }}
 
 {{ $isAbout := eq .Path "/about" }}
-<body{{ if $isAbout }} class="about-page"{{ else if .IsHome }} class="journal-home"{{ end }}>
+<body class="{{ if .IsHome }}journal-home{{ else }}arcade-inner{{ if $isAbout }} about-page{{ end }}{{ end }}">
+
+  <script src="{{ (resources.Get "js/arcade-world.js" | minify | fingerprint).RelPermalink }}"></script>
 
   {{ if .Site.Data.general_settings.google_analytics }}
     {{ partial "google-analytics.html" . }}
@@ -12,15 +14,16 @@
 
   <!-- Loop through any structures in the front-matter and render them -->
   {{ if not .IsHome }}
+    {{ partial "arcade-toolbar.html" . }}
     {{ partial "bookshop_bindings" `.Params.content_blocks` }}
     {{ partial "bookshop_partial" (slice "page" .Params.content_blocks) }}
   {{ end }}
   <!-- Render any additional page content below the page's content blocks -->
   {{ block "main" . }}{{ end }}
-
-  <div class="top" title="Top"><i class="ion ion-ios-arrow-up"></i></div>
-
   {{ partial "footer.html" . }}
+
+  {{ if not .IsHome }}
+  <div class="top" title="Top"><i class="ion ion-ios-arrow-up"></i></div>
 
   {{ $script := resources.Get "js/scripts.js" }}
   {{ $commonJs := resources.Get "js/common.js" }}
@@ -34,6 +37,7 @@
   {{ end }}
   {{ if eq .Section "posts" }}
   <script src="{{ (resources.Get "js/article-tags.js" | minify | fingerprint).RelPermalink }}" defer></script>
+  {{ end }}
   {{ end }}
 </body>
 

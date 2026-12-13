@@ -159,3 +159,39 @@ other = "自動配色"
 
 [journal_beijing_time]
 other = "北京時間"
+
+[arcade_react]
+other = "記事にスターを付ける"
+
+[arcade_full_article]
+other = "全文を読む"
+
+[arcade_bio]
+other = "好奇心を原動力に、AI を深く探究し、使い込む **AI Engineer** です。"
+
+[arcade_ground]
+other = "草原を探索する"
+
+[arcade_theme]
+other = "テーマ"
+
+[arcade_sound]
+other = "効果音"
+
+[arcade_auto]
+other = "北京時間に連動"
+
+[arcade_meadow]
+other = "青空の草原"
+
+[arcade_breezy]
+other = "そよ風"
+
+[arcade_blackhole]
+other = "事象の地平線"
+
+[footer_email]
+other = "メール"
+
+[footer_wechat]
+other = "WeChat"
