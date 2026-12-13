@@ -64,36 +64,6 @@ other = "保持好奇"
 [about_curious_text]
 other = "遇到有意思的问题，就想动手试一遍。"
 
-[game_title]
-other = "更多项目，持续创意迸发中"
-
-[game_help]
-other = "20 秒内捕捉 10 颗光点。可用点击、触屏或空格键。"
-
-[game_start]
-other = "开始游戏"
-
-[game_catch]
-other = "捕捉光点"
-
-[game_score]
-other = "光点 %d / 10"
-
-[game_time]
-other = "%d 秒"
-
-[game_again]
-other = "再玩一次"
-
-[game_won]
-other = "集齐了 10 颗光点！"
-
-[game_lost]
-other = "时间到，捕捉到 %d / 10 颗光点。"
-
-[game_restart]
-other = "重新开始"
-
 [send_mail]
 other = "发送邮件"
 

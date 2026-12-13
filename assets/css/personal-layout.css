@@ -116,58 +116,6 @@
   object-fit: contain;
 }
 
-.particle-game {
-  margin-block: 48px 72px;
-  padding: clamp(18px, 4vw, 36px);
-  color: #e6f4f9;
-  border-radius: 22px;
-  background: #101d2a;
-}
-.particle-game__header, .particle-game__stats {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.particle-game h2 { color: inherit; margin: 0 0 6px; font-size: clamp(22px, 4vw, 34px); }
-.particle-game p { color: #b1c7d3; margin: 0; font-size: 15px; }
-.particle-game__header button {
-  border: 0;
-  border-radius: 9px;
-  padding: 10px 16px;
-  background: #b0f4da;
-  color: #142720;
-  font: inherit;
-  font-weight: 680;
-  cursor: pointer;
-}
-.particle-game button:focus-visible { outline: 2px solid #eefbff; outline-offset: 3px; }
-.particle-game__field {
-  position: relative;
-  height: clamp(190px, 34vw, 320px);
-  margin-block: 22px 12px;
-  overflow: hidden;
-  border: 1px solid #2f4657;
-  border-radius: 12px;
-  background-color: #0b1721;
-  background-image: radial-gradient(#385466 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-.particle-game canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.particle-game__spark {
-  position: absolute;
-  width: 48px;
-  height: 48px;
-  border: 1px solid #b0f4da;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 8%, #b0f4da 25%, #30a98a 60%, #274d52 100%);
-  box-shadow: 0 0 22px #7ff2cc80;
-  transform: translate(-50%, -50%);
-  cursor: pointer;
-  touch-action: manipulation;
-}
-.particle-game__stats { color: #b1c7d3; font-size: 14px; font-variant-numeric: tabular-nums; }
 .about-page {
   display: flex;
   flex-direction: column;

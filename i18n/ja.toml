@@ -64,36 +64,6 @@ other = "好奇心を大切に"
 [about_curious_text]
 other = "面白い問いに出会ったら、自分で手を動かして確かめたくなります。"
 
-[game_title]
-other = "次のアイデアも制作中"
-
-[game_help]
-other = "20 秒で光の粒を 10 個集めよう。クリック、タップ、スペースキーで遊べます。"
-
-[game_start]
-other = "ゲーム開始"
-
-[game_catch]
-other = "光の粒をつかむ"
-
-[game_score]
-other = "光の粒 %d / 10"
-
-[game_time]
-other = "%d 秒"
-
-[game_again]
-other = "もう一度"
-
-[game_won]
-other = "光の粒を 10 個集めました！"
-
-[game_lost]
-other = "時間切れ。光の粒を %d / 10 個集めました。"
-
-[game_restart]
-other = "やり直す"
-
 [send_mail]
 other = "メールを送る"
 

@@ -172,28 +172,6 @@
 }
 .arcade-inner .about-journal__note summary { font-family: var(--ap-text); font-size: 18px; }
 
-.arcade-inner .particle-game {
-  border: var(--border-w) solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-tactile);
-}
-.arcade-inner .particle-game h2 { color: var(--ink-primary); }
-.arcade-inner .particle-game :is(p, .particle-game__stats) { color: var(--ink-secondary); }
-.arcade-inner .particle-game__header button {
-  background: var(--bg-surface-muted);
-  border: var(--border-w) solid var(--border-strong);
-  color: var(--ink-primary);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-tactile);
-}
-.arcade-inner .particle-game__field {
-  border-color: var(--border-strong);
-  border-radius: var(--radius);
-  background-color: var(--bg-hero-mid);
-  background-image: radial-gradient(var(--border-hairline) 1px, transparent 1px);
-}
-
 .arcade-inner .post__navigation :is(.post__prev, .post__next) {
   border: var(--border-w) solid var(--border-strong);
   border-radius: var(--radius);

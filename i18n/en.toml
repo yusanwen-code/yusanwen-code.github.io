@@ -64,36 +64,6 @@ other = "Staying curious"
 [about_curious_text]
 other = "When a question catches my attention, I like to try it for myself."
 
-[game_title]
-other = "More ideas are taking shape"
-
-[game_help]
-other = "Catch 10 sparks in 20 seconds. Click, tap, or use the space bar."
-
-[game_start]
-other = "Start game"
-
-[game_catch]
-other = "Catch the spark"
-
-[game_score]
-other = "Sparks %d / 10"
-
-[game_time]
-other = "%d s"
-
-[game_again]
-other = "Play again"
-
-[game_won]
-other = "You caught all 10 sparks!"
-
-[game_lost]
-other = "Time is up. You caught %d / 10 sparks."
-
-[game_restart]
-other = "Restart"
-
 [send_mail]
 other = "Send email"
 

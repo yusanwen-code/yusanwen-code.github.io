@@ -228,40 +228,6 @@ body:not(.about-page) p {
   font-weight: 500;
 }
 
-/* 8. Particle Game — Apple Space Black Titanium */
-.particle-game {
-  color: var(--ap-dark-ink);
-  border-radius: 26px;
-  background: var(--ap-dark-bg);
-  border: 1px solid var(--ap-dark-border);
-  box-shadow: var(--ap-shadow-hero);
-}
-
-.particle-game h2 { color: var(--ap-dark-ink); letter-spacing: -0.03em; }
-.particle-game p,
-.particle-game__stats { color: var(--ap-dark-muted); }
-
-.particle-game__header button {
-  border-radius: 999px;
-  padding: 9px 20px;
-  background: var(--ap-dark-ink);
-  color: var(--ap-dark-bg);
-  font-weight: 600;
-}
-
-.particle-game__field {
-  border-color: var(--ap-dark-border);
-  border-radius: 16px;
-  background-color: oklch(9% 0.002 260);
-  background-image: radial-gradient(oklch(96% 0.001 260 / 0.14) 1px, transparent 1px);
-}
-
-.particle-game__spark {
-  border-color: oklch(96% 0.001 260 / 0.65);
-  background: radial-gradient(circle, oklch(99% 0.001 260) 10%, oklch(82% 0.004 260) 40%, oklch(35% 0.004 260) 100%);
-  box-shadow: 0 0 24px oklch(96% 0.001 260 / 0.35);
-}
-
 /* 9. Reading Post (68ch Measure) */
 .reading-post.post {
   max-width: 720px;
