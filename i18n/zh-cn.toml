@@ -95,7 +95,7 @@ other = "姚玉亮"
 other = "开发手账"
 
 [journal_role]
-other = "AI 探索者"
+other = "AI 系统架构与工程实践"
 
 [journal_building]
 other = "正在做"
@@ -137,7 +137,7 @@ other = "给文章加一颗星"
 other = "阅读全文"
 
 [arcade_bio]
-other = "我是一名由好奇心驱动的 **AI Engineer**，喜欢深入探索和使用 AI。"
+other = "在分布式系统与 AI Agent 的交界处，做确定性的工程。"
 
 [arcade_ground]
 other = "探索草地"

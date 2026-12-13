@@ -95,7 +95,7 @@ other = "Yuliang Yao"
 other = "Developer’s journal"
 
 [journal_role]
-other = "AI Explorer"
+other = "AI Systems Architecture & Engineering Practice"
 
 [journal_building]
 other = "Building"
@@ -137,7 +137,7 @@ other = "Give this article a star"
 other = "Read full article"
 
 [arcade_bio]
-other = "I'm a curiosity-driven **AI Engineer** who likes to explore AI and use it in depth."
+other = "Building deterministic systems at the intersection of distributed systems and AI agents."
 
 [arcade_ground]
 other = "Explore the meadow"

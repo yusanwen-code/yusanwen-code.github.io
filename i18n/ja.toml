@@ -95,7 +95,7 @@ other = "姚玉亮"
 other = "開発ノート"
 
 [journal_role]
-other = "AI 探究者"
+other = "AI システムアーキテクチャとエンジニアリング実践"
 
 [journal_building]
 other = "制作中"
@@ -137,7 +137,7 @@ other = "記事にスターを付ける"
 other = "全文を読む"
 
 [arcade_bio]
-other = "好奇心を原動力に、AI を深く探究し、使い込む **AI Engineer** です。"
+other = "分散システムと AI エージェントが交わる領域で、振る舞いを予測できるシステムを設計・実装しています。"
 
 [arcade_ground]
 other = "草原を探索する"
