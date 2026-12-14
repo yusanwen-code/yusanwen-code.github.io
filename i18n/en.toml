@@ -238,6 +238,27 @@ other = "Cartridge"
 [fc_local]
 other = "Load local .nes"
 
+[fc_run_history]
+other = "Meadow Run history"
+
+[fc_save_progress]
+other = "Save progress in this browser"
+
+[fc_save_help]
+other = "Turn on to keep your coins and scores. With saving off, new progress lasts until you reload or leave."
+
+[fc_save_error]
+other = "This browser could not save your progress. You can keep playing on this page."
+
+[fc_best_score]
+other = "High score"
+
+[fc_history_empty]
+other = "No completed runs yet."
+
+[fc_recent_scores]
+other = "Last 20 runs"
+
 [fc_catalog]
 other = "Browse the FC catalog"
 

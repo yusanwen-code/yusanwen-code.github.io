@@ -238,6 +238,27 @@ other = "カセット"
 [fc_local]
 other = "ローカルの .nes を読み込む"
 
+[fc_run_history]
+other = "草原ランの記録"
+
+[fc_save_progress]
+other = "このブラウザーに記録を保存"
+
+[fc_save_help]
+other = "オンにするとコインとスコアを保存します。オフの間に進めた分は、ページを更新または閉じるまで残ります。"
+
+[fc_save_error]
+other = "ブラウザーに記録を保存できませんでした。このページで引き続き遊べます。"
+
+[fc_best_score]
+other = "最高スコア"
+
+[fc_history_empty]
+other = "完走したプレイの記録はまだありません。"
+
+[fc_recent_scores]
+other = "直近20回の記録"
+
 [fc_catalog]
 other = "FC ゲーム一覧"
 

@@ -238,6 +238,27 @@ other = "游戏卡带"
 [fc_local]
 other = "载入本地 .nes"
 
+[fc_run_history]
+other = "跑酷战绩"
+
+[fc_save_progress]
+other = "在此浏览器保存战绩"
+
+[fc_save_help]
+other = "开启后保存金币和战绩。关闭后，本页的新进度只保留到刷新前。"
+
+[fc_save_error]
+other = "无法写入浏览器存档，本页仍可继续游玩。"
+
+[fc_best_score]
+other = "最高分"
+
+[fc_history_empty]
+other = "还没有完成的跑酷记录。"
+
+[fc_recent_scores]
+other = "最近 20 局"
+
 [fc_catalog]
 other = "浏览 FC 游戏目录"
 

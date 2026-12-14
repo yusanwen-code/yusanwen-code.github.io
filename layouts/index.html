@@ -124,7 +124,7 @@
         <path d="M880 100 Q 1030 20 1180 100 Z" fill="var(--accent-green-dark)" />
       </svg>
 
-      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <div class="meadow-hero-content relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           <div class="lg:col-span-3 flex flex-col items-center lg:items-start gap-8">
             <div class="relative">
@@ -279,7 +279,7 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
           <div class="md:col-span-7 space-y-5">
             <div class="flex items-center gap-4 text-[11px] font-mono tracking-wider" style="color: var(--ink-muted);">
-              <span>39.9042° N, 116.4074° E</span>
+              <button id="bhCoordinates" class="bg-transparent border-0 p-0 cursor-pointer" type="button" aria-pressed="false">39.9042° N, 116.4074° E</button>
               <button
                 id="bhFormulaBtn"
                 type="button"
@@ -384,6 +384,13 @@
       <a id="modalArticleLink" class="font-bold hover:underline">{{ i18n "arcade_full_article" }} ↗</a>
       <div id="modalFooter" class="pt-5 border-t flex items-end justify-between gap-4" style="border-color: var(--border-hairline);"></div>
     </div>
+  </dialog>
+  <dialog id="cloudCharm" class="cloud-charm" aria-labelledby="cloudCharmPhrase" lang="zh-Hans">
+    <form method="dialog">
+      <button class="cloud-charm__dismiss" type="submit" aria-label="{{ i18n "fc_close" }}" lang="{{ site.Language.Locale }}">
+        <span class="cloud-charm__paper"><span id="cloudCharmPhrase"></span></span>
+      </button>
+    </form>
   </dialog>
 {{ partial "fc-arcade.html" . }}
 {{ end }}

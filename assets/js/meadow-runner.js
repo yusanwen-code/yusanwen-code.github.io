@@ -1,4 +1,4 @@
-window.arcadeWorld.connectRunner = (awardCoin) => {
+window.arcadeWorld.connectRunner = ({ awardCoin, recordScore }) => {
   const runner = document.getElementById("meadowRunner");
   const launch = document.getElementById("meadowGrassStrip");
   const game = runner.querySelector(".meadow-runner__game");
@@ -75,6 +75,7 @@ window.arcadeWorld.connectRunner = (awardCoin) => {
       if (obstacle.x + 4 < robotRight && obstacle.x + obstacle.width - 4 > robotLeft
           && altitude + 5 < obstacle.height) {
         setState("over", runner.dataset.retry, `${runner.dataset.over} ${scoreLabel.parentElement.textContent.trim()}`);
+        recordScore(score);
         sound.runnerCrash();
         return;
       }

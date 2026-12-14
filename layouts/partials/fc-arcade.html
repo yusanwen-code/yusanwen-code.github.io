@@ -66,6 +66,18 @@
       <label data-fc-file-wrap hidden>{{ i18n "fc_local" }}
         <input type="file" accept=".nes" data-fc-file>
       </label>
+      <details class="fc-progress" data-fc-progress>
+        <summary>{{ i18n "fc_run_history" }}</summary>
+        <label>
+          <input type="checkbox" data-fc-save aria-describedby="fcSaveHelp">
+          {{ i18n "fc_save_progress" }}
+        </label>
+        <p id="fcSaveHelp">{{ i18n "fc_save_help" }}</p>
+        <p data-fc-save-error role="status" hidden>{{ i18n "fc_save_error" }}</p>
+        <p class="fc-progress__best">{{ i18n "fc_best_score" }} <strong data-fc-best>0</strong></p>
+        <p data-fc-history-empty>{{ i18n "fc_history_empty" }}</p>
+        <ol data-fc-history aria-label="{{ i18n "fc_recent_scores" }}"></ol>
+      </details>
       <details class="fc-catalog" data-fc-catalog>
         <summary>{{ i18n "fc_catalog" }} <span data-fc-catalog-total></span></summary>
         <p>{{ i18n "fc_catalog_help" }}</p>

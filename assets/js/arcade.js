@@ -64,52 +64,105 @@
     setTimeout(() => el.remove(), 860);
   }
 
-  const coinKey = "yyl_fc_coins";
+  const progressKey = "yyl_arcade_progress";
+  const historyLimit = 20;
   const roundCost = 10;
   const coinCount = document.getElementById("meadowCoinCount");
-  let savedCoins = readCoins();
+  let storedProgress = preference.getItem(progressKey);
+  let progress = readProgress(storedProgress);
+  let storageError = false;
 
-  function readCoins() {
-    const value = Number(preference.getItem(coinKey));
-    return Number.isSafeInteger(value) && value > 0 ? value : 0;
+  function validCount(value) {
+    return Number.isSafeInteger(value) && value >= 0;
   }
 
-  function renderCoins() {
-    coinCount.textContent = String(savedCoins).padStart(2, "0");
-    document.dispatchEvent(new Event("arcade:coins"));
+  function readProgress(raw) {
+    let data;
+    try { data = JSON.parse(raw); } catch { /* Invalid saves use the previous balance. */ }
+    const legacyCoins = Number(preference.getItem("yyl_fc_coins"));
+    const history = Array.isArray(data?.history) ? data.history.filter((entry) =>
+      validCount(entry?.score) && validCount(entry?.at) && entry.at <= 8.64e15
+    ).slice(0, historyLimit) : [];
+    return {
+      saving: data?.saving === true,
+      coins: validCount(data?.coins) ? data.coins : (validCount(legacyCoins) ? legacyCoins : 0),
+      best: Math.max(validCount(data?.best) ? data.best : 0, ...history.map((entry) => entry.score)),
+      history,
+    };
+  }
+
+  function syncProgress() {
+    const raw = preference.getItem(progressKey);
+    if (raw === storedProgress) return false;
+    storedProgress = raw;
+    progress = readProgress(raw);
+    storageError = false;
+    return true;
+  }
+
+  function saveProgress() {
+    const raw = JSON.stringify(progress);
+    preference.setItem(progressKey, raw);
+    storageError = preference.getItem(progressKey) !== raw;
+    if (storageError) progress.saving = false;
+    else storedProgress = raw;
+  }
+
+  function renderProgress() {
+    coinCount.textContent = String(progress.coins).padStart(2, "0");
+    document.dispatchEvent(new Event("arcade:progress"));
+  }
+
+  function updateProgress(update, savePreference = false) {
+    function commit() {
+      const synced = syncProgress();
+      const changed = update();
+      if (changed && (progress.saving || savePreference)) saveProgress();
+      if (changed || synced) renderProgress();
+      return changed;
+    }
+    return navigator.locks ? navigator.locks.request(progressKey, commit) : Promise.resolve(commit());
   }
 
   function changeCoins(amount, allowed = () => true) {
-    function commit() {
-      const balance = preference.getItem(coinKey) === null ? savedCoins : readCoins();
-      const next = balance + amount;
-      if (!allowed() || next < 0) return false;
-      savedCoins = next;
-      preference.setItem(coinKey, next);
-      renderCoins();
+    return updateProgress(() => {
+      const next = progress.coins + amount;
+      if (!allowed() || !validCount(next)) return false;
+      progress.coins = next;
       return true;
-    }
-    return navigator.locks ? navigator.locks.request(coinKey, commit) : Promise.resolve(commit());
+    });
+  }
+
+  function recordScore(score) {
+    const entry = { score, at: Date.now() };
+    return updateProgress(() => {
+      progress.best = Math.max(progress.best, score);
+      progress.history = [entry, ...progress.history].slice(0, historyLimit);
+      return true;
+    });
   }
 
   window.addEventListener("storage", (event) => {
-    if (event.key !== coinKey && event.key !== null) return;
-    savedCoins = readCoins();
-    renderCoins();
+    if ((event.key === progressKey || event.key === null) && syncProgress()) renderProgress();
   });
-  renderCoins();
+  renderProgress();
   window.arcadeWorld.connectFC({
     cost: roundCost,
-    balance: () => savedCoins,
+    balance: () => progress.coins,
     spend: (allowed) => changeCoins(-roundCost, allowed),
     refund: () => changeCoins(roundCost),
+    progress: () => ({ ...progress, storageError }),
+    setSaving: (enabled) => updateProgress(() => {
+      progress.saving = enabled;
+      return true;
+    }, true),
   });
-  window.arcadeWorld.connectRunner(() => changeCoins(1));
+  window.arcadeWorld.connectRunner({ awardCoin: () => changeCoins(1), recordScore });
 
   async function addMeadowCoins(amount, x, y, label = "") {
-    const prevTens = Math.floor(savedCoins / roundCost);
+    const prevTens = Math.floor(progress.coins / roundCost);
     await changeCoins(amount);
-    const newTens = Math.floor(savedCoins / roundCost);
+    const newTens = Math.floor(progress.coins / roundCost);
 
     if (typeof x === "number" && typeof y === "number") {
       spawnFx(
@@ -480,12 +533,48 @@
     });
   });
 
-  // Clouds puff on click
+  const cloudCharm = document.getElementById("cloudCharm");
+  const charmPhrase = document.getElementById("cloudCharmPhrase");
+  const cloudCharms = [
+    { phrase: "水逆退散", kind: "ward" },
+    { phrase: "今日必发大财", kind: "fortune" },
+    { phrase: "好运加身", kind: "fortune" },
+    { phrase: "诸事皆顺", kind: "ward" },
+    { phrase: "灵感爆棚", kind: "spark" },
+    { phrase: "好事马上发生", kind: "spark" },
+  ];
+  let lastCharm;
+  let charmTimer;
+  cloudCharm.addEventListener("close", () => clearTimeout(charmTimer));
+
+  function revealCloudCharm() {
+    if (cloudCharm.open) return;
+    const choices = cloudCharms.filter((charm) => charm !== lastCharm);
+    lastCharm = choices[Math.floor(Math.random() * choices.length)];
+    charmPhrase.textContent = lastCharm.phrase;
+    cloudCharm.dataset.kind = lastCharm.kind;
+    cloudCharm.showModal();
+    if (lastCharm.kind === "ward") Sound.singularityPulse();
+    else Sound.flagpole();
+    charmTimer = setTimeout(() => cloudCharm.close(), 3600);
+  }
+
+  // Each cloud reveals a charm after three quick taps.
   document.querySelectorAll(".meadow-cloud-btn").forEach((c) => {
+    let taps = 0;
+    let firstTap = 0;
     c.addEventListener("click", () => {
       c.classList.add("puff");
       Sound.note(2);
       setTimeout(() => c.classList.remove("puff"), 280);
+
+      const now = performance.now();
+      if (now - firstTap > 2000) taps = 0;
+      if (taps === 0) firstTap = now;
+      if (++taps === 3) {
+        taps = 0;
+        revealCloudCharm();
+      }
     });
   });
 
@@ -562,6 +651,31 @@
     r: 0.6 + Math.random() * 0.9
   }));
   const bhState = { mx: 130, my: 130, active: false, angle: 0, spinDir: 1, speed: 0.008, waves: [] };
+  const coordinates = document.getElementById("bhCoordinates");
+  const dipper = [[29, 104], [52, 79], [77, 66], [103, 57], [127, 80], [167, 61], [151, 33]];
+  let showConstellation = false;
+
+  coordinates.addEventListener("click", () => {
+    showConstellation = !showConstellation;
+    coordinates.setAttribute("aria-pressed", String(showConstellation));
+    Sound.sonarPing();
+  });
+
+  function drawConstellation() {
+    bhCtx.strokeStyle = "oklch(81% 0.12 235 / 0.8)";
+    bhCtx.fillStyle = "#d9f3ff";
+    bhCtx.lineWidth = 1;
+    bhCtx.beginPath();
+    bhCtx.moveTo(...dipper[0]);
+    for (const star of dipper.slice(1)) bhCtx.lineTo(...star);
+    bhCtx.lineTo(...dipper[3]);
+    bhCtx.stroke();
+    for (const [x, y] of dipper) {
+      bhCtx.beginPath();
+      bhCtx.arc(x, y, 2.7, 0, Math.PI * 2);
+      bhCtx.fill();
+    }
+  }
 
   bhCanvas.addEventListener("pointermove", (e) => {
     const r = bhCanvas.getBoundingClientRect();
@@ -668,6 +782,7 @@
       bhCtx.strokeStyle = "oklch(76% 0.14 72 / 0.75)";
       bhCtx.lineWidth = 1.2;
       bhCtx.stroke();
+      if (showConstellation) drawConstellation();
     }
     requestAnimationFrame(drawBlackhole);
   }
@@ -685,6 +800,7 @@
   });
 
   window.addEventListener("keydown", (e) => {
+    if (cloudCharm.open) return;
     if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
     if (e.key === "Escape") {
       if (state.drawerOpen) setDrawer(false);

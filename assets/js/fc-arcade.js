@@ -11,6 +11,15 @@ window.arcadeWorld.connectFC = (wallet) => {
   const options = dialog.querySelector("[data-fc-cartridge]");
   const chooser = dialog.querySelector("[data-fc-file]");
   const libraryPanel = dialog.querySelector("[data-fc-library]");
+  const progressPanel = dialog.querySelector("[data-fc-progress]");
+  const saveToggle = progressPanel.querySelector("[data-fc-save]");
+  const saveError = progressPanel.querySelector("[data-fc-save-error]");
+  const highScore = progressPanel.querySelector("[data-fc-best]");
+  const historyEmpty = progressPanel.querySelector("[data-fc-history-empty]");
+  const historyList = progressPanel.querySelector("[data-fc-history]");
+  const dateFormat = new Intl.DateTimeFormat(document.documentElement.lang, {
+    dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Shanghai",
+  });
   const catalog = dialog.querySelector("[data-fc-catalog]");
   const list = catalog.querySelector("[data-fc-catalog-list]");
   const search = catalog.querySelector("[data-fc-search]");
@@ -40,6 +49,35 @@ window.arcadeWorld.connectFC = (wallet) => {
     chooser.disabled = Boolean(round);
     if (!round && wallet.balance() < wallet.cost) status.textContent = dialog.dataset.insufficient;
   }
+
+  function renderProgress() {
+    const { saving, best, history, storageError } = wallet.progress();
+    saveToggle.checked = saving;
+    saveError.hidden = !storageError;
+    if (!progressPanel.open) return;
+    highScore.textContent = best;
+    historyEmpty.hidden = history.length > 0;
+    historyList.replaceChildren(...history.map(({ score, at }) => {
+      const item = document.createElement("li");
+      const points = document.createElement("strong");
+      const date = document.createElement("time");
+      points.textContent = score;
+      date.dateTime = new Date(at).toISOString();
+      date.textContent = dateFormat.format(at);
+      item.append(points, date);
+      return item;
+    }));
+  }
+
+  progressPanel.addEventListener("toggle", renderProgress);
+  saveToggle.addEventListener("change", async () => {
+    saveToggle.disabled = true;
+    try {
+      await wallet.setSaving(saveToggle.checked);
+    } finally {
+      saveToggle.disabled = false;
+    }
+  });
 
   function renderCatalog() {
     const query = search.value.trim().toLowerCase();
@@ -298,8 +336,12 @@ window.arcadeWorld.connectFC = (wallet) => {
     screen.hidden = true;
     dialog.showModal();
     updateBalance();
+    renderProgress();
   });
   dialog.addEventListener("close", () => finish(""));
-  document.addEventListener("arcade:coins", updateBalance);
+  document.addEventListener("arcade:progress", () => {
+    updateBalance();
+    renderProgress();
+  });
   start.addEventListener("click", play);
 };
