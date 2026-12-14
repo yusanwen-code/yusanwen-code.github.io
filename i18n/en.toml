@@ -139,8 +139,26 @@ other = "Read full article"
 [arcade_bio]
 other = "Building deterministic systems at the intersection of distributed systems and AI agents."
 
-[arcade_ground]
-other = "Explore the meadow"
+[runner_title]
+other = "Meadow Run"
+
+[runner_score]
+other = "Score"
+
+[runner_jump]
+other = "Jump"
+
+[runner_paused]
+other = "Paused"
+
+[runner_resume]
+other = "Resume"
+
+[runner_over]
+other = "You hit an obstacle"
+
+[runner_retry]
+other = "Run again"
 
 [arcade_theme]
 other = "Theme"
@@ -165,3 +183,93 @@ other = "Email"
 
 [footer_wechat]
 other = "WeChat"
+
+[fc_open]
+other = "Open the FC arcade"
+
+[fc_price]
+other = "10 coins per round"
+
+[fc_close]
+other = "Close"
+
+[fc_directions]
+other = "Direction pad"
+
+[fc_up]
+other = "Up"
+
+[fc_left]
+other = "Left"
+
+[fc_down]
+other = "Down"
+
+[fc_right]
+other = "Right"
+
+[fc_start]
+other = "Insert coins & play"
+
+[fc_credits]
+other = "Game and emulator licenses"
+
+[fc_insufficient]
+other = "You need 10 coins. Collect them from the star, portrait or hidden coins in Meadow Arcade."
+
+[fc_loading]
+other = "Loading cartridge…"
+
+[fc_no_picture]
+other = "The cartridge showed no picture. No coins were charged. Try again or choose another cartridge."
+
+[fc_playing]
+other = "Press Enter or START, then use the arrows to steer."
+
+[fc_finished]
+other = "Round over. A new round costs 10 coins."
+
+[fc_error]
+other = "The game could not start. Please try again."
+
+[fc_cartridge]
+other = "Cartridge"
+
+[fc_local]
+other = "Load local .nes"
+
+[fc_catalog]
+other = "Browse the FC catalog"
+
+[fc_catalog_help]
+other = "Catalog links lead to the source. You can load a .nes file you have permission to use directly in your browser."
+
+[fc_catalog_search]
+other = "Search game titles"
+
+[fc_catalog_released]
+other = "Public release"
+
+[fc_catalog_unfinished]
+other = "Unfinished"
+
+[fc_catalog_cartridge]
+other = "Cartridge release"
+
+[fc_catalog_more]
+other = "Show more"
+
+[fc_catalog_empty]
+other = "No matching games."
+
+[fc_catalog_error]
+other = "The catalog could not load. Close it and try again."
+
+[fc_file_needed]
+other = "Select a .nes file."
+
+[fc_handheld]
+other = "FC Handheld"
+
+[fc_steer]
+other = "Round started. Use the arrow keys or the on-screen D-pad to steer."

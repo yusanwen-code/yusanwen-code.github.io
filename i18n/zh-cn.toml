@@ -139,8 +139,26 @@ other = "阅读全文"
 [arcade_bio]
 other = "在分布式系统与 AI Agent 的交界处，做确定性的工程。"
 
-[arcade_ground]
-other = "探索草地"
+[runner_title]
+other = "草地跑酷"
+
+[runner_score]
+other = "分数"
+
+[runner_jump]
+other = "跳跃"
+
+[runner_paused]
+other = "已暂停"
+
+[runner_resume]
+other = "继续跑"
+
+[runner_over]
+other = "撞到障碍了"
+
+[runner_retry]
+other = "再跑一局"
 
 [arcade_theme]
 other = "主题"
@@ -165,3 +183,93 @@ other = "邮件"
 
 [footer_wechat]
 other = "微信"
+
+[fc_open]
+other = "打开 FC 游戏机"
+
+[fc_price]
+other = "10 币 / 局"
+
+[fc_close]
+other = "关闭"
+
+[fc_directions]
+other = "方向键"
+
+[fc_up]
+other = "上"
+
+[fc_left]
+other = "左"
+
+[fc_down]
+other = "下"
+
+[fc_right]
+other = "右"
+
+[fc_start]
+other = "投币开玩"
+
+[fc_credits]
+other = "游戏与模拟器授权"
+
+[fc_insufficient]
+other = "需要 10 币。到晴空草原点星星、头像或便签下的金币。"
+
+[fc_loading]
+other = "正在加载卡带…"
+
+[fc_no_picture]
+other = "卡带未显示画面，未扣币。请重试或换一张卡带。"
+
+[fc_playing]
+other = "按 Enter 或 START 开始，方向键控制移动。"
+
+[fc_finished]
+other = "本局结束。再玩一局需投 10 币。"
+
+[fc_error]
+other = "游戏启动失败，请重试。"
+
+[fc_cartridge]
+other = "游戏卡带"
+
+[fc_local]
+other = "载入本地 .nes"
+
+[fc_catalog]
+other = "浏览 FC 游戏目录"
+
+[fc_catalog_help]
+other = "目录链接指向来源；支持导入你有权使用的 .nes 文件，文件只在浏览器中读取。"
+
+[fc_catalog_search]
+other = "搜索游戏名称"
+
+[fc_catalog_released]
+other = "公开作品"
+
+[fc_catalog_unfinished]
+other = "未完成作品"
+
+[fc_catalog_cartridge]
+other = "卡带发行"
+
+[fc_catalog_more]
+other = "显示更多"
+
+[fc_catalog_empty]
+other = "没有匹配的游戏。"
+
+[fc_catalog_error]
+other = "目录加载失败，请关闭后重试。"
+
+[fc_file_needed]
+other = "请选择一个 .nes 文件。"
+
+[fc_handheld]
+other = "FC 掌机"
+
+[fc_steer]
+other = "本局已开始，用方向键或屏幕十字键移动。"

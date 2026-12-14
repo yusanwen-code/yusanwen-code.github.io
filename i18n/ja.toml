@@ -139,8 +139,26 @@ other = "全文を読む"
 [arcade_bio]
 other = "分散システムと AI エージェントが交わる領域で、振る舞いを予測できるシステムを設計・実装しています。"
 
-[arcade_ground]
-other = "草原を探索する"
+[runner_title]
+other = "草原ラン"
+
+[runner_score]
+other = "スコア"
+
+[runner_jump]
+other = "ジャンプ"
+
+[runner_paused]
+other = "一時停止中"
+
+[runner_resume]
+other = "再開"
+
+[runner_over]
+other = "障害物にぶつかりました"
+
+[runner_retry]
+other = "もう一度"
 
 [arcade_theme]
 other = "テーマ"
@@ -165,3 +183,93 @@ other = "メール"
 
 [footer_wechat]
 other = "WeChat"
+
+[fc_open]
+other = "FC ゲームを開く"
+
+[fc_price]
+other = "1プレイ 10 コイン"
+
+[fc_close]
+other = "閉じる"
+
+[fc_directions]
+other = "方向ボタン"
+
+[fc_up]
+other = "上"
+
+[fc_left]
+other = "左"
+
+[fc_down]
+other = "下"
+
+[fc_right]
+other = "右"
+
+[fc_start]
+other = "コインを入れて遊ぶ"
+
+[fc_credits]
+other = "ゲームとエミュレーターのライセンス"
+
+[fc_insufficient]
+other = "10 コインが必要です。青空の草原で星や写真、隠れたコインを押してください。"
+
+[fc_loading]
+other = "カセットを読み込み中…"
+
+[fc_no_picture]
+other = "ゲーム画面が表示されませんでした。コインは消費されていません。もう一度試すか、別のカセットを選んでください。"
+
+[fc_playing]
+other = "Enter または START で開始し、方向キーで操作します。"
+
+[fc_finished]
+other = "ゲーム終了。もう一度遊ぶには 10 コインが必要です。"
+
+[fc_error]
+other = "ゲームを起動できませんでした。もう一度お試しください。"
+
+[fc_cartridge]
+other = "カセット"
+
+[fc_local]
+other = "ローカルの .nes を読み込む"
+
+[fc_catalog]
+other = "FC ゲーム一覧"
+
+[fc_catalog_help]
+other = "一覧のリンクは出典へ移動します。使用許可のある .nes ファイルはブラウザー内で読み込めます。"
+
+[fc_catalog_search]
+other = "ゲーム名を検索"
+
+[fc_catalog_released]
+other = "公開作品"
+
+[fc_catalog_unfinished]
+other = "未完成作品"
+
+[fc_catalog_cartridge]
+other = "カセット版"
+
+[fc_catalog_more]
+other = "もっと表示"
+
+[fc_catalog_empty]
+other = "該当するゲームがありません。"
+
+[fc_catalog_error]
+other = "一覧を読み込めませんでした。閉じてから再試行してください。"
+
+[fc_file_needed]
+other = ".nes ファイルを選択してください。"
+
+[fc_handheld]
+other = "FC 携帯ゲーム機"
+
+[fc_steer]
+other = "ゲーム開始。方向キーまたは画面の十字ボタンで操作します。"

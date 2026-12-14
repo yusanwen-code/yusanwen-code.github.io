@@ -1,0 +1,14 @@
+JSNES 3.1.0 — Apache-2.0, https://github.com/bfirsh/jsnes
+Pixel Viper by Jimmy Kurc — MIT, unmodified ROM
+Source: https://github.com/jimmykurc/nes-web-emu/blob/ca83ceac498aa96f9f6b24645773796bb7f6bd68/games/pixel-viper/viper.asm
+License texts are available in this directory.
+
+2048 — mmuszkow, Unlicense, unmodified ROM
+Source: https://github.com/mmuszkow/2048-nes
+robotfindskitten — Damian Yerrick, zlib, unmodified ROM
+Source: https://github.com/pinobatch/rfk-nes/tree/v0.10
+Both ROMs are pinned to upstream NES Web Emu revision ca83ceac498aa96f9f6b24645773796bb7f6bd68.
+
+Catalog metadata: game titles and release categories from NES World.
+https://www.nesworld.com/article.php?data=neshomebrew&system=nes
+Catalog entries link to the source catalog.

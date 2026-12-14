@@ -1,0 +1,82 @@
+<dialog class="arcade-dialog fc-arcade" id="fcArcade"
+  aria-labelledby="fcTitle"
+  data-emulator="{{ "arcade/jsnes-3.1.0.min.js" | relURL }}"
+  data-catalog="{{ "arcade/catalog.json" | relURL }}"
+  data-catalog-source="https://www.nesworld.com/article.php?data=neshomebrew&amp;system=nes"
+  data-file-needed="{{ i18n "fc_file_needed" }}"
+  data-catalog-empty="{{ i18n "fc_catalog_empty" }}"
+  data-catalog-error="{{ i18n "fc_catalog_error" }}"
+  data-insufficient="{{ i18n "fc_insufficient" }}"
+  data-loading="{{ i18n "fc_loading" }}"
+  data-no-picture="{{ i18n "fc_no_picture" }}"
+  data-playing="{{ i18n "fc_playing" }}"
+  data-steer="{{ i18n "fc_steer" }}"
+  data-finished="{{ i18n "fc_finished" }}"
+  data-error="{{ i18n "fc_error" }}">
+  <div class="fc-panel">
+    <div class="fc-header">
+      <div>
+        <h2 id="fcTitle">{{ i18n "fc_handheld" }}</h2>
+        <p>{{ i18n "fc_price" }} · <span data-fc-balance></span></p>
+      </div>
+      <form method="dialog"><button class="ctrl-btn" aria-label="{{ i18n "fc_close" }}">✕</button></form>
+    </div>
+    <div class="fc-bezel">
+      <div class="fc-bezel__label"><span>FC</span><span>POWER <i aria-hidden="true"></i></span></div>
+      <div class="fc-display">
+        <div class="fc-screen" data-fc-screen hidden></div>
+        <div class="fc-standby" aria-hidden="true">
+          <span class="fc-standby__symbol">◆</span>
+          <span data-fc-standby>Pixel Viper</span>
+        </div>
+      </div>
+    </div>
+    <div class="fc-controls" data-fc-controls>
+      <div class="fc-dpad" aria-label="{{ i18n "fc_directions" }}" role="group">
+        <button type="button" data-fc-key="UP" aria-label="{{ i18n "fc_up" }}" disabled>▲</button>
+        <button type="button" data-fc-key="LEFT" aria-label="{{ i18n "fc_left" }}" disabled>◀</button>
+        <span aria-hidden="true"></span>
+        <button type="button" data-fc-key="RIGHT" aria-label="{{ i18n "fc_right" }}" disabled>▶</button>
+        <button type="button" data-fc-key="DOWN" aria-label="{{ i18n "fc_down" }}" disabled>▼</button>
+      </div>
+      <div class="fc-system-keys">
+        <button type="button" data-fc-key="SELECT" disabled>SELECT</button>
+        <button type="button" data-fc-key="START" disabled>START</button>
+      </div>
+      <div class="fc-action-keys">
+        <button type="button" data-fc-key="B" disabled>B</button>
+        <button type="button" data-fc-key="A" disabled>A</button>
+      </div>
+    </div>
+    <p class="fc-status" data-fc-status role="status"></p>
+    <div class="fc-footer">
+      <button type="button" class="ctrl-btn fc-play" data-fc-start>{{ i18n "fc_start" }}</button>
+      <a href="{{ "arcade/CREDITS.txt" | relURL }}">{{ i18n "fc_credits" }}</a>
+    </div>
+    <div class="fc-library" data-fc-library>
+      <label>
+        {{ i18n "fc_cartridge" }}
+        <select class="ctrl-btn" data-fc-cartridge>
+          <option value="{{ "arcade/pixel-viper.nes" | relURL }}" data-round-state="pixel-viper">Pixel Viper</option>
+          <option value="{{ "arcade/2048.nes" | relURL }}">2048</option>
+          <option value="{{ "arcade/robotfindskitten.nes" | relURL }}">robotfindskitten</option>
+          <option value="local">{{ i18n "fc_local" }}</option>
+        </select>
+      </label>
+      <label data-fc-file-wrap hidden>{{ i18n "fc_local" }}
+        <input type="file" accept=".nes" data-fc-file>
+      </label>
+      <details class="fc-catalog" data-fc-catalog>
+        <summary>{{ i18n "fc_catalog" }} <span data-fc-catalog-total></span></summary>
+        <p>{{ i18n "fc_catalog_help" }}</p>
+        <input type="search" placeholder="{{ i18n "fc_catalog_search" }}" aria-label="{{ i18n "fc_catalog_search" }}" data-fc-search>
+        <span class="fc-catalog-count" data-fc-results role="status"></span>
+        <ul data-fc-catalog-list
+          data-released="{{ i18n "fc_catalog_released" }}"
+          data-unfinished="{{ i18n "fc_catalog_unfinished" }}"
+          data-cartridge="{{ i18n "fc_catalog_cartridge" }}"></ul>
+        <button class="ctrl-btn" type="button" data-fc-more hidden>{{ i18n "fc_catalog_more" }}</button>
+      </details>
+    </div>
+  </div>
+</dialog>

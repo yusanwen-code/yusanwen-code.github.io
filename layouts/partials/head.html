@@ -66,6 +66,8 @@
   {{ if .IsHome }}
   <link rel="stylesheet" href="{{ (resources.Get "css/arcade-utilities.css" | minify | fingerprint).RelPermalink }}">
   <link rel="stylesheet" href="{{ (resources.Get "css/arcade.css" | minify | fingerprint).RelPermalink }}">
+  <script src="{{ (resources.Get "js/fc-arcade.js" | minify | fingerprint).RelPermalink }}" defer></script>
+  <script src="{{ (resources.Get "js/meadow-runner.js" | minify | fingerprint).RelPermalink }}" defer></script>
   <script src="{{ (resources.Get "js/arcade.js" | minify | fingerprint).RelPermalink }}" defer></script>
   {{ else }}
   

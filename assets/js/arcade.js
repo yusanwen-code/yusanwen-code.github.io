@@ -46,7 +46,6 @@
     meadowSub: preference.getItem("yyl_sub_meadow") || "overworld",
     autoTime: preference.getItem("yyl_auto_time") === "on",
     drawerOpen: false,
-    coins: 0,
     avatarClicks: [],
     nameClicked: new Set(),
     starClicks: 0,
@@ -65,17 +64,52 @@
     setTimeout(() => el.remove(), 860);
   }
 
-  function addMeadowCoins(amount, x, y, label = "") {
-    const prevTens = Math.floor(state.coins / 10);
-    state.coins += amount;
-    const newTens = Math.floor(state.coins / 10);
+  const coinKey = "yyl_fc_coins";
+  const roundCost = 10;
+  const coinCount = document.getElementById("meadowCoinCount");
+  let savedCoins = readCoins();
 
-    const hud = document.getElementById("meadowCoinHud");
-    if (state.world === "meadow") {
-      hud.classList.remove("coin-hud-hidden");
-      hud.classList.add("coin-hud-visible");
+  function readCoins() {
+    const value = Number(preference.getItem(coinKey));
+    return Number.isSafeInteger(value) && value > 0 ? value : 0;
+  }
+
+  function renderCoins() {
+    coinCount.textContent = String(savedCoins).padStart(2, "0");
+    document.dispatchEvent(new Event("arcade:coins"));
+  }
+
+  function changeCoins(amount, allowed = () => true) {
+    function commit() {
+      const balance = preference.getItem(coinKey) === null ? savedCoins : readCoins();
+      const next = balance + amount;
+      if (!allowed() || next < 0) return false;
+      savedCoins = next;
+      preference.setItem(coinKey, next);
+      renderCoins();
+      return true;
     }
-    document.getElementById("meadowCoinCount").textContent = String(state.coins).padStart(2, "0");
+    return navigator.locks ? navigator.locks.request(coinKey, commit) : Promise.resolve(commit());
+  }
+
+  window.addEventListener("storage", (event) => {
+    if (event.key !== coinKey && event.key !== null) return;
+    savedCoins = readCoins();
+    renderCoins();
+  });
+  renderCoins();
+  window.arcadeWorld.connectFC({
+    cost: roundCost,
+    balance: () => savedCoins,
+    spend: (allowed) => changeCoins(-roundCost, allowed),
+    refund: () => changeCoins(roundCost),
+  });
+  window.arcadeWorld.connectRunner(() => changeCoins(1));
+
+  async function addMeadowCoins(amount, x, y, label = "") {
+    const prevTens = Math.floor(savedCoins / roundCost);
+    await changeCoins(amount);
+    const newTens = Math.floor(savedCoins / roundCost);
 
     if (typeof x === "number" && typeof y === "number") {
       spawnFx(
@@ -131,16 +165,6 @@
     main.className = narrow
       ? "max-w-[70ch] mx-auto px-4 sm:px-6 py-16 space-y-20"
       : "max-w-4xl mx-auto px-4 sm:px-6 py-16 space-y-20";
-
-    // Coin HUD visibility (Meadow only, after 1st coin)
-    const hud = document.getElementById("meadowCoinHud");
-    if (w.id === "meadow" && state.coins > 0) {
-      hud.classList.remove("coin-hud-hidden");
-      hud.classList.add("coin-hud-visible");
-    } else {
-      hud.classList.add("coin-hud-hidden");
-      hud.classList.remove("coin-hud-visible");
-    }
 
     if (playSound) Sound.worldSwitch(w.id);
     renderSwitcher();
@@ -465,16 +489,6 @@
     });
   });
 
-  // Grass pops tiny pixel flower or mushroom
-  document.getElementById("meadowGrassStrip").addEventListener("click", (e) => {
-    const isFlower = Math.random() > 0.5;
-    Sound.note(isFlower ? 1 : 0);
-    const svg = isFlower
-      ? `<svg class="w-5 h-5" viewBox="0 0 20 20"><rect x="9" y="11" width="2" height="7" fill="var(--accent-green)"/><circle cx="10" cy="8" r="5" fill="var(--accent)"/><circle cx="10" cy="8" r="2" fill="var(--accent-alt)"/></svg>`
-      : `<svg class="w-5 h-5" viewBox="0 0 20 20"><path d="M3 11 C3 4, 17 4, 17 11 Z" fill="var(--accent)"/><rect x="6" y="11" width="8" height="6" rx="1" fill="var(--bg-surface)"/></svg>`;
-    spawnFx(e.clientX, e.clientY - 10, svg);
-  });
-
   // Vermilion seal press + ink ripple + pentatonic chime
   document.getElementById("breezySealBtn").addEventListener("click", (e) => {
     const btn = e.currentTarget;
@@ -676,7 +690,7 @@
       if (state.drawerOpen) setDrawer(false);
       return;
     }
-    if (articleDialog.open || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+    if (articleDialog.open || document.getElementById("fcArcade").open || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
     if (e.key.toLowerCase() === "t") {
       e.preventDefault();
       setDrawer(!state.drawerOpen);

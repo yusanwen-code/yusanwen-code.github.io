@@ -51,6 +51,12 @@
         const scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.5];
         tone(scale[idx % scale.length], 0, 0.14, "square", 0.055);
       },
+      runnerStart() {
+        tone(440, 0, 0.055, "square", 0.035);
+        tone(660, 0.055, 0.085, "triangle", 0.06);
+      },
+      runnerJump() { tone(360, 0, 0.085, "square", 0.035, 680); },
+      runnerCrash() { tone(230, 0, 0.16, "triangle", 0.08, 85); },
       pentatonic() {
         const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
         const f = scale[Math.floor(Math.random() * scale.length)];
