@@ -160,6 +160,39 @@ other = "撞到障碍了"
 [runner_retry]
 other = "再跑一局"
 
+[awakening_title]
+other = "头像变身彩蛋"
+
+[awakening_reveal]
+other = "有缘人，是你唤醒了我。"
+
+[awakening_vow]
+other = "光还没有熄灭。拯救世界这件事，就交给我吧！"
+
+[awakening_impact]
+other = "轰！"
+
+[notice_title]
+other = "告示板"
+
+[notice_contact]
+other = "联系方式"
+
+[notice_messages]
+other = "寄语"
+
+[notice_prev]
+other = "上一条寄语"
+
+[notice_next]
+other = "下一条寄语"
+
+[notice_pause]
+other = "暂停轮播"
+
+[notice_resume]
+other = "继续轮播"
+
 [arcade_theme]
 other = "主题"
 

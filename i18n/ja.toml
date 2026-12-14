@@ -160,6 +160,39 @@ other = "障害物にぶつかりました"
 [runner_retry]
 other = "もう一度"
 
+[awakening_title]
+other = "プロフィールの変身演出"
+
+[awakening_reveal]
+other = "巡り合った者よ。私を目覚めさせたのは君か。"
+
+[awakening_vow]
+other = "光はまだ消えていない。この世界は、私が救う！"
+
+[awakening_impact]
+other = "シュッ！"
+
+[notice_title]
+other = "掲示板"
+
+[notice_contact]
+other = "連絡先"
+
+[notice_messages]
+other = "ひとこと"
+
+[notice_prev]
+other = "前のひとこと"
+
+[notice_next]
+other = "次のひとこと"
+
+[notice_pause]
+other = "自動切り替えを停止"
+
+[notice_resume]
+other = "自動切り替えを再開"
+
 [arcade_theme]
 other = "テーマ"
 

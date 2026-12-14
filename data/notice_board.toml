@@ -1,0 +1,23 @@
+[zh-cn]
+recent = "最近在做 MindAxis AI，也在整理 AI Agent 开发笔记。"
+messages = [
+  "把复杂的事情讲清楚，把有用的东西做出来。",
+  "好奇心负责开门，工程负责把路走通。",
+  "愿你今天做成一件小事，也保留一个大问题。",
+]
+
+[en]
+recent = "I’m working on MindAxis AI and writing up my notes on building AI agents."
+messages = [
+  "Explain the complicated things clearly. Build something people can use.",
+  "Curiosity opens the door. Engineering gets you the rest of the way.",
+  "Finish one small thing today and keep one big question open.",
+]
+
+[ja]
+recent = "最近は MindAxis AI を開発しながら、AI エージェントの開発ノートをまとめています。"
+messages = [
+  "複雑なことはわかりやすく伝え、役に立つものを形にする。",
+  "好奇心が扉を開き、エンジニアリングがその先の道をつくる。",
+  "今日は小さなことを一つ成し遂げ、大きな問いを一つ残しておこう。",
+]

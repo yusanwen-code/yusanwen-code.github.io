@@ -160,6 +160,39 @@ other = "You hit an obstacle"
 [runner_retry]
 other = "Run again"
 
+[awakening_title]
+other = "Avatar transformation"
+
+[awakening_reveal]
+other = "It was you who awakened me. Fate brought us together."
+
+[awakening_vow]
+other = "The light still burns. Leave the fate of this world to me!"
+
+[awakening_impact]
+other = "WHOOSH!"
+
+[notice_title]
+other = "Notice Board"
+
+[notice_contact]
+other = "Contact"
+
+[notice_messages]
+other = "Notes"
+
+[notice_prev]
+other = "Previous note"
+
+[notice_next]
+other = "Next note"
+
+[notice_pause]
+other = "Pause rotation"
+
+[notice_resume]
+other = "Resume rotation"
+
 [arcade_theme]
 other = "Theme"
 

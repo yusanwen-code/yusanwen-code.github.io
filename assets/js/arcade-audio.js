@@ -57,6 +57,15 @@
       },
       runnerJump() { tone(360, 0, 0.085, "square", 0.035, 680); },
       runnerCrash() { tone(230, 0, 0.16, "triangle", 0.08, 85); },
+      avatarTransform() {
+        tone(170, 0, 0.34, "triangle", 0.1, 720);
+        tone(880, 0.31, 0.18, "sine", 0.09, 1320);
+        tone(1320, 0.46, 0.23, "triangle", 0.055);
+      },
+      avatarTakeoff() {
+        tone(230, 0, 0.29, "triangle", 0.12, 1200);
+        tone(1175, 0.2, 0.33, "sine", 0.06, 410);
+      },
       pentatonic() {
         const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
         const f = scale[Math.floor(Math.random() * scale.length)];

@@ -3,13 +3,17 @@
     class="sticky top-0 z-40 border-b"
     style="background-color: var(--bg-page); border-color: var(--border-hairline);"
   >
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+    <div class="home-toolbar max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
       <a href="#top" class="ctrl-btn px-3 py-1 text-xs sm:text-sm font-bold flex items-center gap-1.5">
         <span>{{ i18n "journal_masthead" }}</span>
         <span style="color: var(--accent);">·</span>
         <span id="brandCode" class="font-mono text-[11px]" style="color: var(--ink-muted);">01</span>
       </a>
       <div class="flex items-center gap-2 sm:gap-2.5 relative">
+        <button id="noticeBoardTrigger" class="notice-board-trigger" type="button" aria-haspopup="dialog" aria-controls="noticeBoard" aria-label="{{ i18n "notice_title" }}" title="{{ i18n "notice_title" }}">
+          <span class="notice-board-trigger__slate" aria-hidden="true"></span>
+          <span class="hidden sm:inline">{{ i18n "notice_title" }}</span>
+        </button>
         <button type="button"
           id="meadowCoinHud"
           class="ctrl-btn px-2.5 py-1 text-xs font-mono font-bold flex items-center gap-1.5 select-none"
@@ -384,6 +388,21 @@
       <a id="modalArticleLink" class="font-bold hover:underline">{{ i18n "arcade_full_article" }} ↗</a>
       <div id="modalFooter" class="pt-5 border-t flex items-end justify-between gap-4" style="border-color: var(--border-hairline);"></div>
     </div>
+  </dialog>
+  {{ partial "notice-board.html" . }}
+  <dialog id="avatarAwakening" class="cloud-charm avatar-awakening" aria-label="{{ i18n "awakening_title" }}">
+    <form method="dialog">
+      <button class="cloud-charm__dismiss" type="submit" aria-label="{{ i18n "fc_close" }}">
+        <img class="avatar-awakening__city" src="{{ "images/avatar-awakening-city.webp" | relURL }}" alt="" decoding="async" fetchpriority="low">
+        <span class="avatar-awakening__frame" aria-hidden="true">
+          <img class="avatar-awakening__portrait" src="{{ "images/journal-portrait.jpg" | relURL }}" alt="" width="384" height="384">
+          <img class="avatar-awakening__hero" src="{{ "images/ultraman-awakening.webp" | relURL }}" alt="" width="720" height="1080" decoding="async" fetchpriority="low">
+        </span>
+        <span class="avatar-awakening__impact" aria-hidden="true">{{ i18n "awakening_impact" }}</span>
+      </button>
+    </form>
+    <div class="avatar-awakening__caption" aria-live="polite"
+      data-reveal="{{ i18n "awakening_reveal" }}" data-vow="{{ i18n "awakening_vow" }}"></div>
   </dialog>
   <dialog id="cloudCharm" class="cloud-charm" aria-labelledby="cloudCharmPhrase" lang="zh-Hans">
     <form method="dialog">

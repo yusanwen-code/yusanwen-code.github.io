@@ -432,7 +432,35 @@
     state.activeArticleId = null;
   });
 
-  // Avatar bump + coin + 5 rapid clicks Star-Power
+  const awakening = document.getElementById("avatarAwakening");
+  const awakeningCaption = awakening.querySelector(".avatar-awakening__caption");
+  let awakeningTimers = [];
+  awakening.addEventListener("close", () => {
+    awakeningTimers.forEach((timer) => clearTimeout(timer));
+    awakeningTimers = [];
+  });
+
+  function awakenAvatar() {
+    awakening.dataset.phase = "transform";
+    awakeningCaption.textContent = "";
+    awakening.showModal();
+    Sound.avatarTransform();
+    awakeningTimers = [
+      setTimeout(() => {
+        awakening.dataset.phase = "reveal";
+        awakeningCaption.textContent = awakeningCaption.dataset.reveal;
+      }, 690),
+      setTimeout(() => { awakeningCaption.textContent = awakeningCaption.dataset.vow; }, 2200),
+      setTimeout(() => {
+        awakening.dataset.phase = "flight";
+        awakeningCaption.textContent = "";
+        Sound.avatarTakeoff();
+      }, 4370),
+      setTimeout(() => awakening.close(), 5400),
+    ];
+  }
+
+  // Three quick avatar taps trigger the scene and keep the coin bonus.
   document.getElementById("meadowAvatarBtn").addEventListener("click", (e) => {
     const btn = e.currentTarget;
     triggerBump(btn);
@@ -444,12 +472,10 @@
     state.avatarClicks = state.avatarClicks.filter((t) => now - t < 2400);
     state.avatarClicks.push(now);
 
-    if (state.avatarClicks.length >= 5) {
+    if (state.avatarClicks.length === 3) {
       state.avatarClicks = [];
-      Sound.star();
-      btn.classList.add("meadow-star-active");
       addMeadowCoins(2, cx, cy, "BONUS");
-      setTimeout(() => btn.classList.remove("meadow-star-active"), 4500);
+      awakenAvatar();
     } else {
       Sound.coin();
       addMeadowCoins(1, cx, cy);
@@ -548,7 +574,7 @@
   cloudCharm.addEventListener("close", () => clearTimeout(charmTimer));
 
   function revealCloudCharm() {
-    if (cloudCharm.open) return;
+    if (cloudCharm.open || awakening.open) return;
     const choices = cloudCharms.filter((charm) => charm !== lastCharm);
     lastCharm = choices[Math.floor(Math.random() * choices.length)];
     charmPhrase.textContent = lastCharm.phrase;
@@ -788,6 +814,48 @@
   }
   requestAnimationFrame(drawBlackhole);
 
+  const noticeBoard = document.getElementById("noticeBoard");
+  document.getElementById("noticeBoardTrigger").addEventListener("click", () => {
+    if (state.drawerOpen) setDrawer(false);
+    noticeBoard.showModal();
+  });
+  noticeBoard.addEventListener("click", (event) => {
+    if (event.target === noticeBoard) noticeBoard.close();
+  });
+  const noticeMessages = noticeBoard.querySelector("[data-notice-messages]");
+  const noticePause = noticeBoard.querySelector("[data-notice-pause]");
+  if (noticePause) {
+    const messages = [...noticeMessages.children];
+    let currentNote = 0;
+    let rotating = !reducedMotion.matches;
+
+    function moveNote(step) {
+      messages[currentNote].hidden = true;
+      currentNote = (currentNote + step + messages.length) % messages.length;
+      messages[currentNote].hidden = false;
+    }
+
+    function setNoteRotation(on) {
+      rotating = on;
+      noticePause.textContent = on ? "Ⅱ" : "▶";
+      noticePause.setAttribute("aria-label", on ? noticePause.dataset.pause : noticePause.dataset.resume);
+      noticeMessages.setAttribute("aria-live", on ? "off" : "polite");
+    }
+
+    for (const [selector, step] of [["[data-notice-prev]", -1], ["[data-notice-next]", 1]]) {
+      noticeBoard.querySelector(selector).addEventListener("click", () => {
+        setNoteRotation(false);
+        moveNote(step);
+      });
+    }
+    noticePause.addEventListener("click", () => setNoteRotation(!rotating));
+    setNoteRotation(rotating);
+    setInterval(() => {
+      if (!rotating || !noticeBoard.open || document.hidden || noticeMessages.parentElement.matches(":hover, :focus-within")) return;
+      moveNote(1);
+    }, 6500);
+  }
+
   function syncSoundUi() {
     const on = Sound.isEnabled();
     document.getElementById("soundToggleBtn").setAttribute("aria-pressed", String(on));
@@ -800,7 +868,7 @@
   });
 
   window.addEventListener("keydown", (e) => {
-    if (cloudCharm.open) return;
+    if (cloudCharm.open || awakening.open || noticeBoard.open) return;
     if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
     if (e.key === "Escape") {
       if (state.drawerOpen) setDrawer(false);
