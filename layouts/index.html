@@ -137,7 +137,7 @@
                 id="meadowAvatarBtn"
                 type="button"
                 class="relative p-2.5 pb-4 rounded-xl border-[1.5px] -rotate-3 hover:rotate-0 transition-transform duration-200 cursor-pointer text-center focus:outline-none"
-                style="background-color: var(--bg-surface); border-color: var(--border-strong); box-shadow: 0 12px 26px oklch(24% 0.03 245 / 0.14);"
+                style="background-color: var(--bg-surface); border-color: var(--border-strong); box-shadow: 3px 4px 0 var(--border-strong);"
               >
                 <div
                   class="w-36 h-36 sm:w-40 sm:h-40 rounded-lg overflow-hidden border flex items-center justify-center"
@@ -188,7 +188,7 @@
               </svg>
             </div>
 
-            <p class="mt-3 text-lg font-semibold tracking-wide" style="color: var(--ink-secondary);">{{ i18n "journal_role" }}</p>
+            <p class="mt-3 text-lg font-semibold tracking-wide" style="color: var(--ink-primary);">{{ i18n "journal_role" }}</p>
 
             <nav aria-label="页面导航" class="mt-6 flex items-center justify-center gap-6 text-sm sm:text-base font-semibold">
               <a href="#projects" class="pb-0.5 border-b-2 hover:opacity-75" style="border-color: var(--accent);">{{ i18n "nav_projects" }} ↗</a>
@@ -325,15 +325,29 @@
         <h2>{{ i18n "nav_projects" }}</h2>
         <a href="{{ $projects.RelPermalink }}">{{ i18n "view_all" }} ↗</a>
       </div>
-      {{ range $projects.RegularPages.ByWeight }}
-        <article class="arcade-project">
-          <div>
-            <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
-            {{ with .Params.projectRepository }}<a class="arcade-meta" href="{{ .url }}">{{ .label }} ↗</a>{{ end }}
-          </div>
-          {{ with or .Params.subtitle .Description .Summary }}<p>{{ . | plainify }}</p>{{ end }}
-        </article>
-      {{ end }}
+      <div class="project-shelf">
+        {{ range $projects.RegularPages.ByWeight }}
+          <article class="arcade-project">
+            <a class="project-overview-link" href="{{ .RelPermalink }}">
+              {{ with .Params.image }}
+                <span class="project-emblem">
+                  <img src="{{ . | relURL }}" alt="" width="108" height="108" loading="lazy" decoding="async">
+                </span>
+              {{ end }}
+              <h3>
+                {{ with .Params.displayName }}<span>{{ . }}</span>{{ end }}
+                {{ .LinkTitle }}
+              </h3>
+              {{ with or .Params.subtitle .Description .Summary }}<p>{{ . | plainify }}</p>{{ end }}
+            </a>
+            <div class="project-resources">
+              {{ range slice .Params.projectWebsite .Params.projectRepository }}
+                {{ with . }}<a href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}
+              {{ end }}
+            </div>
+          </article>
+        {{ end }}
+      </div>
     </section>
     <section id="articles" class="scroll-mt-20">
       {{ $posts := site.GetPage "/posts" }}

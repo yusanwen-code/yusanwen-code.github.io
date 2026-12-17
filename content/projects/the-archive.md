@@ -1,7 +1,8 @@
 ---
 title: The Archive
 weight: 3
-subtitle: Consult local knowledge with visible sources and citations.
+displayName: 藏经阁
+subtitle: 检索本地资料，沿着回答里的引用回到原文。
 image: /images/project-logos/the-archive-logo.png
 projectWebsite:
   label: "项目官网"

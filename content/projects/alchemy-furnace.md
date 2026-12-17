@@ -1,7 +1,8 @@
 ---
 title: Alchemy Furnace
 weight: 1
-subtitle: Compose, run, and observe reusable AI Skills.
+displayName: 炼丹炉
+subtitle: 组合 Agent 技能，运行并追踪每一步的执行过程。
 date: 2026-01-28T10:30:00+08:00
 image: /images/project-logos/alchemy-furnace-logo.png
 projectWebsite:

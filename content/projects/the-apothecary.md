@@ -1,7 +1,8 @@
 ---
 title: The Apothecary
 weight: 2
-subtitle: Prepare behaviour datasets, fine-tune local models, and verify what they learned.
+displayName: 百草堂
+subtitle: 整理训练样本，微调本地模型，比较训练前后的表现。
 image: /images/project-logos/the-apothecary-logo.png
 projectWebsite:
   label: "项目官网"
