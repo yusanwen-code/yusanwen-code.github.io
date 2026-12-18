@@ -3,6 +3,7 @@ title: "AI 应用时代，Go、Python 和 Java 怎么选？"
 slug: "ai-language-choice"
 date: 2026-12-18T21:30:00+08:00
 draft: false
+image: /images/ai-language-choice.jpg
 tags: ["Go", "Python", "Java", "Eino", "LangGraph", "Spring AI"]
 categories: ["AI"]
 description: "我用 Go 和 Eino 做过文档解析。如果明天要试一种新的解析方案，我还是会先打开 Python。"
@@ -73,3 +74,5 @@ description: "我用 Go 和 Eino 做过文档解析。如果明天要试一种�
 至于个人业余时间怎么花，我会继续跟 Python 社区的新东西，也愿意拿真实问题去试 Eino。哪怕最后没用上，我也想把那两种放弃的方案写下来。
 
 毕竟，下次翻 issue 的那个人，很可能还是我。
+
+> 封面图：[ComputerProgrammer，Free-Photos / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ComputerProgrammer.jpg) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)（缩放并压缩）
