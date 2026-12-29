@@ -3,9 +3,11 @@
 
   {{ if .PrevInSection }}
   <a class="post__prev" href="{{ .PrevInSection.Permalink }}">
+    {{ if .PrevInSection.Params.image }}
     <div class="prev__image">
       <img loading="lazy" src="{{ .PrevInSection.Params.Image }}" alt="{{ .PrevInSection.Title }}">
     </div>
+    {{ end }}
     <div class="prev__box">
       <span class="post__nav post__nav__prev">{{ i18n "prev_article" }}</span>
       <h2 class="post__nav__title">{{ .PrevInSection.Title }}</h2>
@@ -19,9 +21,11 @@
       <span class="post__nav post__nav__next">{{ i18n "next_article" }}</span>
       <h2 class="post__nav__title">{{ .NextInSection.Title }}</h2>
     </div>
+    {{ if .NextInSection.Params.image }}
     <div class="next__image">
       <img loading="lazy" src="{{ .NextInSection.Params.Image }}" alt="{{ .NextInSection.Title }}">
     </div>
+    {{ end }}
   </a>
   {{ end }}
 

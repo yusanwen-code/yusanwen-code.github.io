@@ -1,4 +1,4 @@
-{{ $tags := hugo.Sites.Default.Taxonomies.tags.ByCount }}
+{{ $tags := site.Taxonomies.tags.ByCount }}
 {{ if $tags }}
 {{ $visible := 36 }}
 {{ $maxCount := (index $tags 0).Count }}

@@ -5,7 +5,7 @@
 <div class="container animate">
   <article class="post reading-post" aria-labelledby="post-title">
     <header class="reading-post__header">
-      <h1 class="post__title" id="post-title" lang="zh-CN">{{ .Title }}</h1>
+      <h1 class="post__title" id="post-title" lang="{{ if eq site.Language.Lang "ja" }}ja-JP{{ else }}zh-CN{{ end }}">{{ .Title }}</h1>
       <div class="reading-post__details">
         <div class="reading-post__byline">
           <span>{{ site.Data.author.author_name }}</span>
@@ -19,6 +19,19 @@
           </ul>
         {{ end }}
       </div>
+      {{ if eq site.Language.Lang "ja" }}
+        {{ range .Translations }}
+          {{ if eq .Language.Lang "zh-cn" }}
+            <p class="reading-translation">中国語からの機械翻訳を含みます。<a href="{{ .RelPermalink }}" hreflang="zh-CN">中国語の原文を読む</a></p>
+          {{ end }}
+        {{ end }}
+      {{ else }}
+        {{ range .Translations }}
+          {{ if eq .Language.Lang "ja" }}
+            <p class="reading-translation"><a href="{{ .RelPermalink }}" hreflang="ja-JP" lang="ja">日本語で読む</a></p>
+          {{ end }}
+        {{ end }}
+      {{ end }}
     </header>
 
     {{ with .Params.image }}
@@ -27,7 +40,7 @@
       </div>
     {{ end }}
 
-    <div class="post__content" lang="zh-CN">
+    <div class="post__content" lang="{{ if eq site.Language.Lang "ja" }}ja-JP{{ else }}zh-CN{{ end }}">
       {{ .Content }}
     </div>
 

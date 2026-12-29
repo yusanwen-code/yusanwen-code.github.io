@@ -10,6 +10,7 @@
         {{ end }}
       {{ end }}
     </nav>
+    {{ if or .IsSection .IsPage }}{{ partial "language-links.html" . }}{{ end }}
     <div class="arcade-toolbar__tools" hidden data-arcade-tools>
       <select class="world-control" data-arcade-theme aria-label="{{ i18n "arcade_theme" }}">
         <option value="auto">{{ i18n "arcade_auto" }}</option>

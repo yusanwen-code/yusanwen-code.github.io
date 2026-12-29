@@ -1,32 +1,33 @@
 (() => {
+  const japanese = document.documentElement.lang.startsWith("ja");
   const WORLDS = [
     {
       id: "meadow",
       code: "01",
-      name: "晴空",
-      subtitle: "晴空 / 洞窟 / 星夜",
+      name: (japanese ? "青空" : "晴空"),
+      subtitle: (japanese ? "青空 / 洞窟 / 星空" : "晴空 / 洞窟 / 星夜"),
       swatches: ["oklch(81% 0.11 230)", "oklch(56% 0.22 27)", "oklch(81% 0.165 86)"]
     },
     {
       id: "breezy",
       code: "02",
-      name: "清风",
-      subtitle: "和纸白描 · 极简阅读",
+      name: (japanese ? "そよ風" : "清风"),
+      subtitle: (japanese ? "和紙に線画 · シンプルな読書" : "和纸白描 · 极简阅读"),
       swatches: ["oklch(97.5% 0.008 85)", "oklch(54% 0.06 168)", "oklch(52% 0.17 26)"]
     },
     {
       id: "blackhole",
       code: "03",
-      name: "黑洞",
-      subtitle: "瑞士深空 · 引力图谱",
+      name: (japanese ? "ブラックホール" : "黑洞"),
+      subtitle: (japanese ? "深宇宙 · 重力マップ" : "瑞士深空 · 引力图谱"),
       swatches: ["oklch(13% 0.012 255)", "oklch(76% 0.14 72)", "oklch(92% 0.008 245)"]
     }
   ];
 
   const MARIO_SUBS = [
-    { id: "overworld", label: "晴空草原" },
-    { id: "underground", label: "地下洞窟" },
-    { id: "starlight", label: "星夜城堡" }
+    { id: "overworld", label: (japanese ? "青空の草原" : "晴空草原") },
+    { id: "underground", label: (japanese ? "地下洞窟" : "地下洞窟") },
+    { id: "starlight", label: (japanese ? "星空の城" : "星夜城堡") }
   ];
 
   const { preference, sound: Sound, getWorldByBeijingHour } = window.arcadeWorld;
@@ -315,7 +316,7 @@
       button.innerHTML = state.world === "meadow" ?
         `<span class="q-tile">✦</span><span class="text-xs font-mono font-bold">${article.likes}</span>` :
         state.world === "breezy" ?
-          `<span>${article.folded ? "已折角" : "折角"}</span><span class="dog-ear-fold ${article.folded ? "is-folded" : ""}"></span>` :
+          `<span>${article.folded ? (japanese ? "しおり済み" : "已折角") : (japanese ? "しおり" : "折角")}</span><span class="dog-ear-fold ${article.folded ? "is-folded" : ""}"></span>` :
           article.resonated ? "◉" : "◎";
       if (state.world === "meadow") button.removeAttribute("aria-pressed");
       else button.setAttribute("aria-pressed", String(state.world === "breezy" ? article.folded : article.resonated));
@@ -370,7 +371,7 @@
           <span class="q-tile">?</span>
           <span class="text-xs font-mono font-bold">${a.likes}</span>
         </button>
-        <button id="modalFlagBtn" type="button" class="bg-transparent border-0 p-0 cursor-pointer" aria-label="旗杆">
+        <button id="modalFlagBtn" type="button" class="bg-transparent border-0 p-0 cursor-pointer" aria-label="${japanese ? "旗ざお" : "旗杆"}">
           <svg class="w-11 h-14 overflow-visible" viewBox="0 0 48 64">
             <rect x="20" y="56" width="16" height="8" rx="1.5" fill="var(--earth-bg)" stroke="var(--border-strong)" stroke-width="2" />
             <line x1="28" y1="8" x2="28" y2="56" stroke="var(--border-strong)" stroke-width="3" />
@@ -400,7 +401,7 @@
       footer.innerHTML = `
         <span class="text-xs" style="color: var(--ink-muted);">完</span>
         <button id="modalFoldBtn" type="button" class="px-2.5 py-1 text-xs border cursor-pointer" style="border-color: var(--border-hairline); color: ${a.folded ? "var(--accent-alt)" : "var(--ink-secondary)"};">
-          ${a.folded ? "已折角" : "折角"}
+          ${a.folded ? (japanese ? "しおり済み" : "已折角") : (japanese ? "しおり" : "折角")}
         </button>`;
       document.getElementById("modalFoldBtn").addEventListener("click", () => {
         a.folded = !a.folded;
@@ -562,12 +563,12 @@
   const cloudCharm = document.getElementById("cloudCharm");
   const charmPhrase = document.getElementById("cloudCharmPhrase");
   const cloudCharms = [
-    { phrase: "水逆退散", kind: "ward" },
-    { phrase: "今日必发大财", kind: "fortune" },
-    { phrase: "好运加身", kind: "fortune" },
-    { phrase: "诸事皆顺", kind: "ward" },
-    { phrase: "灵感爆棚", kind: "spark" },
-    { phrase: "好事马上发生", kind: "spark" },
+    { phrase: (japanese ? "厄よけ" : "水逆退散"), kind: "ward" },
+    { phrase: (japanese ? "金運上昇" : "今日必发大财"), kind: "fortune" },
+    { phrase: (japanese ? "幸運到来" : "好运加身"), kind: "fortune" },
+    { phrase: (japanese ? "万事順調" : "诸事皆顺"), kind: "ward" },
+    { phrase: (japanese ? "ひらめきの予感" : "灵感爆棚"), kind: "spark" },
+    { phrase: (japanese ? "いいことが起きそう" : "好事马上发生"), kind: "spark" },
   ];
   let lastCharm;
   let charmTimer;
@@ -860,7 +861,7 @@
     const on = Sound.isEnabled();
     document.getElementById("soundToggleBtn").setAttribute("aria-pressed", String(on));
     document.getElementById("soundDot").style.backgroundColor = on ? "var(--accent)" : "var(--ink-muted)";
-    document.getElementById("soundLabel").textContent = on ? "音效" : "静音";
+    document.getElementById("soundLabel").textContent = on ? (japanese ? "効果音" : "音效") : (japanese ? "消音" : "静音");
   }
   document.getElementById("soundToggleBtn").addEventListener("click", () => {
     Sound.toggle();

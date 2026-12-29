@@ -3,6 +3,6 @@
 {{ $weight := div (float (sub $count 1)) (float (math.Max 1 (sub .maxCount 1))) }}
 <li>
   <a class="article-cloud__tag" style="--tag-weight:{{ printf "%.5f" $weight }}" href="{{ (site.GetPage "/posts").RelPermalink }}?tag={{ $name }}" data-cloud-tag="{{ $name }}">
-    {{ $name }} <span aria-label="{{ $count }} 篇文章">{{ $count }}</span>
+    {{ $name }} <span aria-label="{{ replace (i18n "tag_count") "%d" (string $count) }}">{{ $count }}</span>
   </a>
 </li>

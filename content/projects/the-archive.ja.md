@@ -5,7 +5,7 @@ subtitle: 引用と出典を確認できるローカル資料検索。
 image: /images/project-logos/the-archive-logo.png
 projectWebsite:
   label: "公式サイト"
-  url: "https://mindaxis-ai.pages.dev/the-archive/"
+  url: "https://mindaxis-ai.pages.dev/the-archive/?lang=ja"
 projectRepository:
   label: "GitHub"
   url: "https://github.com/mindaxis-ai/the-archive#readme"

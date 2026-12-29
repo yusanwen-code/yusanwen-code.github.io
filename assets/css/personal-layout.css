@@ -234,3 +234,10 @@
 @media (max-width: 550px) {
   .project-overview { grid-template-columns: 1fr; }
 }
+
+.reading-translation { margin: 0.8rem 0 0; font-size: 0.875rem; line-height: 1.7; }
+.reading-translation a { text-decoration: underline; text-underline-offset: 0.2em; }
+html:lang(ja) :is(.post__title, .post__content, .c-blog-card__title, .post__nav__title) {
+  line-break: strict;
+  overflow-wrap: anywhere;
+}

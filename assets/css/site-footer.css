@@ -35,3 +35,10 @@
   .site-footer__contact,
   .site-footer__links { column-gap: 13px; }
 }
+
+.journal-languages { display: flex; align-items: center; gap: 14px; font-size: 12px; line-height: 1.7; color: var(--ink-secondary); }
+.journal-languages:empty { display: none; }
+.journal-languages a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.journal-languages a:hover { color: var(--ink-primary); }
+.journal-home .journal-languages { margin-top: 14px; }
+[data-world="meadow"] .journal-languages { justify-content: center; }

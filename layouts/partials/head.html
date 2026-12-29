@@ -5,10 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
 
+{{ range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{ end }}
 <!-- Page description for SEO -->
 {{ if .Params.seo.page_description }}
     <meta name="description" content="{{ .Params.seo.page_description }}">
     <meta property="og:description" content="{{ .Params.seo.page_description }}" />
+{{ else if and (eq site.Language.Lang "ja") (not .Description) }}
+    <meta name="description" content="姚玉亮の開発ノート。AI エージェント、分散システム、バックエンド開発の記録。">
+    <meta property="og:description" content="姚玉亮の開発ノート。AI エージェント、分散システム、バックエンド開発の記録。">
 {{ else }}
     <meta name="description" content="{{if .IsHome}}{{ .Site.Data.general_settings.description }}{{else}}{{ .Description }}{{end}}">  
     <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{if .IsPage}}{{ .Summary }}{{ else }}{{ with .Site.Data.general_settings.description }}{{ . }}{{ end }}{{ end }}{{ end }}">

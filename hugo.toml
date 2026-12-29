@@ -44,10 +44,10 @@ weight = 3
 source = "content"
 target = "content"
 
-# Use the original article Markdown for the English and Japanese reading pages.
+# English pages use the Chinese originals. Japanese translations live beside each article.
 [[module.mounts]]
 source = "content/posts"
 target = "content/posts"
-files = ["!_index*.md", "**"]
+files = ["!_index*.md", "!**.ja.md", "**"]
 [module.mounts.sites.matrix]
-languages = ["en", "ja"]
+languages = ["en"]

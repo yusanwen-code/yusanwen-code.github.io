@@ -5,7 +5,7 @@ subtitle: 再利用できる AI スキルの構成、実行、観察。
 image: /images/project-logos/alchemy-furnace-logo.png
 projectWebsite:
   label: "公式サイト"
-  url: "https://mindaxis-ai.pages.dev/alchemy-furnace/"
+  url: "https://mindaxis-ai.pages.dev/alchemy-furnace/?lang=ja"
 projectRepository:
   label: "GitHub"
   url: "https://github.com/mindaxis-ai/alchemy-furnace#readme"

@@ -28,9 +28,6 @@ other = "全 %d 件のタグを見る"
 [tag_cloud]
 other = "タグクラウド"
 
-[articles_chinese]
-other = "記事の本文は現在、中国語で公開しています。"
-
 [tag_count]
 other = "%d 件の記事を表示"
 

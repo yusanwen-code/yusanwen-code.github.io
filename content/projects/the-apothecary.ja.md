@@ -5,7 +5,7 @@ subtitle: 行動データを準備し、ローカルモデルを微調整して�
 image: /images/project-logos/the-apothecary-logo.png
 projectWebsite:
   label: "公式サイト"
-  url: "https://mindaxis-ai.pages.dev/the-apothecary/"
+  url: "https://mindaxis-ai.pages.dev/the-apothecary/?lang=ja"
 projectRepository:
   label: "GitHub"
   url: "https://github.com/mindaxis-ai/the-apothecary#readme"
