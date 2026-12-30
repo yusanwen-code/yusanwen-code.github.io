@@ -21,6 +21,17 @@
   <!-- Render any additional page content below the page's content blocks -->
   {{ block "main" . }}{{ end }}
   {{ partial "footer.html" . }}
+  <script>
+    const languagePicker = document.querySelector("[data-language-picker]");
+    if (languagePicker) {
+      languagePicker.addEventListener("change", () => {
+        const url = languagePicker.value;
+        // Keep the original selection when the browser restores this page from its cache.
+        languagePicker.selectedIndex = [...languagePicker.options].findIndex(option => option.defaultSelected);
+        location.assign(url);
+      });
+    }
+  </script>
 
   {{ if not .IsHome }}
   <div class="top" title="Top"><i class="ion ion-ios-arrow-up"></i></div>

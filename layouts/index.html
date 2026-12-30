@@ -33,6 +33,7 @@
           <span class="arcade-clock-label">{{ i18n "journal_beijing_time" }}</span>
           <span id="beijingClock" class="font-semibold" style="color: var(--ink-primary);">--:--:--</span>
         </div>
+        {{ partial "language-picker.html" . }}
         <button
           id="soundToggleBtn"
           type="button"
@@ -195,7 +196,6 @@
               <a href="#articles" class="pb-0.5 border-b-2 hover:opacity-75" style="border-color: var(--border-strong);">{{ i18n "nav_articles" }} ↗</a>
               <a href="#about" class="pb-0.5 border-b-2 hover:opacity-75" style="border-color: var(--accent-green);">{{ i18n "nav_about" }} ↗</a>
             </nav>
-            {{ partial "language-links.html" . }}
           </div>
           <div class="lg:col-span-3 flex flex-col items-center lg:items-end gap-10">
             <div class="note-slot w-52">
@@ -261,7 +261,6 @@
               <a href="#articles" class="hover:underline underline-offset-4" style="color: var(--ink-primary);">{{ i18n "nav_articles" }}</a>
               <a href="#about" class="hover:underline underline-offset-4" style="color: var(--ink-primary);">{{ i18n "nav_about" }}</a>
             </nav>
-            {{ partial "language-links.html" . }}
           </div>
           <button
             id="breezyChimeBtn"
@@ -306,7 +305,6 @@
               <a href="#articles" class="hover:underline underline-offset-4" style="color: var(--ink-primary);">02 / {{ i18n "nav_articles" }}</a>
               <a href="#about" class="hover:underline underline-offset-4" style="color: var(--ink-primary);">03 / {{ i18n "nav_about" }}</a>
             </nav>
-            {{ partial "language-links.html" . }}
           </div>
           <div class="md:col-span-5 flex justify-center md:justify-end">
             <canvas

@@ -10,7 +10,6 @@
         {{ end }}
       {{ end }}
     </nav>
-    {{ if or .IsSection .IsPage }}{{ partial "language-links.html" . }}{{ end }}
     <div class="arcade-toolbar__tools" hidden data-arcade-tools>
       <select class="world-control" data-arcade-theme aria-label="{{ i18n "arcade_theme" }}">
         <option value="auto">{{ i18n "arcade_auto" }}</option>
@@ -18,6 +17,7 @@
           <option value="{{ . }}">{{ i18n (printf "arcade_%s" .) }}</option>
         {{ end }}
       </select>
+      {{ partial "language-picker.html" . }}
       <button type="button" class="world-control arcade-toolbar__sound" data-arcade-sound aria-label="{{ i18n "arcade_sound" }}">
         <span aria-hidden="true" data-sound-on>♪</span>
         <span aria-hidden="true" data-sound-off>♪̸</span>

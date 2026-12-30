@@ -1,0 +1,15 @@
+{{ if .IsTranslated }}
+<label class="journal-language" title="{{ i18n "language" }}">
+  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+    <circle cx="12" cy="12" r="9.5"/>
+    <ellipse cx="12" cy="12" rx="4.25" ry="9.5"/>
+    <path d="M2.5 12h19"/>
+  </svg>
+  <select aria-label="{{ i18n "language" }}" autocomplete="off" data-language-picker>
+    {{ $lang := .Language.Lang }}
+    {{ range .AllTranslations }}
+      <option value="{{ .RelPermalink }}" lang="{{ .Language.Locale }}"{{ if eq .Language.Lang $lang }} selected{{ end }}>{{ .Language.Label }}</option>
+    {{ end }}
+  </select>
+</label>
+{{ end }}

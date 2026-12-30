@@ -201,13 +201,24 @@
 }
 .arcade-inner .project__nav__title { margin-bottom: 0; }
 
-@media (max-width: 580px) {
+@media (max-width: 700px) {
   .arcade-toolbar__inner { gap: 12px 8px; padding-inline: 13px; }
-  .arcade-toolbar__nav { order: 3; flex: 1 0 100%; }
+  .arcade-toolbar__nav { order: 3; flex: 1 0 100%; justify-content: center; }
+}
+@media (max-width: 580px) {
   .arcade-inner #article-results .c-blog-card__title { font-size: 16px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .arcade-inner .world-control { transition: none; }
   .arcade-inner .world-control:is(:hover, :active) { transform: none; }
+}
+
+@media (max-width: 600px) {
+  .arcade-toolbar__tools:not([hidden]) { gap: 4px; }
+  .arcade-toolbar__tools select[data-arcade-theme] { max-width: 106px; }
+}
+@media (max-width: 370px) {
+  .arcade-toolbar__tools select[data-arcade-theme] { max-width: 86px; }
+  .arcade-toolbar__brand { padding-inline: 6px; }
 }

@@ -25,12 +25,6 @@
             <p class="reading-translation">中国語からの機械翻訳を含みます。<a href="{{ .RelPermalink }}" hreflang="zh-CN">中国語の原文を読む</a></p>
           {{ end }}
         {{ end }}
-      {{ else }}
-        {{ range .Translations }}
-          {{ if eq .Language.Lang "ja" }}
-            <p class="reading-translation"><a href="{{ .RelPermalink }}" hreflang="ja-JP" lang="ja">日本語で読む</a></p>
-          {{ end }}
-        {{ end }}
       {{ end }}
     </header>
 
